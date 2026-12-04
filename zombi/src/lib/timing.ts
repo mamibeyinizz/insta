@@ -99,7 +99,7 @@ export const resolvePart = (part: number, audioSec?: number | null): Resolved =>
   const byId = Object.fromEntries(out.map((s) => [s.id, s]));
     const estEnd = out.length ? out[out.length - 1].end : data.fallbackSaniye;
   // süre = ses + 1.5 sn; ses yoksa tahmini senaryo süresi. Son kart sığmazsa son karta kadar uzar.
-  const totalSec = audioSec ? Math.max(audioSec + 1.5, estEnd) : Math.max(data.fallbackSaniye, estEnd);
+  const totalSec = audioSec ? audioSec + 1.2 : Math.max(data.fallbackSaniye, estEnd);
   const t = (ref: Ref): number => {
     if (ref === 'end') return totalSec;
     const m = /^([A-Za-z0-9_]+)(\.end)?(?:([+-])(\d+(?:\.\d+)?))?$/.exec(ref);

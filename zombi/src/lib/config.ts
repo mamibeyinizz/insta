@@ -5,7 +5,7 @@ export const H = 1920;
 export const sec = (s: number) => Math.round(s * FPS);
 
 export const COLORS = {
-  bg: '#0a0a0a',
+  bg: '#0b0b0b',
   border: '#2a2a2a',
   healthy: '#1a1a1a',
   infected: '#b00000',

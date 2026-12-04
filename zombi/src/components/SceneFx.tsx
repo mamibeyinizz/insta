@@ -4,7 +4,7 @@ import {BOX, FPS, H, W} from '../lib/config';
 import {counterValue} from '../lib/state';
 import {useTiming} from '../lib/timing';
 import {PROV, PROVINCES} from '../lib/geo';
-import {BEBAS, MONO, OSWALD, SlotNumber} from './Hud';
+import {BEBAS, MONO, OSWALD} from './Hud';
 
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 const hash = (n: number) => { const x = Math.sin(n * 91.7) * 43758.5453; return x - Math.floor(x); };
@@ -20,19 +20,29 @@ export const SceneFx: React.FC = () => {
   // ── [0–4] HOOK: ilk karede tam dolu "ACİL DURUM YAYINI" kartı (hayalî; logo/kurum adı yok)
   const tFlash = R.t('flash');
   if (t < tFlash) {
-    const flick = frame > 6 && frame % 17 < 2 ? 0.82 : 1;
-    const shift = frame < 4 ? (frame % 2 ? 14 : -10) : 0;
-    const stripe = (top: number) => (
-      <div style={{position: 'absolute', left: 0, top, width: W, height: 56, backgroundImage: 'repeating-linear-gradient(135deg, #d40000 0 28px, #0a0a0a 28px 56px)', backgroundPositionX: -frame * 4}} />
+    // başlık 0–8. karede glitch ile belirir
+    const gl = frame < 8;
+    const gOp = gl ? [0.2, 0.9, 0.35, 1, 0.6, 1, 0.85, 1][frame] : 1;
+    const gX = gl ? (hash(frame) - 0.5) * 36 : 0;
+    // alt satır: seslendirmeyle eş zamanlı daktilo (h0 cümlesi)
+    const h0 = R.sentences.find((x) => x.id === 'h0');
+    const line = 'BU HARİTA 30 GÜN BOYUNCA GÜNCELLENDİ';
+    const tp = h0 ? Math.min(1, Math.max(0, (t - h0.start) / Math.max(0.1, h0.end - h0.start - 0.15))) : 1;
+    const nChar = Math.round(line.length * tp);
+    const stripe = (top: number, dir: number) => (
+      <div style={{position: 'absolute', left: 0, top, width: W, height: 56, backgroundImage: 'repeating-linear-gradient(135deg, #d40000 0 28px, #0b0b0b 28px 56px)', backgroundPositionX: dir * frame * 4}} />
     );
     out.push(
-      <div key="hook" style={{position: 'absolute', inset: 0, opacity: flick, transform: `translateX(${shift}px)`}}>
-        {stripe(BOX.y + 120)}
+      <div key="hook" style={{position: 'absolute', inset: 0}}>
+        {stripe(BOX.y + 120, -1)}
         <div style={{position: 'absolute', left: 0, top: BOX.y + 176, width: W, height: 400, background: 'rgba(8,8,8,.93)', borderTop: '3px solid #d40000', borderBottom: '3px solid #d40000'}}>
-          <div style={{width: 940, textAlign: 'center', paddingTop: 70, whiteSpace: 'nowrap', fontFamily: BEBAS, fontSize: 124, lineHeight: '130px', color: '#fff', letterSpacing: 4}}>ACİL DURUM YAYINI</div>
-          <div style={{width: 940, textAlign: 'center', marginTop: 40, whiteSpace: 'nowrap', fontFamily: OSWALD, fontWeight: 600, fontSize: 38, lineHeight: '52px', color: '#ff3b3b', letterSpacing: 3}}>BU HARİTA 30 GÜN BOYUNCA GÜNCELLENDİ</div>
+          <div style={{width: 940, textAlign: 'center', paddingTop: 66, whiteSpace: 'nowrap', fontFamily: BEBAS, fontSize: 124, lineHeight: '130px', color: '#fff', letterSpacing: 4,
+            opacity: gOp, transform: `translateX(${gX}px)`, textShadow: gl ? '6px 0 0 rgba(255,0,40,.9), -6px 0 0 rgba(0,220,255,.6)' : 'none'}}>ACİL DURUM YAYINI</div>
+          <div style={{width: 940, textAlign: 'center', marginTop: 38, whiteSpace: 'nowrap', fontFamily: OSWALD, fontWeight: 600, fontSize: 48, lineHeight: '58px', color: '#ff3b3b', letterSpacing: 0}}>
+            {line.slice(0, nChar)}<span style={{opacity: 0}}>{line.slice(nChar)}</span>
+          </div>
         </div>
-        {stripe(BOX.y + 576)}
+        {stripe(BOX.y + 576, 1)}
       </div>,
     );
   }
@@ -97,10 +107,12 @@ export const SceneFx: React.FC = () => {
 
   // ── Esenler'e varış: 0.5 sn tam siyah
   const tBlack2 = R.t('blackout2');
-  if (t >= tBlack2 && t < tBlack2 + 0.5) out.push(<div key="b2" style={{position: 'absolute', inset: 0, background: '#000', zIndex: 50}} />);
+  if (t >= tBlack2 && t < tBlack2 + 0.3) out.push(<div key="b2" style={{position: 'absolute', inset: 0, background: '#000', zIndex: 50}} />);
 
-  // ── Çocuk sahnesi: sessizlik anında ekran tamamen sade (UI zaten söndü)
+  // ── Çocuk sahnesi: kırmızıya dönüş anında 2 karelik tam ekran kırmızı flash
   void tChild;
+  const fRed = R.f('redDot');
+  if (frame >= fRed && frame < fRed + 2) out.push(<div key="redflash" style={{position: 'absolute', inset: 0, background: '#e00000', opacity: 0.85, zIndex: 50}} />);
 
   // ── [56–60] SON KART
   const ec = R.data.endCard;
@@ -113,7 +125,10 @@ export const SceneFx: React.FC = () => {
       <div key="end2" style={{position: 'absolute', inset: 0, opacity: a, zIndex: 6}}>
         <div style={{position: 'absolute', left: 0, top: 360, width: 940, textAlign: 'center', fontFamily: BEBAS, fontSize: 150, lineHeight: '150px', color: '#fff', letterSpacing: 6, textShadow: '0 0 36px rgba(255,30,30,.6)'}}>{ec.baslik}</div>
         {idx >= 0 && <EndFlash which={idx} frame={frame} />}
-        <div style={{position: 'absolute', left: 0, top: 1300, width: 940, textAlign: 'center', fontFamily: OSWALD, fontWeight: 500, fontSize: 52, color: '#bdbdbd', letterSpacing: 5, opacity: interpolate(t, [tEnd + 1.0, tEnd + 1.5], [0, 1], clamp)}}>{ec.alt}</div>
+        <div style={{position: 'absolute', left: 0, top: 1290, width: 940, textAlign: 'center', opacity: interpolate(t, [tEnd + 0.6, tEnd + 1.0], [0, 1], clamp)}}>
+          <div style={{fontFamily: OSWALD, fontWeight: 500, fontSize: 40, color: '#d0d0d0', letterSpacing: 4}}>{ec.alt}</div>
+          <div style={{fontFamily: MONO, fontWeight: 500, fontSize: 32, color: '#ff3b3b', marginTop: 10}}>@korkukurgusu</div>
+        </div>
       </div>,
     );
   }
@@ -139,7 +154,7 @@ const EndFlash: React.FC<{which: number; frame: number}> = ({which, frame}) => {
         </svg>
       )}
       {which === 1 && (
-        <svg width={W} height={h} viewBox="40 400 1000 720" preserveAspectRatio="xMidYMid slice">
+        <svg width={W} height={h} viewBox="20 380 1040 760" preserveAspectRatio="xMidYMid meet">
           {PROVINCES.map((p) => <path key={p.name} d={p.d} fill="#1a0000" stroke="#3a0000" strokeWidth={1} vectorEffect="non-scaling-stroke" />)}
           <path d={PROV['İstanbul'].d} fill="#d40000" />
         </svg>
@@ -153,4 +168,4 @@ const EndFlash: React.FC<{which: number; frame: number}> = ({which, frame}) => {
     </div>
   );
 };
-void H; void SlotNumber;
+void H;

@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+# Kullanım: scripts/qa.sh [video]  — render sonrası master + kontrol
+set -euo pipefail
+V="${1:-out/zombi-turkiye-b1.mp4}"
+OUT=out/qa; mkdir -p "$OUT"
+FAIL=0
+
+# 0) Master: loudnorm −14 LUFS / TP −1 dB (iki geçiş, video kopyalanır)
+J=$(ffmpeg -hide_banner -i "$V" -af loudnorm=I=-14:TP=-1:LRA=11:print_format=json -f null - 2>&1 | sed -n '/^{/,/^}/p')
+g(){ echo "$J" | python3 -c "import sys,json;print(json.load(sys.stdin)['$1'])"; }
+ffmpeg -hide_banner -v error -y -i "$V" -c:v copy -af "loudnorm=I=-14:TP=-1:LRA=11:measured_I=$(g input_i):measured_TP=$(g input_tp):measured_LRA=$(g input_lra):measured_thresh=$(g input_thresh):offset=$(g target_offset):linear=true" -ar 48000 -c:a aac -b:a 192k "$OUT/master.mp4"
+mv "$OUT/master.mp4" "$V"
+
+# a) loudness
+echo "== LOUDNESS ($V)"
+ffmpeg -hide_banner -i "$V" -af ebur128=peak=true -f null - 2>&1 | sed -n '/Summary/,$p' | grep -E "I:|Peak:|LRA:" | tee "$OUT/loudness.txt"
+
+# b) 0.8 sn'den uzun tam sessizlik
+echo "== SESSİZLİK (−50 dB, ≥0.8 sn)"
+SIL=$(ffmpeg -hide_banner -i "$V" -af silencedetect=noise=-50dB:d=0.8 -f null - 2>&1 | grep -E "silence_(start|end)" || true)
+if [ -n "$SIL" ]; then echo "HATA: uzun sessizlik var"; echo "$SIL"; FAIL=1; else echo "OK"; fi
+
+# c) stiller
+DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$V")
+LAST=$(python3 -c "print(round($DUR-0.5,2))")
+TS="0 1 2.6 5.5 9 16 21.5 29 33 38 45 48.5 50 $LAST"
+for s in $TS; do ffmpeg -v error -y -ss "$s" -i "$V" -frames:v 1 "$OUT/still_$s.png"; done
+
+# d) kontakt sheet
+python3 -I - "$OUT" $TS <<'PY'
+import sys
+from PIL import Image, ImageDraw
+out, ts = sys.argv[1], sys.argv[2:]
+w, h, cols = 360, 640, 7
+rows = (len(ts) + cols - 1) // cols
+sh = Image.new('RGB', (w * cols, h * rows), (30, 30, 30))
+for i, s in enumerate(ts):
+    im = Image.open(f'{out}/still_{s}.png').resize((w, h))
+    ImageDraw.Draw(im).text((8, 620), f'{s}s', fill=(255, 255, 0))
+    sh.paste(im, (w * (i % cols), h * (i // cols)))
+sh.save(f'{out}/contact.png')
+print(f'{out}/contact.png')
+PY
+exit $FAIL

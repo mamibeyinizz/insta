@@ -12,7 +12,10 @@ const FOCUS: Record<FocusName, [number, number]> = {
   istanbul: ESENLER,
   kizilay: KIZILAY,
   asti: ASTI_PT,
+  istanbulAnkara: [(ESENLER[0] + PROV['Ankara'].cx) / 2, (ESENLER[1] + PROV['Ankara'].cy) / 2],
 };
+// İstanbul–Ankara hattını kutuya sığdır (kenarda 180px pay)
+const FIT_IST_ANK = 0.42 * Math.min((BOX.w - 360) / Math.abs(PROV['Ankara'].cx - ESENLER[0]), (BOX.h - 360) / Math.abs(PROV['Ankara'].cy - ESENLER[1]));
 
 type Kf = {f: number; scale: number; cx: number; cy: number; dur: number};
 const kfCache = new WeakMap<Resolved, Kf[]>();
@@ -24,7 +27,7 @@ const kfs = (R: Resolved): Kf[] => {
     const [cx, cy] = FOCUS[k.focus];
     const next = list[i + 1]?.f;
     const dur = Math.max(2, Math.round((k.sure ?? (next ? (next - f) / FPS : 1.6)) * FPS));
-    return {f, scale: k.scale, cx, cy, dur};
+    return {f, scale: k.scale || FIT_IST_ANK, cx, cy, dur};
   });
   kfCache.set(R, out);
   return out;
@@ -55,4 +58,3 @@ export const camera = (R: Resolved, frame: number): Cam => {
 };
 export const camTransform = (c: Cam) => `translate(${BOX_CENTER[0]} ${BOX_CENTER[1]}) scale(${c.scale}) translate(${-c.cx} ${-c.cy})`;
 export const toScreen = (c: Cam, x: number, y: number): [number, number] => [(x - c.cx) * c.scale + BOX_CENTER[0], (y - c.cy) * c.scale + BOX_CENTER[1]];
-void ESENLER;

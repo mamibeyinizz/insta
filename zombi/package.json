@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "studio": "remotion studio",
-    "render": "remotion render ZombiTurkiye-B1 out/zombi-turkiye-b1.mp4 --codec h264 --crf 20"
+    "render": "remotion render ZombiTurkiye-B1 out/zombi-turkiye-b1.mp4 --codec h264 --crf 20",
+    "qa": "bash scripts/qa.sh"
   },
   "dependencies": {
     "@remotion/captions": "^4.0.548",

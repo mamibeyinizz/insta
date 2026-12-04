@@ -17,10 +17,13 @@ const probe = async (path: string): Promise<number | null> => {
 const calculateMetadata: CalculateMetadataFunction<Props> = async ({props}) => {
   const voice = `b${props.part}/voiceover.mp3`;
   const audioSec = await probe(voice);
-  const files = [...new Set(DATA[props.part].sfx.map((s) => `sfx/${s.file}`))];
+  const d = DATA[props.part];
+  const files = [...new Set([...d.sfx.map((s) => `sfx/${s.file}`), ...(d.ambiyans ? [`sfx/${d.ambiyans.file}`] : [])])];
   const avail: string[] = [];
   if (audioSec) avail.push(voice);
-  for (const f of files) if ((await probe(f)) != null) avail.push(f);
+  const missing: string[] = [];
+  for (const f of files) ((await probe(f)) != null ? avail : missing).push(f);
+  if (missing.length) console.warn(`[ZombiTurkiye-B${props.part}] eksik ses dosyaları (sessiz geçildi): ${missing.join(', ')}`);
   const R = resolvePart(props.part, audioSec);
   return {durationInFrames: Math.max(30, Math.round(R.totalSec * FPS)), props: {...props, avail, audioSec}};
 };

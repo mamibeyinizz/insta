@@ -3,7 +3,7 @@ import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {COLORS, FPS} from './lib/config';
 import {TimingCtx, resolvePart} from './lib/timing';
 import {MapScene} from './components/MapScene';
-import {KurguTag, Panel, TopBand} from './components/Hud';
+import {KurguTag, Panel, ProgressBar, TopBand} from './components/Hud';
 import {SceneFx} from './components/SceneFx';
 import {Subtitles} from './components/Subtitles';
 import {Overlays, glitchState} from './components/Overlays';
@@ -19,11 +19,13 @@ const Inner: React.FC<Props> = ({part, avail}) => {
   const decay = k >= 0 && k < 10 ? 1 - k / 10 : 0;
   const g = glitchState(R, frame);
   const dx = Math.sin(k * 2.9) * 8 * decay + (g ? (g % 2 ? 10 : -8) : 0);
-  const dy = Math.cos(k * 3.7) * 8 * decay;
+  const hook = frame < R.f('flash') ? 2 : 0; // kancada 2px kamera titremesi
+  const dy = Math.cos(k * 3.7) * 8 * decay + Math.cos(frame * 1.7) * hook;
+  const dxh = Math.sin(frame * 2.3) * hook;
   return (
     <AbsoluteFill style={{background: COLORS.bg}}>
       <AudioLayer part={part} avail={avail} />
-      <AbsoluteFill style={{transform: `translate(${dx}px, ${dy}px)`}}>
+      <AbsoluteFill style={{transform: `translate(${dx + dxh}px, ${dy}px)`}}>
         <MapScene />
         <SceneFx />
         <Panel />
@@ -31,6 +33,7 @@ const Inner: React.FC<Props> = ({part, avail}) => {
         <KurguTag />
       </AbsoluteFill>
       <Subtitles />
+      <ProgressBar />
       <Overlays />
     </AbsoluteFill>
   );

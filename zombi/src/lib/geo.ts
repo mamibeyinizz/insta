@@ -1,4 +1,4 @@
-import {geoMercator, geoPath, geoArea} from 'd3-geo';
+import {geoMercator, geoPath, geoArea, geoContains} from 'd3-geo';
 import raw from '../data/tr-cities.json';
 import {MAP_BOX} from './config';
 
@@ -59,3 +59,7 @@ export const bezierAngle = (r: Route, t: number): number => {
   const dy = 2 * (1 - t) * (r.c[1] - r.a[1]) + 2 * t * (r.b[1] - r.c[1]);
   return (Math.atan2(dy, dx) * 180) / Math.PI;
 };
+
+// Esenler noktası İstanbul poligonunun içinde mi? (çocuk sahnesindeki nokta)
+const istF = features.find((f) => f.properties.name === 'İstanbul');
+if (!istF || !geoContains(istF, [28.89, 41.04])) throw new Error('Esenler noktası İstanbul poligonunun dışında');

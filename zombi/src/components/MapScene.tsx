@@ -12,6 +12,23 @@ const RED = [0xb0, 0, 0], DARK = [0x4a, 0, 0];
 const smooth = (x: number) => x * x * (3 - 2 * x);
 const [[MX0, MY0], [MX1, MY1]] = MAP_BOX;
 const BUS_DUR = 3.2;
+// harita kutusu kenarlarında 120px yumuşak geçiş: dikdörtgen sınır görünmesin
+const F = 120;
+const EDGE_FADE: React.CSSProperties = {
+  WebkitMaskImage: `linear-gradient(to bottom, transparent ${BOX.y}px, #000 ${BOX.y + F}px, #000 ${BOX.y + BOX.h - F}px, transparent ${BOX.y + BOX.h}px), linear-gradient(to right, transparent 0px, #000 ${F}px, #000 ${W - F}px, transparent ${W}px)`,
+  WebkitMaskComposite: 'source-in', maskComposite: 'intersect',
+};
+// yarı saydam siyah "pill" etiket (dünya koordinatında, ekran pikseli ölçüsünde)
+const Pill: React.FC<{x: number; y: number; text: string; rs: (n: number) => number; size?: number; color?: string; anchor?: 'start' | 'middle' | 'end'; font?: string}> = ({x, y, text, rs, size = 24, color = '#fff', anchor = 'start', font = 'Oswald'}) => {
+  const w = rs(text.length * size * 0.62 + 22), h = rs(size + 14);
+  const left = anchor === 'start' ? x : anchor === 'end' ? x - w : x - w / 2;
+  return (
+    <g>
+      <rect x={left} y={y - h / 2} width={w} height={h} rx={h / 2} fill="rgba(0,0,0,.72)" />
+      <text x={left + w / 2} y={y + rs(size * 0.36)} textAnchor="middle" fontFamily={font} fontWeight={600} fontSize={rs(size)} fill={color} letterSpacing={rs(1.5)}>{text}</text>
+    </g>
+  );
+};
 
 export const MapScene: React.FC = () => {
   const frame = useCurrentFrame();
@@ -27,7 +44,7 @@ export const MapScene: React.FC = () => {
   const growing = infected.filter((x) => x.p < 1);
 
   const tCall = R.t('callStart'), tAmb = R.t('ambStart'), tSp = R.t('gun1'), tChild = R.t('childStart');
-  const mapDim = t < tChild ? (t >= tCall && t < tAmb ? 0.55 : 1) : interpolate(t, [tChild, tChild + 1], [1, 0.2], clamp);
+  const mapDim = t < tChild ? (t >= tCall && t < tAmb ? 0.55 : 1) : interpolate(t, [tChild, tChild + 1], [1, 0.35], clamp);
   const pulse = (i: number) => 0.85 + 0.15 * Math.sin(t * 2 * Math.PI * 0.8 + i * 0.7); // 0.7 ↔ 1.0
   const dkAnk = smooth(interpolate(t, [R.t('darkStart'), R.t('darkEnd')], [0, 1], clamp));
 
@@ -65,9 +82,12 @@ export const MapScene: React.FC = () => {
   const toRed = smooth(interpolate(t, [redT, redT + 0.25], [0, 1], clamp));
   const dotRGB = mixc([255, 255, 255], [255, 30, 30], toRed);
   const IST = ESENLER;
+  const mlA = interpolate(t, [R.t('mamakLabelIn'), R.t('mamakLabelIn+0.3'), R.t('mamakLabelOut-0.3'), R.t('mamakLabelOut')], [0, 1, 1, 0], clamp);
+  const esA = interpolate(t, [R.t('s11+1.8'), R.t('s11+2.2'), R.t('pingEnd-0.4'), R.t('pingEnd')], [0, 1, 1, 0], clamp);
+  const istA = interpolate(t, [tChild, tChild + 0.8], [0, 1], clamp) * (t < R.t('endStart') ? 1 : 0);
 
   return (
-    <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{position: 'absolute', inset: 0}}>
+    <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{position: 'absolute', inset: 0, ...EDGE_FADE}}>
       <defs>
         <clipPath id="boxClip"><rect x={BOX.x} y={BOX.y} width={BOX.w} height={BOX.h} /></clipPath>
         <clipPath id="wipe"><rect x={0} y={BOX.y} width={Math.max(0, wipeX)} height={BOX.h} /></clipPath>
@@ -157,7 +177,6 @@ export const MapScene: React.FC = () => {
                 return a > 0 && (
                   <g key={s.n} opacity={a}>
                     <circle cx={s.p[0]} cy={s.p[1]} r={rs(7)} fill="#0a0a0a" stroke="#fff" strokeWidth={2} vectorEffect="non-scaling-stroke" />
-                    <text x={s.p[0] + rs(s.dx)} y={s.p[1] + rs(s.dy)} textAnchor={s.anchor as any} fontFamily="Oswald" fontWeight={600} fontSize={rs(24)} fill="#fff" stroke="#000" strokeWidth={rs(4)} paintOrder="stroke" letterSpacing={rs(2)}>{s.n}</text>
                   </g>
                 );
               })}
@@ -175,7 +194,7 @@ export const MapScene: React.FC = () => {
                   <g key={r.il}>
                     <path d={r.d} fill="none" stroke="#ff2a2a" strokeWidth={isI ? 3.2 : 2.2} strokeDasharray="9 7" vectorEffect="non-scaling-stroke" mask={`url(#rm${i})`} opacity={0.95} />
                     {pp > 0 && pp < 1 && (
-                      <g transform={`translate(${pos[0]} ${pos[1]}) rotate(${ang})`}>
+                      <g transform={`translate(${pos[0]} ${pos[1]}) rotate(${ang}) scale(${isI ? 2 : 1})`}>
                         <rect x={-rs(11)} y={-rs(5.5)} width={rs(22)} height={rs(11)} rx={rs(2.5)} fill="#f2f2f2" stroke="#ff2a2a" strokeWidth={1.5} vectorEffect="non-scaling-stroke" />
                         <rect x={-rs(7)} y={-rs(3.5)} width={rs(13)} height={rs(4)} fill="#b00000" />
                       </g>
@@ -193,6 +212,32 @@ export const MapScene: React.FC = () => {
               <circle cx={IST[0]} cy={IST[1]} r={rs(6)} fill="#ff2a2a" />
             </g>
           )}
+          {/* istasyon etiketleri en üstte (otobüsler altından geçer) */}
+          {metroP > 0 && stations.map((s) => {
+            const a = interpolate(t, [s.at, s.at + 0.3], [0, 1], clamp) * metroAlpha;
+            return a > 0 && <g key={s.n} opacity={a}><Pill x={s.p[0] + rs(s.dx)} y={s.p[1] + rs(s.dy - 8)} text={s.n} rs={rs} anchor={s.anchor as any} /></g>;
+          })}
+          {/* Esenler etiketi + büyük otobüs ikonu */}
+          {esA > 0 && (
+            <g opacity={esA}>
+              <circle cx={IST[0]} cy={IST[1]} r={rs(6)} fill="#fff" />
+              <Pill x={IST[0]} y={IST[1] - rs(34)} text="ESENLER OTOGARI" rs={rs} anchor="middle" size={24} />
+            </g>
+          )}
+          {/* MAMAK etiketi: noktanın üstünde, ince kırmızı çizgiyle bağlı */}
+          {mlA > 0 && (
+            <g opacity={mlA}>
+              <line x1={MAMAK[0]} y1={MAMAK[1] - rs(10)} x2={MAMAK[0]} y2={MAMAK[1] - rs(62)} stroke="#ff2a2a" strokeWidth={1.5} vectorEffect="non-scaling-stroke" />
+              <Pill x={MAMAK[0]} y={MAMAK[1] - rs(82)} text="MAMAK" rs={rs} anchor="middle" size={28} color="#ff3b3b" font="JetBrains Mono" />
+            </g>
+          )}
+          {/* çocuk sahnesi: İstanbul sınırı + etiket */}
+          {istA > 0 && (
+            <g opacity={istA}>
+              <path d={PROV['İstanbul'].d} fill="#262626" fillOpacity={0.8} stroke="#fff" strokeWidth={1.2} strokeOpacity={0.9} vectorEffect="non-scaling-stroke" />
+              <Pill x={PROV['İstanbul'].cx} y={PROV['İstanbul'].bounds[0][1] - rs(26)} text="İSTANBUL" rs={rs} anchor="middle" size={26} />
+            </g>
+          )}
           {/* çocuk sahnesi: beyaz nokta → 3 nabız → kırmızı */}
           {wA > 0 && (
             <g opacity={wA}>
@@ -203,7 +248,6 @@ export const MapScene: React.FC = () => {
           )}
         </g>
       </g>
-      <rect x={BOX.x} y={BOX.y} width={BOX.w} height={BOX.h} fill="none" stroke="rgba(255,255,255,0.07)" strokeWidth={1} />
     </svg>
   );
 };

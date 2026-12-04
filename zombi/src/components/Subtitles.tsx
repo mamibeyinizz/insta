@@ -19,7 +19,7 @@ export const Subtitles: React.FC = () => {
   if (s.gizli || (!next && t > s.end + 0.8)) return null;
   if (next && !next.gizli ? false : t > s.end + 0.8) return null;
   return (
-    <div style={{position: 'absolute', zIndex: 20, left: 60, width: SUB_MAX_W, top: 1440, height: 180, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+    <div style={{position: 'absolute', zIndex: 20, left: 60, width: SUB_MAX_W, top: 1478, height: 166, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
       <div style={{background: 'rgba(0,0,0,.66)', borderRadius: 16, padding: '20px 32px', textAlign: 'center', fontFamily: OSWALD, fontWeight: 500, fontSize: SUB_FONT, lineHeight: '62px', maxWidth: SUB_MAX_W, boxSizing: 'border-box', width: 'fit-content'}}>
         {s.words.map((w, i) => {
           const wEnd = s.words[i + 1]?.start ?? s.end;
