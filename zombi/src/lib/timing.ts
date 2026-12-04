@@ -13,6 +13,7 @@ export type Resolved = {
   data: PartData;
   sentences: RSentence[];
   totalSec: number;
+  gaps: {id: string; at: number; sure: number; vStart: number}[];
   aligned: boolean;
   t: (ref: Ref) => number; // saniye
   f: (ref: Ref) => number; // kare
@@ -94,24 +95,34 @@ const cache: Record<number, Resolved> = {};
 export const resolvePart = (part: number, audioSec?: number | null): Resolved => {
   const key = part * 1000 + Math.round((audioSec ?? 0) * 10);
   if (cache[key]) return cache[key];
-  const {data, captions} = PARTS[part];
-  const {out, ok} = align(data.subtitles, captions);
+  const {data, captions: raw} = PARTS[part];
+  // ses boşlukları: ham ses zamanı → video zamanı (boşluktan sonrası kayar)
+  const gaps = [...(data.sesBosluklari ?? [])].sort((a, b) => a.at - b.at);
+  const shift = (s: number, end = false) => s + gaps.reduce((a, g) => a + ((end ? s > g.at : s >= g.at) ? g.sure : 0), 0);
+  const captions = raw.map((c: any) => ({...c, startMs: shift(c.startMs / 1000) * 1000, endMs: shift(c.endMs / 1000, true) * 1000}));
+  const subs = data.subtitles.map((x) => ({...x, start: shift(x.start), end: shift(x.end, true)}));
+  const gapsV = gaps.map((g) => ({...g, vStart: shift(g.at) - g.sure}));
+  const {out, ok} = align(subs, captions);
   const byId = Object.fromEntries(out.map((s) => [s.id, s]));
     const estEnd = out.length ? out[out.length - 1].end : data.fallbackSaniye;
-  // süre = ses + 1.5 sn; ses yoksa tahmini senaryo süresi. Son kart sığmazsa son karta kadar uzar.
-  const totalSec = audioSec ? audioSec + 1.2 : Math.max(data.fallbackSaniye, estEnd);
+  // süre = son konuşma bitişi + 2.5 sn
+  const totalSec = audioSec ? estEnd + 2.5 : Math.max(data.fallbackSaniye, estEnd);
   const t = (ref: Ref): number => {
     if (ref === 'end') return totalSec;
+    const me = /^end([+-])(\d+(?:\.\d+)?)$/.exec(ref);
+    if (me) return totalSec + (me[1] === '-' ? -1 : 1) * parseFloat(me[2]);
     const m = /^([A-Za-z0-9_]+)(\.end)?(?:([+-])(\d+(?:\.\d+)?))?$/.exec(ref);
     if (!m) throw new Error(`Geçersiz ref: ${ref}`);
     const off = m[3] ? (m[3] === '-' ? -1 : 1) * parseFloat(m[4]) : 0;
+    const g = gapsV.find((x) => x.id === m[1]);
+    if (g) return (m[2] ? g.vStart + g.sure : g.vStart) + off;
     const bref = data.beats[m[1]];
     if (bref) return t(bref) + off; // anlamsal beat adı
     const s = byId[m[1]];
     if (!s) throw new Error(`Bilinmeyen cümle id/beat: ${m[1]} (${ref})`);
     return (m[2] ? s.end : s.start) + off;
   };
-  return (cache[key] = {data, sentences: out, totalSec, aligned: ok, t, f: (r) => Math.round(t(r) * FPS)});
+  return (cache[key] = {data, sentences: out, totalSec, gaps: gapsV, aligned: ok, t, f: (r) => Math.round(t(r) * FPS)});
 };
 
 export const TimingCtx = createContext<Resolved>(null as any);

@@ -6,7 +6,11 @@ import {useTiming} from '../lib/timing';
 // Dosya yoksa (avail'de değilse) sessiz geçer; eksikler calculateMetadata'da listelenir. Web Audio sentezi YOK.
 export const AudioLayer: React.FC<{part: number; avail: string[]}> = ({part, avail}) => {
   const R = useTiming();
-  const wins = R.data.sessizlikler.map((s) => ({f0: R.f(s.at), f1: R.f(s.at) + Math.round(s.sure * FPS), sfxOnly: !!s.sfxOnly, haric: s.haric ?? []}));
+  const wins = [
+    ...R.data.sessizlikler.map((s) => ({f0: R.f(s.at), f1: R.f(s.at) + Math.round(s.sure * FPS), sfxOnly: !!s.sfxOnly, haric: s.haric ?? []})),
+    // ses boşlukları: ambiyans dahil tam sessizlik
+    ...R.gaps.map((g) => ({f0: Math.round(g.vStart * FPS), f1: Math.round((g.vStart + g.sure) * FPS), sfxOnly: false, haric: [] as string[]})),
+  ];
   const duck = (frame: number, file: string | null) => {
     for (const w of wins) {
       if (frame < w.f0 || frame >= w.f1) continue;
@@ -22,15 +26,30 @@ export const AudioLayer: React.FC<{part: number; avail: string[]}> = ({part, ava
   const voice = `b${part}/voiceover.mp3`;
   const amb = R.data.ambiyans;
   const total = Math.round(R.totalSec * FPS);
+  // seslendirme parçaları [videoKaresi, kaynakKaresi, süre]: boşluklarda bölünür
+  const segs: [number, number, number][] = [];
+  let src = 0, vid = 0;
+  for (const g of R.gaps) {
+    const a = Math.round(g.at * FPS);
+    segs.push([vid, src, a - src]);
+    vid += a - src + Math.round(g.sure * FPS); src = a;
+  }
+  segs.push([vid, src, total - vid]);
+  // son 0.8 sn: −40 dB'e iner (asla dijital sıfır değil)
+  const tail = (f: number) => (f < total - 24 ? 1 : Math.pow(10, (-40 * Math.min(1, (f - (total - 24)) / 24)) / 20));
   return (
     <>
-      {avail.includes(voice) && <Audio src={staticFile(voice)} volume={(f) => duck(f, null)} />}
+      {avail.includes(voice) && segs.map(([from, src0, dur], i) => (
+        <Sequence key={`v${i}`} from={from} durationInFrames={dur} layout="none">
+          <Audio src={staticFile(voice)} startFrom={src0} volume={(f) => duck(f + from, null)} />
+        </Sequence>
+      ))}
       {amb && avail.includes(`sfx/${amb.file}`) && (
         <Audio src={staticFile(`sfx/${amb.file}`)} loop volume={(f) => {
           let s = 0;
           for (let k = 0; k < 4; k++) s += speaking(f - k) ? 1 : 0;
           const g = 1 - (1 - Math.pow(10, amb.duckDb / 20)) * (s / 4);
-          return amb.volume * Math.min(1, f / (amb.fadeIn * FPS)) * g * duck(f, amb.file);
+          return amb.volume * Math.min(1, f / (amb.fadeIn * FPS)) * g * duck(f, amb.file) * tail(f);
         }} />
       )}
       {R.data.sfx.map((s, i) => {
@@ -41,7 +60,7 @@ export const AudioLayer: React.FC<{part: number; avail: string[]}> = ({part, ava
         const vol = s.volume ?? 1;
         return (
           <Sequence key={i} from={from} durationInFrames={dur} layout="none">
-            <Audio src={staticFile(path)} loop={!!s.loop} playbackRate={s.rate ?? 1} volume={(f) => vol * duck(f + from, s.file)} />
+            <Audio src={staticFile(path)} loop={!!s.loop} playbackRate={s.rate ?? 1} volume={(f) => vol * duck(f + from, s.file) * tail(f + from)} />
           </Sequence>
         );
       })}

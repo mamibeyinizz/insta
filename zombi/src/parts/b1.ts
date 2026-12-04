@@ -12,7 +12,7 @@ export const B1: PartData = {
     callStart: 's1', panelIn: 's1', ambStart: 's4',
     mamakLabelIn: 's1+1.6', mamakLabelOut: 's3',
     blackout1: 's3+0.8', // "beni tanımıyor" → 0.3 sn kararma
-    cut1: 's3.end-0.05', heartStart: 's3.end+0.35', // 0.4 sn SFX kesintisi → kalp atışı
+    cut1: 'bosluk1', heartStart: 'bosluk1.end+0.05', // 0.4 sn tam sessizlik → kalp atışı
     impact1: 's5+0.6', // "Ama yürüyordu."
     gun1: 's7', metroStart: 's7+0.5', st1: 's8+0.1', st2: 's8+0.8', st3: 's8+1.3',
     sehirStart: 's9', busFire: 's9+0.9', sehirEnd: 'a3.end-0.1',
@@ -20,16 +20,18 @@ export const B1: PartData = {
     busArrive: 's12+0.3', blackout2: 's12+0.3', pingStart: 's12+0.8', pingEnd: 's13+0.3',
     gun4: 's13', halveStart: 's13+0.4', halveEnd: 's13+2.4', darkStart: 's13+1.0', darkEnd: 's13+2.6',
     childStart: 's15', whiteDot: 's15+0.5', pulse1: 's15+1.2', pulse2: 's15+2.1', pulse3: 's15+3.0',
-    hbOnly: 's15+1.1', silence: 's15+3.6', redDot: 's15+4.2',
+    hbOnly: 's15+1.1', silence: 'bosluk2', redDot: 'bosluk2.end', // 0.6 sn tam sessizlik → kırmızı + impact
     endStart: 's16', voiceEnd: 's16.end',
   },
 
   ambiyans: {file: 'drone_ambience.mp3', volume: 0.05, fadeIn: 0.5, duckDb: -6}, // -26 dB, konuşmada -6 dB
+  // ham seste eklenen gerçek boşluklar (ses dahil her şey susar; sonraki zamanlar kayar)
+  sesBosluklari: [
+    {id: 'bosluk1', at: 15.55, sure: 0.4}, // “Kocam… beni tanımıyor.” hemen sonrası
+    {id: 'bosluk2', at: 49.72, sure: 0.6}, // “…gözlerini” → kırmızı → “açana kadar”
+  ],
   sessizlikler: [
-    // anlatıcı ile çakışan pencerelerde ses kesintisi yalnızca SFX'e uygulanır (seslendirmede boşluk yok)
-    {at: 'cut1', sure: 0.4, sfxOnly: true},
     {at: 'hbOnly', sure: 2.5, sfxOnly: true, haric: ['heartbeat.mp3']}, // 47–49.5: sadece kalp atışı
-    {at: 'silence', sure: 0.6, sfxOnly: true},
   ],
   saatler: [
     {from: 's1+1.6', to: 's2.end', text: '02:14'},
@@ -105,11 +107,11 @@ export const B1: PartData = {
   counters: [
     {id: 'gun', tur: 'step', kf: [{at: 's1', v: 0}, {at: 'gun1', v: 1}, {at: 'gun2', v: 2}, {at: 'gun3', v: 3}, {at: 'gun4', v: 4}]},
     {id: 'telefon', tur: 'duz', kf: [{at: 'callStart', v: 0}, {at: 'ambStart', v: 11}]}, // sahne boyunca lineer, saniyede bir artar
-    {id: 'acil', tur: 'lineer', kf: [{at: 's6+0.5', v: 1}, {at: 's6.end-0.4', v: 17}]},
     {id: 'sehir', tur: 'lineer', kf: [{at: 'sehirStart', v: 0}, {at: 'sehirStart+1.8', v: 60}]},
     {id: 'ankaraOlu', tur: 'lineer', kf: [
-      {at: 'impact1', v: 0}, {at: 'impact1+0.1', v: 1}, {at: 's6.end', v: 17},
-      {at: 'gun1', v: {oran: 0.01}}, {at: 'gun2', v: {oran: 0.05}}, {at: 'gun3', v: {oran: 0.14}},
+      // Gün 0 = ACİL SERVİS sayacı (tek kaynak): 0 → 1 ambulans → 10 → 17 sabah 6
+      {at: 's4+0.3', v: 0}, {at: 's4+0.6', v: 1}, {at: 's6', v: 1}, {at: 's6+1.2', v: 10}, {at: 's6.end-0.4', v: 17},
+      {at: 'metroStart', v: 17}, {at: 'gun2', v: 230000}, {at: 'gun3', v: {oran: 0.14}},
       {at: 'gun4', v: {oran: 0.18}}, {at: 'halveEnd', v: {oran: 0.5}},
     ]},
   ],
@@ -133,7 +135,7 @@ export const B1: PartData = {
     {file: 'bus_door.mp3', at: 'busArrive', volume: 0.8},
     {file: 'impact_low.mp3', at: 'halveStart', volume: 0.9},
     {file: 'impact_low.mp3', at: 'redDot', volume: 1},
-    {file: 'drone_note_low.mp3', at: 'voiceEnd', to: 'end', volume: 0.12}, // final kuyruk: tek düşük drone notası
+    {file: 'drone_note_low.mp3', at: 'end-1.5', to: 'end', volume: 0.12}, // son 1.5 sn: ambiyans + düşük drone notası
   ],
 
   endCard: {

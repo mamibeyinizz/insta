@@ -15,15 +15,26 @@ mv "$OUT/master.mp4" "$V"
 echo "== LOUDNESS ($V)"
 ffmpeg -hide_banner -i "$V" -af ebur128=peak=true -f null - 2>&1 | sed -n '/Summary/,$p' | grep -E "I:|Peak:|LRA:" | tee "$OUT/loudness.txt"
 
-# b) 0.8 sn'den uzun tam sessizlik
-echo "== SESSİZLİK (−50 dB, ≥0.8 sn)"
-SIL=$(ffmpeg -hide_banner -i "$V" -af silencedetect=noise=-50dB:d=0.8 -f null - 2>&1 | grep -E "silence_(start|end)" || true)
-if [ -n "$SIL" ]; then echo "HATA: uzun sessizlik var"; echo "$SIL"; FAIL=1; else echo "OK"; fi
+# b) sessizlik: −60 dB, ≥0.3 sn → sonuç OLMAMALI (kasıtlı boşluklar hariç: b1.ts sesBosluklari, video zamanı)
+echo "== SESSİZLİK (−60 dB, ≥0.3 sn)"
+WL="${WL:-15.55:15.95 50.12:50.72}"
+SIL=$(ffmpeg -hide_banner -i "$V" -af silencedetect=noise=-60dB:d=0.3 -f null - 2>&1 | grep -oE "silence_(start|end): [0-9.]+" | awk '{print $2}' | paste - - || true)
+BAD=$(echo "$SIL" | python3 -c "
+import sys
+wl=[tuple(map(float,x.split(':'))) for x in '$WL'.split()]
+for l in sys.stdin:
+  p=l.split()
+  if not p: continue
+  a=float(p[0]); b=float(p[1]) if len(p)>1 else 1e9
+  if not any(a>=x-0.15 and b<=y+0.15 for x,y in wl): print(f'{a}-{b}')
+")
+echo "tespit: $(echo $SIL)"
+if [ -n "$BAD" ]; then echo "HATA: istenmeyen sessizlik: $BAD"; FAIL=1; else echo "OK"; fi
 
 # c) stiller
 DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$V")
-LAST=$(python3 -c "print(round($DUR-0.5,2))")
-TS="0 1 2.6 5.5 9 16 21.5 29 33 38 45 48.5 50 $LAST"
+E=$(python3 -c "d=$DUR;print(round(d-2.5,2),round(d-1,2),round(d-0.1,2))")
+TS="0 0.1 9 11 21 23 $E"
 for s in $TS; do ffmpeg -v error -y -ss "$s" -i "$V" -frames:v 1 "$OUT/still_$s.png"; done
 
 # d) kontakt sheet
@@ -31,7 +42,7 @@ python3 -I - "$OUT" $TS <<'PY'
 import sys
 from PIL import Image, ImageDraw
 out, ts = sys.argv[1], sys.argv[2:]
-w, h, cols = 360, 640, 7
+w, h, cols = 360, 640, 5
 rows = (len(ts) + cols - 1) // cols
 sh = Image.new('RGB', (w * cols, h * rows), (30, 30, 30))
 for i, s in enumerate(ts):

@@ -3,7 +3,7 @@ import {interpolate, useCurrentFrame} from 'remotion';
 import {BOX, FPS, H, W} from '../lib/config';
 import {counterValue} from '../lib/state';
 import {useTiming} from '../lib/timing';
-import {PROV, PROVINCES} from '../lib/geo';
+import {ESENLER, PROV, PROVINCES} from '../lib/geo';
 import {BEBAS, MONO, OSWALD} from './Hud';
 
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
@@ -20,9 +20,9 @@ export const SceneFx: React.FC = () => {
   // ── [0–4] HOOK: ilk karede tam dolu "ACİL DURUM YAYINI" kartı (hayalî; logo/kurum adı yok)
   const tFlash = R.t('flash');
   if (t < tFlash) {
-    // başlık 0–8. karede glitch ile belirir
-    const gl = frame < 8;
-    const gOp = gl ? [0.2, 0.9, 0.35, 1, 0.6, 1, 0.85, 1][frame] : 1;
+    // kare 0: başlık tam opak ve keskin; glitch 1–8. karelerde
+    const gl = frame >= 1 && frame <= 8;
+    const gOp = gl ? [0.9, 0.35, 1, 0.6, 1, 0.85, 1, 0.9][frame - 1] : 1;
     const gX = gl ? (hash(frame) - 0.5) * 36 : 0;
     // alt satır: seslendirmeyle eş zamanlı daktilo (h0 cümlesi)
     const h0 = R.sentences.find((x) => x.id === 'h0');
@@ -34,15 +34,20 @@ export const SceneFx: React.FC = () => {
     );
     out.push(
       <div key="hook" style={{position: 'absolute', inset: 0}}>
-        {stripe(BOX.y + 120, -1)}
-        <div style={{position: 'absolute', left: 0, top: BOX.y + 176, width: W, height: 400, background: 'rgba(8,8,8,.93)', borderTop: '3px solid #d40000', borderBottom: '3px solid #d40000'}}>
-          <div style={{width: 940, textAlign: 'center', paddingTop: 66, whiteSpace: 'nowrap', fontFamily: BEBAS, fontSize: 124, lineHeight: '130px', color: '#fff', letterSpacing: 4,
+        {stripe(620, -1)}
+        <div style={{position: 'absolute', left: 0, top: 676, width: W, height: 368, background: 'rgba(8,8,8,.93)', borderTop: '3px solid #d40000', borderBottom: '3px solid #d40000'}}>
+          <div style={{width: 940, textAlign: 'center', paddingTop: 50, whiteSpace: 'nowrap', fontFamily: BEBAS, fontSize: 124, lineHeight: '130px', color: '#fff', letterSpacing: 4,
             opacity: gOp, transform: `translateX(${gX}px)`, textShadow: gl ? '6px 0 0 rgba(255,0,40,.9), -6px 0 0 rgba(0,220,255,.6)' : 'none'}}>ACİL DURUM YAYINI</div>
           <div style={{width: 940, textAlign: 'center', marginTop: 38, whiteSpace: 'nowrap', fontFamily: OSWALD, fontWeight: 600, fontSize: 48, lineHeight: '58px', color: '#ff3b3b', letterSpacing: 0}}>
             {line.slice(0, nChar)}<span style={{opacity: 0}}>{line.slice(nChar)}</span>
           </div>
         </div>
-        {stripe(BOX.y + 576, 1)}
+        {stripe(1044, 1)}
+        {/* y 1150–1450: soluk kırmızı Türkiye silueti + son güncelleme */}
+        <svg width={800} height={230} viewBox="40 400 1000 720" preserveAspectRatio="xMidYMid meet" style={{position: 'absolute', left: 70, top: 1160}}>
+          {PROVINCES.map((p) => <path key={p.name} d={p.d} fill="#5a0000" opacity={0.55} />)}
+        </svg>
+        <div style={{position: 'absolute', left: 0, top: 1400, width: 940, textAlign: 'center', fontFamily: MONO, fontWeight: 500, fontSize: 30, lineHeight: '40px', color: '#b04040', letterSpacing: 3}}>SON GÜNCELLEME: GÜN 30</div>
       </div>,
     );
   }
@@ -61,12 +66,12 @@ export const SceneFx: React.FC = () => {
         <div style={{width: 940, textAlign: 'center', fontFamily: MONO, fontWeight: 700, fontSize: 52, color: '#fff', letterSpacing: 4}}>
           <span style={{color: '#ff2a2a'}}>●</span> 112 · {mmss(phone)}
         </div>
-        <svg width={940} height={240} style={{marginTop: 24}}>
+        <svg width={940} height={200} style={{marginTop: 24}}>
           {Array.from({length: N}, (_, i) => {
             const c = (i - (N - 1) / 2) / ((N - 1) / 2);
             const amp = (0.25 + 0.75 * (0.5 + 0.5 * Math.sin(t * 9 + i * 0.9) * Math.sin(t * 5.3 - i * 0.47))) * env * (1 - 0.55 * c * c);
-            const h = 8 + amp * 200;
-            return <rect key={i} x={20 + i * 24.5} y={120 - h / 2} width={14} height={h} rx={7} fill="#ff3b3b" opacity={0.95} />;
+            const h = 8 + amp * 180;
+            return <rect key={i} x={20 + i * 24.5} y={100 - h / 2} width={14} height={h} rx={7} fill="#ff3b3b" opacity={0.95} />;
           })}
         </svg>
       </div>,
@@ -84,7 +89,7 @@ export const SceneFx: React.FC = () => {
     out.push(
       <div key="siren" style={{position: 'absolute', inset: 0, opacity: a * 0.9, background: `conic-gradient(from ${ang}deg at 50% 50%, rgba(255,0,20,.75), rgba(255,0,20,0) 22%, rgba(0,100,255,.75) 50%, rgba(0,100,255,0) 72%, rgba(255,0,20,.75))`, WebkitMaskImage: 'radial-gradient(ellipse at center, transparent 52%, #000 100%)', maskImage: 'radial-gradient(ellipse at center, transparent 52%, #000 100%)'}} />,
     );
-    const er = Math.round(counterValue(R, 'acil', frame));
+    const er = Math.round(counterValue(R, 'ankaraOlu', frame)); // panel ile tek kaynak
     out.push(
       <div key="er" style={{position: 'absolute', left: 60, top: BOX.y + 30, opacity: a}}>
         <div style={{fontFamily: OSWALD, fontWeight: 600, fontSize: 26, letterSpacing: 5, color: '#9a9a9a'}}>ACİL SERVİS</div>
@@ -120,17 +125,38 @@ export const SceneFx: React.FC = () => {
   if (ec && t >= tEnd) {
     const a = interpolate(t, [tEnd, tEnd + 0.4], [0, 1], clamp);
     const idx = ec.flashlar.findIndex((r) => frame >= R.f(r) && frame < R.f(r) + ec.flashKare);
+    const ist = PROV['İstanbul'];
+    const [[ix0, iy0], [ix1, iy1]] = ist.bounds;
+    const vein = interpolate(t, [tEnd + 0.3, R.totalSec - 0.3], [0, 1], clamp); // kenardan içe yavaş damar
+    const blink = Math.floor(t * 2.5) % 2 === 0 ? 1 : 0.15;
+    const pulse = 1 + 0.03 * Math.sin(t * Math.PI * 2 * 0.9);
+    const ctaA = interpolate(t, [tEnd + 0.4, tEnd + 0.8], [0, 1], clamp);
     out.push(
       <div key="end" style={{position: 'absolute', inset: 0, background: '#0a0a0a', opacity: a, zIndex: 5}} />,
       <div key="end2" style={{position: 'absolute', inset: 0, opacity: a, zIndex: 6}}>
         <div style={{position: 'absolute', left: 0, top: 360, width: 940, textAlign: 'center', fontFamily: BEBAS, fontSize: 150, lineHeight: '150px', color: '#fff', letterSpacing: 6, textShadow: '0 0 36px rgba(255,30,30,.6)'}}>{ec.baslik}</div>
-        {idx >= 0 && <EndFlash which={idx} frame={frame} />}
-        <div style={{position: 'absolute', left: 0, top: 1290, width: 940, textAlign: 'center', opacity: interpolate(t, [tEnd + 0.6, tEnd + 1.0], [0, 1], clamp)}}>
-          <div style={{fontFamily: OSWALD, fontWeight: 500, fontSize: 40, color: '#d0d0d0', letterSpacing: 4}}>{ec.alt}</div>
-          <div style={{fontFamily: MONO, fontWeight: 500, fontSize: 32, color: '#ff3b3b', marginTop: 10}}>@korkukurgusu</div>
+        {/* y 700–1250: yalnız kırmızı İstanbul silueti */}
+        <svg width={880} height={550} viewBox={`${ix0 - 4} ${iy0 - 4} ${ix1 - ix0 + 8} ${iy1 - iy0 + 8}`} preserveAspectRatio="xMidYMid meet" style={{position: 'absolute', left: 30, top: 700}}>
+          <defs>
+            <filter id="ecv" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.35" numOctaves={2} seed={7} /><feDisplacementMap in="SourceGraphic" scale={3} /></filter>
+            <clipPath id="ecc"><path d={ist.d} /></clipPath>
+            <mask id="ecm"><path d={ist.d} fill="none" stroke="#fff" strokeWidth={(0.04 + 0.6 * vein) * Math.min(ix1 - ix0, iy1 - iy0)} strokeLinejoin="round" filter="url(#ecv)" /></mask>
+          </defs>
+          <path d={ist.d} fill="#3a0000" />
+          <g clipPath="url(#ecc)"><path d={ist.d} fill="#d40000" mask="url(#ecm)" /></g>
+          <path d={ist.d} fill="none" stroke="#ff2a2a" strokeWidth={0.6} />
+          <circle cx={ESENLER[0]} cy={ESENLER[1]} r={1.6} fill="#ff1a1a" opacity={blink} />
+        </svg>
+        <div style={{position: 'absolute', left: 0, top: 1290, width: 940, display: 'flex', justifyContent: 'center', opacity: ctaA}}>
+          <div style={{border: '2px solid #ff2a2a', borderRadius: 16, padding: '14px 44px', textAlign: 'center', transform: `scale(${pulse})`, boxShadow: `0 0 ${10 + 8 * (pulse - 1) / 0.03}px rgba(255,0,0,.35)`}}>
+            <div style={{fontFamily: OSWALD, fontWeight: 500, fontSize: 44, lineHeight: '54px', color: '#e0e0e0', letterSpacing: 3}}>{ec.alt}</div>
+            <div style={{fontFamily: MONO, fontWeight: 500, fontSize: 36, lineHeight: '46px', color: '#ff3b3b', marginTop: 4}}>@korkukurgusu</div>
+          </div>
         </div>
       </div>,
     );
+    // köprü vb. flaşlar: ayrı 6 karelik tam ekran kesme, haritayla üst üste binmez
+    if (idx >= 0) out.push(<div key="ecflash" style={{position: 'absolute', inset: 0, background: '#050505', zIndex: 60}}><EndFlash which={idx} frame={frame} /></div>);
   }
   return <>{out}</>;
 };

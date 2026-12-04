@@ -19,12 +19,12 @@ const EDGE_FADE: React.CSSProperties = {
   WebkitMaskComposite: 'source-in', maskComposite: 'intersect',
 };
 // yarı saydam siyah "pill" etiket (dünya koordinatında, ekran pikseli ölçüsünde)
-const Pill: React.FC<{x: number; y: number; text: string; rs: (n: number) => number; size?: number; color?: string; anchor?: 'start' | 'middle' | 'end'; font?: string}> = ({x, y, text, rs, size = 24, color = '#fff', anchor = 'start', font = 'Oswald'}) => {
+const Pill: React.FC<{x: number; y: number; text: string; rs: (n: number) => number; size?: number; color?: string; anchor?: 'start' | 'middle' | 'end'; font?: string; bg?: string}> = ({x, y, text, rs, size = 24, color = '#fff', anchor = 'start', font = 'Oswald', bg = 'rgba(0,0,0,.72)'}) => {
   const w = rs(text.length * size * 0.62 + 22), h = rs(size + 14);
   const left = anchor === 'start' ? x : anchor === 'end' ? x - w : x - w / 2;
   return (
     <g>
-      <rect x={left} y={y - h / 2} width={w} height={h} rx={h / 2} fill="rgba(0,0,0,.72)" />
+      <rect x={left} y={y - h / 2} width={w} height={h} rx={h / 2} fill={bg} />
       <text x={left + w / 2} y={y + rs(size * 0.36)} textAnchor="middle" fontFamily={font} fontWeight={600} fontSize={rs(size)} fill={color} letterSpacing={rs(1.5)}>{text}</text>
     </g>
   );
@@ -224,11 +224,11 @@ export const MapScene: React.FC = () => {
               <Pill x={IST[0]} y={IST[1] - rs(34)} text="ESENLER OTOGARI" rs={rs} anchor="middle" size={24} />
             </g>
           )}
-          {/* MAMAK etiketi: noktanın üstünde, ince kırmızı çizgiyle bağlı */}
+          {/* MAMAK etiketi: noktanın sağında (dalga formuyla çakışmasın), siyah hap */}
           {mlA > 0 && (
             <g opacity={mlA}>
-              <line x1={MAMAK[0]} y1={MAMAK[1] - rs(10)} x2={MAMAK[0]} y2={MAMAK[1] - rs(62)} stroke="#ff2a2a" strokeWidth={1.5} vectorEffect="non-scaling-stroke" />
-              <Pill x={MAMAK[0]} y={MAMAK[1] - rs(82)} text="MAMAK" rs={rs} anchor="middle" size={28} color="#ff3b3b" font="JetBrains Mono" />
+              <line x1={MAMAK[0] + rs(10)} y1={MAMAK[1]} x2={MAMAK[0] + rs(34)} y2={MAMAK[1]} stroke="#ff2a2a" strokeWidth={1.5} vectorEffect="non-scaling-stroke" />
+              <Pill x={MAMAK[0] + rs(36)} y={MAMAK[1]} text="MAMAK" rs={rs} anchor="start" size={28} color="#ff3b3b" font="JetBrains Mono" bg="#000" />
             </g>
           )}
           {/* çocuk sahnesi: İstanbul sınırı + etiket */}
