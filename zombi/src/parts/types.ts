@@ -32,6 +32,7 @@ export type PartData = {
   beats: Record<string, Ref>; // anlamsal beat adı → cümle ref'i (bileşenler isimle okur)
   fallbackSaniye: number;
   sesBosluklari?: {id: string; at: number; sure: number}[]; // ham ses saniyesinde eklenen tam sessizlik (sonrası kayar)
+  intentionalSilences?: Ref[]; // QA: yalnız bu ref'lerde başlayan sessizliklere izin (−60 dB, 0.3 sn)
   sessizlikler: {at: Ref; sure: number; sfxOnly?: boolean; haric?: string[]}[]; // haric: bu pencerede susmayan sfx dosyaları
   ambiyans?: {file: string; volume: number; fadeIn: number; duckDb: number}; // konuşmada ducking // sesin kesildiği pencereler (sfxOnly: anlatıcı susmaz)
   saatler: {from: Ref; to: Ref; text: string}[];

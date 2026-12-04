@@ -44,7 +44,7 @@ export const MapScene: React.FC = () => {
   const growing = infected.filter((x) => x.p < 1);
 
   const tCall = R.t('callStart'), tAmb = R.t('ambStart'), tSp = R.t('gun1'), tChild = R.t('childStart');
-  const mapDim = t < tChild ? (t >= tCall && t < tAmb ? 0.55 : 1) : interpolate(t, [tChild, tChild + 1], [1, 0.35], clamp);
+  const mapDim = t < R.t('flash') ? 0 : t < tChild ? (t >= tCall && t < tAmb ? 0.55 : 1) : interpolate(t, [tChild, tChild + 1], [1, 0.35], clamp);
   const pulse = (i: number) => 0.85 + 0.15 * Math.sin(t * 2 * Math.PI * 0.8 + i * 0.7); // 0.7 ↔ 1.0
   const dkAnk = smooth(interpolate(t, [R.t('darkStart'), R.t('darkEnd')], [0, 1], clamp));
 

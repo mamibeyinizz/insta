@@ -30,6 +30,7 @@ export const B1: PartData = {
     {id: 'bosluk1', at: 15.55, sure: 0.4}, // “Kocam… beni tanımıyor.” hemen sonrası
     {id: 'bosluk2', at: 49.72, sure: 0.6}, // “…gözlerini” → kırmızı → “açana kadar”
   ],
+  intentionalSilences: ['bosluk1', 'bosluk2'],
   sessizlikler: [
     {at: 'hbOnly', sure: 2.5, sfxOnly: true, haric: ['heartbeat.mp3']}, // 47–49.5: sadece kalp atışı
   ],
@@ -106,8 +107,8 @@ export const B1: PartData = {
 
   counters: [
     {id: 'gun', tur: 'step', kf: [{at: 's1', v: 0}, {at: 'gun1', v: 1}, {at: 'gun2', v: 2}, {at: 'gun3', v: 3}, {at: 'gun4', v: 4}]},
-    {id: 'telefon', tur: 'duz', kf: [{at: 'callStart', v: 0}, {at: 'ambStart', v: 11}]}, // sahne boyunca lineer, saniyede bir artar
-    {id: 'sehir', tur: 'lineer', kf: [{at: 'sehirStart', v: 0}, {at: 'sehirStart+1.8', v: 60}]},
+    {id: 'telefon', tur: 'duz', kf: [{at: 'callStart', v: 0}, {at: 'ambStart-0.5', v: 11}]}, // sahne boyunca lineer, saniyede bir artar
+    {id: 'sehir', tur: 'lineer', kf: [{at: 'sehirStart', v: 0}, {at: 's9@60', v: 60}]},
     {id: 'ankaraOlu', tur: 'lineer', kf: [
       // Gün 0 = ACİL SERVİS sayacı (tek kaynak): 0 → 1 ambulans → 10 → 17 sabah 6
       {at: 's4+0.3', v: 0}, {at: 's4+0.6', v: 1}, {at: 's6', v: 1}, {at: 's6+1.2', v: 10}, {at: 's6.end-0.4', v: 17},

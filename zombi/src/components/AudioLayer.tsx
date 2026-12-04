@@ -45,12 +45,18 @@ export const AudioLayer: React.FC<{part: number; avail: string[]}> = ({part, ava
         </Sequence>
       ))}
       {amb && avail.includes(`sfx/${amb.file}`) && (
-        <Audio src={staticFile(`sfx/${amb.file}`)} loop volume={(f) => {
+        <Sequence from={0} durationInFrames={total} layout="none"><Audio src={staticFile(`sfx/${amb.file}`)} loop volume={(f) => {
           let s = 0;
           for (let k = 0; k < 4; k++) s += speaking(f - k) ? 1 : 0;
           const g = 1 - (1 - Math.pow(10, amb.duckDb / 20)) * (s / 4);
           return amb.volume * Math.min(1, f / (amb.fadeIn * FPS)) * g * duck(f, amb.file) * tail(f);
-        }} />
+        }} /></Sequence>
+      )}
+      {/* tail drone: son 1.5 sn, −33 dB. Dosya yoksa render sonrası scripts/tail.sh ffmpeg ile ekler */}
+      {avail.includes('sfx/tail_drone.mp3') && (
+        <Sequence from={total - 45} durationInFrames={45} layout="none">
+          <Audio src={staticFile('sfx/tail_drone.mp3')} loop volume={(f) => 0.0224 * tail(f + total - 45)} />
+        </Sequence>
       )}
       {R.data.sfx.map((s, i) => {
         const path = `sfx/${s.file}`;

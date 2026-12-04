@@ -111,6 +111,13 @@ export const resolvePart = (part: number, audioSec?: number | null): Resolved =>
     if (ref === 'end') return totalSec;
     const me = /^end([+-])(\d+(?:\.\d+)?)$/.exec(ref);
     if (me) return totalSec + (me[1] === '-' ? -1 : 1) * parseFloat(me[2]);
+    // kelime ref'i: 's9@60' → s9 cümlesindeki "60" kelimesinin whisper başlangıcı
+    const mw = /^([A-Za-z0-9_]+)@([^+-]+)(?:([+-])(\d+(?:\.\d+)?))?$/.exec(ref);
+    if (mw) {
+      const w = byId[mw[1]]?.words.find((x) => x.w.toLocaleLowerCase('tr').replace(/[^\p{L}\p{N}]/gu, '') === mw[2].toLocaleLowerCase('tr'));
+      if (!w) throw new Error(`Kelime bulunamadı: ${ref}`);
+      return w.start + (mw[3] ? (mw[3] === '-' ? -1 : 1) * parseFloat(mw[4]) : 0);
+    }
     const m = /^([A-Za-z0-9_]+)(\.end)?(?:([+-])(\d+(?:\.\d+)?))?$/.exec(ref);
     if (!m) throw new Error(`Geçersiz ref: ${ref}`);
     const off = m[3] ? (m[3] === '-' ? -1 : 1) * parseFloat(m[4]) : 0;

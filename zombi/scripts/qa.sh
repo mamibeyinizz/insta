@@ -15,9 +15,11 @@ mv "$OUT/master.mp4" "$V"
 echo "== LOUDNESS ($V)"
 ffmpeg -hide_banner -i "$V" -af ebur128=peak=true -f null - 2>&1 | sed -n '/Summary/,$p' | grep -E "I:|Peak:|LRA:" | tee "$OUT/loudness.txt"
 
-# b) sessizlik: −60 dB, ≥0.3 sn → sonuç OLMAMALI (kasıtlı boşluklar hariç: b1.ts sesBosluklari, video zamanı)
+# b) sessizlik: −60 dB, ≥0.3 sn → yalnız intentionalSilences dönebilir; başka sonuç = render BAŞARISIZ
 echo "== SESSİZLİK (−60 dB, ≥0.3 sn)"
-WL="${WL:-15.55:15.95 50.12:50.72}"
+P=$(basename "$V" .mp4 | grep -oE "b[0-9]+$" | tr -d b); P=${P:-1}
+WL=$(node scripts/silences.mjs "$P")  # parts/bX.ts → intentionalSilences
+echo "kasıtlı: $WL"
 SIL=$(ffmpeg -hide_banner -i "$V" -af silencedetect=noise=-60dB:d=0.3 -f null - 2>&1 | grep -oE "silence_(start|end): [0-9.]+" | awk '{print $2}' | paste - - || true)
 BAD=$(echo "$SIL" | python3 -c "
 import sys
@@ -29,7 +31,7 @@ for l in sys.stdin:
   if not any(a>=x-0.15 and b<=y+0.15 for x,y in wl): print(f'{a}-{b}')
 ")
 echo "tespit: $(echo $SIL)"
-if [ -n "$BAD" ]; then echo "HATA: istenmeyen sessizlik: $BAD"; FAIL=1; else echo "OK"; fi
+if [ -n "$BAD" ]; then echo "HATA: istenmeyen sessizlik: $BAD → RENDER BAŞARISIZ"; FAIL=1; else echo "OK"; fi
 
 # c) stiller
 DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$V")

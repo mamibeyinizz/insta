@@ -18,7 +18,7 @@ const calculateMetadata: CalculateMetadataFunction<Props> = async ({props}) => {
   const voice = `b${props.part}/voiceover.mp3`;
   const audioSec = await probe(voice);
   const d = DATA[props.part];
-  const files = [...new Set([...d.sfx.map((s) => `sfx/${s.file}`), ...(d.ambiyans ? [`sfx/${d.ambiyans.file}`] : [])])];
+  const files = [...new Set([...d.sfx.map((s) => `sfx/${s.file}`), ...(d.ambiyans ? [`sfx/${d.ambiyans.file}`] : []), 'sfx/tail_drone.mp3'])];
   const avail: string[] = [];
   if (audioSec) avail.push(voice);
   const missing: string[] = [];
