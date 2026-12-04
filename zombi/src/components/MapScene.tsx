@@ -26,39 +26,39 @@ export const MapScene: React.FC = () => {
   const done = infected.filter((x) => x.p >= 1);
   const growing = infected.filter((x) => x.p < 1);
 
-  const tCall = R.t('s1'), tAmb = R.t('s4'), tSp = R.t('s7'), tChild = R.t('s15');
+  const tCall = R.t('callStart'), tAmb = R.t('ambStart'), tSp = R.t('gun1'), tChild = R.t('childStart');
   const mapDim = t < tChild ? (t >= tCall && t < tAmb ? 0.55 : 1) : interpolate(t, [tChild, tChild + 1], [1, 0.2], clamp);
   const pulse = (i: number) => 0.85 + 0.15 * Math.sin(t * 2 * Math.PI * 0.8 + i * 0.7); // 0.7 ↔ 1.0
-  const dkAnk = smooth(interpolate(t, [R.t('s13+1'), R.t('s13+3.5')], [0, 1], clamp));
+  const dkAnk = smooth(interpolate(t, [R.t('darkStart'), R.t('darkEnd')], [0, 1], clamp));
 
   // hook: flash-forward (Gün 30) + rewind
-  const tFlash = R.t('s0+2.5'), flashEnd = tFlash + 4 / FPS, tRew = R.t('s1-0.15');
+  const tFlash = R.t('flash'), flashEnd = tFlash + 4 / FPS, tRew = R.t('rewindEnd');
   const flashOn = t >= tFlash && t < flashEnd;
   const rew = t >= flashEnd && t < tRew ? (t - flashEnd) / (tRew - flashEnd) : -1;
   const redAll = flashOn || rew >= 0;
   const wipeX = flashOn ? MX1 + 400 : MX1 + 40 - (MX1 - MX0 + 80) * smooth(Math.max(0, rew));
 
   // rotalar & otobüsler
-  const tFire = R.t('s8+1.8'), tIst = R.t('s11+2.3');
-  const routeAlpha = t < R.t('s13') ? 1 : interpolate(t, [R.t('s13'), R.t('s13+1')], [1, 0.25], clamp);
+  const tFire = R.t('busFire'), tIst = R.t('busArrive');
+  const routeAlpha = t < R.t('gun4') ? 1 : interpolate(t, [R.t('gun4'), R.t('gun4+1')], [1, 0.25], clamp);
   const showRoutes = t >= tFire - 0.01;
 
   // metro (stilize)
-  const tM = R.t('s7+0.8');
+  const tM = R.t('metroStart');
   const metroP = interpolate(t, [tM, tM + 2.8], [0, 1], clamp);
   const stations = [
-    {n: 'KIZILAY', p: KIZILAY_S, at: R.t('s7+1.2'), dx: 16, dy: 34, anchor: 'start'},
-    {n: 'ULUS', p: ULUS_S, at: R.t('s7+2.2'), dx: 16, dy: -8, anchor: 'start'},
-    {n: 'AŞTİ', p: ASTI_S, at: R.t('s7+3.2'), dx: -16, dy: 34, anchor: 'end'},
+    {n: 'KIZILAY', p: KIZILAY_S, at: R.t('st1'), dx: 16, dy: 34, anchor: 'start'},
+    {n: 'ULUS', p: ULUS_S, at: R.t('st2'), dx: 16, dy: -8, anchor: 'start'},
+    {n: 'AŞTİ', p: ASTI_S, at: R.t('st3'), dx: -16, dy: 34, anchor: 'end'},
   ];
   const metroD = `M${KIZILAY_S[0]},${KIZILAY_S[1]} L${ULUS_S[0]},${ULUS_S[1]} L${ASTI_S[0]},${ASTI_S[1]}`;
-  const metroAlpha = interpolate(t, [tSp, tSp + 0.4, R.t('s10'), R.t('s10+1')], [0, 1, 1, 0.35], clamp);
+  const metroAlpha = interpolate(t, [tSp, tSp + 0.4, R.t('gun2'), R.t('gun2+1')], [0, 1, 1, 0.35], clamp);
 
-  const mamakA = interpolate(t, [tCall, tCall + 0.4, R.t('s7'), R.t('s7+0.6')], [0, 1, 1, 0], clamp);
-  const pingT0 = R.t('s11+3.0'), pingT1 = R.t('s12+0.8');
+  const mamakA = interpolate(t, [tCall, tCall + 0.4, R.t('gun1'), R.t('gun1+0.6')], [0, 1, 1, 0], clamp);
+  const pingT0 = R.t('pingStart'), pingT1 = R.t('pingEnd');
   const pingA = interpolate(t, [pingT0, pingT0 + 0.2, pingT1 - 0.4, pingT1], [0, 1, 1, 0], clamp);
-  const wDotT = R.t('s15+0.5'), redT = R.t('s16+2.4');
-  const beats = [R.t('s16'), R.t('s16+0.8'), R.t('s16+1.6')];
+  const wDotT = R.t('whiteDot'), redT = R.t('redDot');
+  const beats = [R.t('pulse1'), R.t('pulse2'), R.t('pulse3')];
   const wA = interpolate(t, [wDotT, wDotT + 0.4], [0, 1], clamp);
   const nPulse = beats.reduce((a, b) => a + (t >= b ? 1 : 0), 0);
   const pb = nPulse ? Math.max(0, 1 - (t - beats[nPulse - 1]) / 0.6) : 0; // her atışta kısa halka

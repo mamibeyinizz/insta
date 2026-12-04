@@ -27,8 +27,9 @@ export type EndCard = {baslik: string; alt: string; flashlar: Ref[]; flashKare: 
 
 export type PartData = {
   part: 1 | 2 | 3;
+  beats: Record<string, Ref>; // anlamsal beat adı → cümle ref'i (bileşenler isimle okur)
   fallbackSaniye: number;
-  sessizlikler: {at: Ref; sure: number}[]; // tüm sesin kesildiği pencereler
+  sessizlikler: {at: Ref; sure: number; sfxOnly?: boolean}[]; // sesin kesildiği pencereler (sfxOnly: anlatıcı susmaz)
   saatler: {from: Ref; to: Ref; text: string}[];
   glitchler: Ref[];
   scenes: Scene[];

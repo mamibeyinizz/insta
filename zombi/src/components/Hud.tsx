@@ -33,7 +33,7 @@ export const useUi = () => {
   const frame = useCurrentFrame();
   const R = useTiming();
   const t = frame / FPS;
-  const tChild = R.t('s15'), tEnd = R.t('s17');
+  const tChild = R.t('childStart'), tEnd = R.t('endStart');
   const all = t < tChild ? 1 : interpolate(t, [tChild, tChild + 0.6], [1, 0], clamp);
   const counterOnly = t >= tEnd ? interpolate(t, [tEnd, tEnd + 0.3], [0, 1], clamp) : 0;
   return {all, counterOnly, t, frame, R};
@@ -73,7 +73,7 @@ export const SlotNumber: React.FC<{value: number; prev: number; color: string; s
 export const TopBand: React.FC = () => {
   const {all, counterOnly, t, frame, R} = useUi();
   const day = dayAt(R, frame);
-  const tFlash = R.t('s0+2.5'), flashEnd = tFlash + 4 / FPS, tRew = R.t('s1-0.15'), tEnd = R.t('s17');
+  const tFlash = R.t('flash'), flashEnd = tFlash + 4 / FPS, tRew = R.t('rewindEnd'), tEnd = R.t('endStart');
   let label = String(day);
   if (t < tRew) {
     const hookLabel = t < flashEnd ? 30 : Math.round(30 * (1 - Math.min(1, (t - flashEnd) / (tRew - flashEnd))));
@@ -115,8 +115,8 @@ export const Panel: React.FC = () => {
   const {all, frame, R, t} = useUi();
   const v = panel(R, frame, TURKIYE_NUFUS);
   const pv = panel(R, Math.max(0, frame - 1), TURKIYE_NUFUS);
-  const tc = R.t('s13+0.5');
-  const shaking = t >= tc && t < R.t('s13+3.6');
+  const tc = R.t('halveStart');
+  const shaking = t >= tc && t < R.t('halveEnd+1');
   const jit = shaking ? Math.sin(frame * 2.9) * 4 : 0;
   return (
     <div style={{position: 'absolute', left: 50, top: 1180, width: 900, height: 240, opacity: all, zIndex: 10}}>

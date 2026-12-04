@@ -25,8 +25,8 @@ export const Overlays: React.FC = () => {
   const g = glitchState(R, frame);
   const ox = Math.floor(hash(Math.floor(frame / 2)) * 256), oy = Math.floor(hash(Math.floor(frame / 2) + 9) * 256);
   // nefes alan vinyet; Gün 4 sahnesinde daralır ve kalp atışıyla titreşir
-  const tc0 = R.t('s13'), tc1 = R.t('s15');
-  const tRel = R.t('s17');
+  const tc0 = R.t('gun4'), tc1 = R.t('childStart');
+  const tRel = R.t('endStart');
   const squeeze = t < tc0 ? 0 : t > tRel ? Math.max(0, 1 - (t - tRel) / 0.6) : t > tc1 ? 1 : (t - tc0) / (tc1 - tc0);
   const breathe = 0.5 + 0.5 * Math.sin((t / 4) * 2 * Math.PI);
   const beatHz = 1.0 + 1.1 * squeeze;

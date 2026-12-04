@@ -36,8 +36,13 @@ const lev = (a: string, b: string) => {
 
 // whisper kelime damgalarını altyazı cümlelerine sırayla hizala (ses yoksa captions boş → tahmini zamanlar).
 const align = (sents: Sentence[], caps: Caption[]): {out: RSentence[]; ok: boolean} => {
-  const spoken = sents.filter((s) => !s.gizli);
-  const cw = caps.map((c) => ({n: norm(c.text), s: c.startMs / 1000, e: c.endMs / 1000})).filter((c) => c.n);
+  const spoken = sents; // gizli yalnızca görünürlük; konuşulan cümleler hizalanır
+  // whisper token'larını kelimelere birleştir (boşlukla başlayan token yeni kelime)
+  const merged: Caption[] = [];
+  for (const c of caps) {
+    if (!merged.length || /^\s/.test(c.text)) merged.push({...c}); else { const l = merged[merged.length - 1]; l.text += c.text; l.endMs = c.endMs; }
+  }
+  const cw = merged.map((c) => ({n: norm(c.text), s: c.startMs / 1000, e: c.endMs / 1000})).filter((c) => c.n);
   let ci = 0, matched = 0, total = 0;
   const words = new Map<string, Word[]>();
   for (const s of spoken) {
@@ -92,21 +97,19 @@ export const resolvePart = (part: number, audioSec?: number | null): Resolved =>
   const {data, captions} = PARTS[part];
   const {out, ok} = align(data.subtitles, captions);
   const byId = Object.fromEntries(out.map((s) => [s.id, s]));
-  const lastSpoken = [...out].filter((s) => !s.gizli).pop();
-  // son kart başlangıcı: son konuşma cümlesi bittikten 0.4 sn sonra (whisper ile kayar)
-  const endCard = out.find((s) => s.gizli && s === out[out.length - 1]);
-  const endCardLen = endCard ? endCard.end - endCard.start : 0;
-  if (ok && endCard && lastSpoken) { endCard.start = lastSpoken.end + 0.4; endCard.end = endCard.start + endCardLen; }
-  const estEnd = out.length ? out[out.length - 1].end : data.fallbackSaniye;
+    const estEnd = out.length ? out[out.length - 1].end : data.fallbackSaniye;
   // süre = ses + 1.5 sn; ses yoksa tahmini senaryo süresi. Son kart sığmazsa son karta kadar uzar.
   const totalSec = audioSec ? Math.max(audioSec + 1.5, estEnd) : Math.max(data.fallbackSaniye, estEnd);
   const t = (ref: Ref): number => {
     if (ref === 'end') return totalSec;
     const m = /^([A-Za-z0-9_]+)(\.end)?(?:([+-])(\d+(?:\.\d+)?))?$/.exec(ref);
     if (!m) throw new Error(`Geçersiz ref: ${ref}`);
+    const off = m[3] ? (m[3] === '-' ? -1 : 1) * parseFloat(m[4]) : 0;
+    const bref = data.beats[m[1]];
+    if (bref) return t(bref) + off; // anlamsal beat adı
     const s = byId[m[1]];
-    if (!s) throw new Error(`Bilinmeyen cümle id: ${m[1]} (${ref})`);
-    return (m[2] ? s.end : s.start) + (m[3] ? (m[3] === '-' ? -1 : 1) * parseFloat(m[4]) : 0);
+    if (!s) throw new Error(`Bilinmeyen cümle id/beat: ${m[1]} (${ref})`);
+    return (m[2] ? s.end : s.start) + off;
   };
   return (cache[key] = {data, sentences: out, totalSec, aligned: ok, t, f: (r) => Math.round(t(r) * FPS)});
 };

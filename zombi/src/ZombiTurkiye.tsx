@@ -15,7 +15,7 @@ const Inner: React.FC<Props> = ({part, avail}) => {
   const frame = useCurrentFrame();
   const R = useMemoR(part);
   // 8px / 10 kare sarsıntı: "Ama yürüyordu." darbesi
-  const k = frame - R.f('s5+2.0');
+  const k = frame - R.f('impact1');
   const decay = k >= 0 && k < 10 ? 1 - k / 10 : 0;
   const g = glitchState(R, frame);
   const dx = Math.sin(k * 2.9) * 8 * decay + (g ? (g % 2 ? 10 : -8) : 0);

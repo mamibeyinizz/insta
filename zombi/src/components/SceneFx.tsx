@@ -18,7 +18,7 @@ export const SceneFx: React.FC = () => {
   const out: React.ReactNode[] = [];
 
   // ── [0–4] HOOK: ilk karede tam dolu "ACİL DURUM YAYINI" kartı (hayalî; logo/kurum adı yok)
-  const tFlash = R.t('s0+2.5');
+  const tFlash = R.t('flash');
   if (t < tFlash) {
     const flick = frame > 6 && frame % 17 < 2 ? 0.82 : 1;
     const shift = frame < 4 ? (frame % 2 ? 14 : -10) : 0;
@@ -38,7 +38,7 @@ export const SceneFx: React.FC = () => {
   }
 
   // ── [4–12] TELEFON: ses dalgası + 112 sayacı
-  const tCall = R.t('s1'), tAmb = R.t('s4');
+  const tCall = R.t('callStart'), tAmb = R.t('ambStart');
   if (t >= tCall && t < tAmb) {
     const a = interpolate(t, [tCall, tCall + 0.3, tAmb - 0.4, tAmb], [0, 1, 1, 0], clamp);
     const phone = counterValue(R, 'telefon', frame);
@@ -63,13 +63,13 @@ export const SceneFx: React.FC = () => {
     );
   }
   // "beni tanımıyor" → ekran 0.3 sn kararır
-  const tBlack1 = R.t('s3+1.0');
+  const tBlack1 = R.t('blackout1');
   if (t >= tBlack1 && t < tBlack1 + 0.3) out.push(<div key="b1" style={{position: 'absolute', inset: 0, background: '#000', zIndex: 50}} />);
 
   // ── [12–20] AMBULANS: dönen mavi-kırmızı siren vinyeti + acil servis sayacı
-  const tChild = R.t('s15');
-  if (t >= tAmb && t < R.t('s7')) {
-    const a = interpolate(t, [tAmb, tAmb + 0.4, R.t('s7') - 0.4, R.t('s7')], [0, 1, 1, 0], clamp);
+  const tChild = R.t('childStart');
+  if (t >= tAmb && t < R.t('gun1')) {
+    const a = interpolate(t, [tAmb, tAmb + 0.4, R.t('gun1') - 0.4, R.t('gun1')], [0, 1, 1, 0], clamp);
     const ang = (t * 360 * 0.9) % 360;
     out.push(
       <div key="siren" style={{position: 'absolute', inset: 0, opacity: a * 0.9, background: `conic-gradient(from ${ang}deg at 50% 50%, rgba(255,0,20,.75), rgba(255,0,20,0) 22%, rgba(0,100,255,.75) 50%, rgba(0,100,255,0) 72%, rgba(255,0,20,.75))`, WebkitMaskImage: 'radial-gradient(ellipse at center, transparent 52%, #000 100%)', maskImage: 'radial-gradient(ellipse at center, transparent 52%, #000 100%)'}} />,
@@ -84,8 +84,8 @@ export const SceneFx: React.FC = () => {
   }
 
   // ── [20–30] 60 ŞEHİR sayacı (sağ üst, güvenli alan içinde)
-  if (t >= R.t('s9') && t < R.t('s13')) {
-    const a = interpolate(t, [R.t('s9'), R.t('s9+0.3'), R.t('s12'), R.t('s12+0.6')], [0, 1, 1, 0], clamp);
+  if (t >= R.t('sehirStart') && t < R.t('gun4')) {
+    const a = interpolate(t, [R.t('sehirStart'), R.t('sehirStart+0.3'), R.t('sehirEnd'), R.t('sehirEnd+0.6')], [0, 1, 1, 0], clamp);
     const n = Math.round(counterValue(R, 'sehir', frame));
     out.push(
       <div key="sehir" style={{position: 'absolute', left: 540, width: 400, top: BOX.y + 24, opacity: a, textAlign: 'right'}}>
@@ -96,7 +96,7 @@ export const SceneFx: React.FC = () => {
   }
 
   // ── Esenler'e varış: 0.5 sn tam siyah
-  const tBlack2 = R.t('s11+2.5');
+  const tBlack2 = R.t('blackout2');
   if (t >= tBlack2 && t < tBlack2 + 0.5) out.push(<div key="b2" style={{position: 'absolute', inset: 0, background: '#000', zIndex: 50}} />);
 
   // ── Çocuk sahnesi: sessizlik anında ekran tamamen sade (UI zaten söndü)
@@ -104,7 +104,7 @@ export const SceneFx: React.FC = () => {
 
   // ── [56–60] SON KART
   const ec = R.data.endCard;
-  const tEnd = R.t('s17');
+  const tEnd = R.t('endStart');
   if (ec && t >= tEnd) {
     const a = interpolate(t, [tEnd, tEnd + 0.4], [0, 1], clamp);
     const idx = ec.flashlar.findIndex((r) => frame >= R.f(r) && frame < R.f(r) + ec.flashKare);
