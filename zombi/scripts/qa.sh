@@ -33,6 +33,29 @@ for l in sys.stdin:
 echo "tespit: $(echo $SIL)"
 if [ -n "$BAD" ]; then echo "HATA: istenmeyen sessizlik: $BAD → RENDER BAŞARISIZ"; FAIL=1; else echo "OK"; fi
 
+# b2) kuyruk: son 2.5 sn, highpass 150 sonrası RMS ≥ −40 dBFS ve hiçbir 0.25 sn penceresi < −50 dBFS
+echo "== KUYRUK (HP150, son 2.5 sn)"
+TAILR=$(python3 - "$V" <<'PY'
+import sys, subprocess, numpy as np
+path=sys.argv[1]; sr=48000
+def dec(af=None):
+    c=['ffmpeg','-v','error','-i',path,'-vn','-ac','1','-ar',str(sr)]+(['-af',af] if af else [])+['-f','f32le','-']
+    return np.frombuffer(subprocess.run(c,capture_output=True).stdout,dtype=np.float32).astype(np.float64)
+db=lambda x: 20*np.log10(max(np.sqrt(np.mean(x*x)),1e-12))
+hp=dec('highpass=f=150'); n=len(hp); a=n-int(2.5*sr)
+rms=db(hp[a:]); mn=min(db(hp[a+i*12000:a+(i+1)*12000]) for i in range(int(2.5*sr)//12000))
+print(f"{rms:.1f} {mn:.1f}")
+PY
+)
+TR=$(echo $TAILR | cut -d' ' -f1); TM=$(echo $TAILR | cut -d' ' -f2)
+echo "RMS=${TR} dBFS, min0.25s=${TM} dBFS"
+if python3 -c "import sys;sys.exit(0 if float('$TR')<-40 or float('$TM')<-50 else 1)"; then echo "HATA: kuyruk çok sessiz → RENDER BAŞARISIZ"; FAIL=1; else echo "OK"; fi
+
+# eksik SFX listesi (render sonunda her seferinde)
+echo "== EKSİK SES DOSYALARI"
+MISS=""; for f in $(grep -oE "file: '[^']+'" src/parts/b${P:-1}.ts | cut -d"'" -f2 | sort -u); do [ -f "public/sfx/$f" ] || MISS="$MISS $f"; done
+echo "${MISS:- yok}"
+
 # c) stiller
 DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$V")
 E=$(python3 -c "d=$DUR;print(round(d-2.5,2),round(d-1,2),round(d-0.1,2))")
