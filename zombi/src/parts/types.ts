@@ -1,0 +1,40 @@
+// Ortak bölüm şeması. Tüm zamanlamalar `subtitles[]` cümle başlangıçlarından türetilir (Ref).
+// Ref: 's7' (cümle başı) | 's7.end' (cümle sonu) | 's7+1.5' / 's7.end-0.4' (ofset, sn) | 'end' (video sonu)
+export type Ref = string;
+
+export type Sentence = {id: string; text: string; start: number; end: number; gizli?: boolean};
+
+export type FocusName = 'turkiye' | 'mamak' | 'ankara' | 'istanbul' | 'kizilay' | 'asti';
+export type CamKf = {at: Ref; scale: number; focus: FocusName; sure?: number /* sn; verilmezse bir sonraki kf'ye kadar */};
+
+export type SceneKind = 'hook' | 'call' | 'ambulance' | 'ankara' | 'spread' | 'collapse' | 'child' | 'endcard' | 'generic';
+export type Scene = {id: string; kind: SceneKind; from: Ref; to: Ref; camera: CamKf[]};
+
+export type ProvinceEvent = {
+  il: string;
+  gun: number; // hangi gün beat'ine bağlı (bilgi + varsayılan zaman)
+  at?: Ref; // verilmezse gün beat'i
+  stil?: 'kenar' | 'merkez' | 'nokta'; // kenar: kenardan içe damar · merkez: Mamak'tan radyal · nokta: dolgu yok
+  kayip?: number; // il nüfusunun bu oranı "yaşayan ölü" olur (Türkiye sayacı için, senaryo parametresi)
+};
+
+export type CounterValue = number | {oran: number}; // oran: Ankara nüfusuna oran
+export type Counter = {id: string; tur: 'step' | 'lineer'; kf: {at: Ref; v: CounterValue}[]};
+
+export type Sfx = {file: string; at: Ref; to?: Ref; volume?: number; loop?: boolean; rate?: number};
+
+export type EndCard = {baslik: string; alt: string; flashlar: Ref[]; flashKare: number; sayacAtlama: {from: string; to: string; at: Ref}};
+
+export type PartData = {
+  part: 1 | 2 | 3;
+  fallbackSaniye: number;
+  sessizlikler: {at: Ref; sure: number}[]; // tüm sesin kesildiği pencereler
+  saatler: {from: Ref; to: Ref; text: string}[];
+  glitchler: Ref[];
+  scenes: Scene[];
+  provinceTimeline: ProvinceEvent[];
+  subtitles: Sentence[];
+  counters: Counter[];
+  sfx: Sfx[];
+  endCard: EndCard | null;
+};

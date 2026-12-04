@@ -4,11 +4,13 @@
   "private": true,
   "scripts": {
     "studio": "remotion studio",
-    "render": "remotion render ZombiTurkiye out/zombi-turkiye-b1.mp4 --codec h264"
+    "render": "remotion render ZombiTurkiye-B1 out/zombi-turkiye-b1.mp4 --codec h264 --crf 20"
   },
   "dependencies": {
+    "@remotion/captions": "^4.0.548",
     "@remotion/cli": "^4.0.548",
     "@remotion/google-fonts": "^4.0.548",
+    "@remotion/install-whisper-cpp": "^4.0.548",
     "@remotion/media": "^4.0.548",
     "@remotion/media-utils": "^4.0.548",
     "@types/d3-geo": "^3.1.1",

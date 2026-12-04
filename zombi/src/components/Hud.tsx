@@ -1,22 +1,22 @@
 import React from 'react';
-import {interpolate, useCurrentFrame} from 'remotion';
-import {staticFile, delayRender, continueRender} from 'remotion';
-import {FPS, W} from '../lib/config';
-import {dayAt, infectedPercent} from '../lib/day';
-import {camera, toScreen} from '../lib/camera';
-import {MAMAK} from '../lib/geo';
-import {ORIGIN, SEGMENT_METINLERI} from '../data/timeline';
+import {interpolate, useCurrentFrame, staticFile, delayRender, continueRender} from 'remotion';
+import {FPS} from '../lib/config';
+import {useTiming} from '../lib/timing';
+import {counterValue, dayAt, panel} from '../lib/state';
+import {TURKIYE_NUFUS} from '../data/population';
 
 // Fontlar public/fonts içinde yerel (render sırasında ağ gerekmesin)
 export const BEBAS = "'Bebas Neue'";
 export const OSWALD = "'Oswald'";
+export const MONO = "'JetBrains Mono'";
+const LATIN = 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122';
+const EXT = 'U+0100-0130,U+0132-02BA';
 const fontFiles: [string, number, string, string][] = [
-  ['Bebas Neue', 400, 'BebasNeue-400-latin.woff2', 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122'],
-  ['Bebas Neue', 400, 'BebasNeue-400-ext.woff2', 'U+0100-0130,U+0132-02BA'],
-  ['Oswald', 500, 'Oswald-500-latin.woff2', 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122'],
-  ['Oswald', 500, 'Oswald-500-ext.woff2', 'U+0100-0130,U+0132-02BA'],
-  ['Oswald', 600, 'Oswald-600-latin.woff2', 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122'],
-  ['Oswald', 600, 'Oswald-600-ext.woff2', 'U+0100-0130,U+0132-02BA'],
+  ['Bebas Neue', 400, 'BebasNeue-400-latin.woff2', LATIN], ['Bebas Neue', 400, 'BebasNeue-400-ext.woff2', EXT],
+  ['Oswald', 500, 'Oswald-500-latin.woff2', LATIN], ['Oswald', 500, 'Oswald-500-ext.woff2', EXT],
+  ['Oswald', 600, 'Oswald-600-latin.woff2', LATIN], ['Oswald', 600, 'Oswald-600-ext.woff2', EXT],
+  ['JetBrains Mono', 500, 'JetBrainsMono-500-latin.woff2', LATIN], ['JetBrains Mono', 500, 'JetBrainsMono-500-ext.woff2', EXT],
+  ['JetBrains Mono', 700, 'JetBrainsMono-700-latin.woff2', LATIN], ['JetBrains Mono', 700, 'JetBrainsMono-700-ext.woff2', EXT],
 ];
 if (typeof document !== 'undefined') {
   const h = delayRender('fonts');
@@ -28,57 +28,108 @@ if (typeof document !== 'undefined') {
 }
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 
-export const Counter: React.FC = () => {
+/** Arayüz görünürlüğü: çocuk sahnesinde söner, son kartta sadece sayaç döner. */
+export const useUi = () => {
   const frame = useCurrentFrame();
-  const day = Math.floor(dayAt(frame) + 1e-6);
-  const pct = Math.round(infectedPercent(frame));
-  return (
-    <>
-      <div style={{position: 'absolute', left: 0, top: 0, width: W, height: 470, background: 'linear-gradient(#0a0a0a 55%, rgba(10,10,10,0))'}} />
-      <div style={{position: 'absolute', left: 0, width: W - 140 + 60, top: 105, textAlign: 'center', fontFamily: BEBAS, fontSize: 180, lineHeight: '190px', color: '#fff', letterSpacing: 4, textShadow: '0 0 30px rgba(255,255,255,.25)'}}>
-        GÜN {day}
-      </div>
-      <div style={{position: 'absolute', left: 0, width: W - 140 + 60, top: 300, textAlign: 'center', fontFamily: OSWALD, fontWeight: 600, fontSize: 58, lineHeight: '70px', color: '#ff3b3b', letterSpacing: 5}}>
-        ENFEKTE: %{pct}
-      </div>
-    </>
-  );
+  const R = useTiming();
+  const t = frame / FPS;
+  const tChild = R.t('s15'), tEnd = R.t('s17');
+  const all = t < tChild ? 1 : interpolate(t, [tChild, tChild + 0.6], [1, 0], clamp);
+  const counterOnly = t >= tEnd ? interpolate(t, [tEnd, tEnd + 0.3], [0, 1], clamp) : 0;
+  return {all, counterOnly, t, frame, R};
 };
 
-export const IntroLabel: React.FC = () => {
-  const frame = useCurrentFrame();
-  const t = frame / FPS;
-  const a = interpolate(t, [0.6, 1.2, 4.6, 5.6], [0, 1, 1, 0], clamp);
-  if (a <= 0) return null;
-  const [sx, sy] = toScreen(camera(frame), MAMAK[0], MAMAK[1]);
+// ───── slot / odometre sayı ─────
+const LH = 52;
+const DIGIT_W = 0.62;
+const Col: React.FC<{roll: number; size: number}> = ({roll, size}) => (
+  <div style={{height: LH, width: size * DIGIT_W, overflow: 'hidden'}}>
+    <div style={{transform: `translateY(${-(roll % 10) * LH}px)`}}>
+      {Array.from({length: 11}, (_, i) => <div key={i} style={{height: LH, lineHeight: `${LH}px`, textAlign: 'center'}}>{i % 10}</div>)}
+    </div>
+  </div>
+);
+export const SlotNumber: React.FC<{value: number; prev: number; color: string; size?: number; jitter?: number}> = ({value, prev, color, size = 44, jitter = 0}) => {
+  const v = Math.max(0, value);
+  const vi = Math.round(v);
+  const nd = Math.max(1, String(vi).length);
+  const cols: React.ReactNode[] = [];
+  for (let k = nd - 1; k >= 0; k--) {
+    const pk = Math.pow(10, k);
+    // hızlı değişen basamaklar sürekli "slot" gibi döner; durağan olanlar tam rakamda durur
+    const moving = Math.abs(v - Math.max(0, prev)) / pk > 0.05;
+    const roll = moving ? v / pk : Math.floor(vi / pk);
+    cols.push(<Col key={`c${k}`} roll={roll} size={size} />);
+    if (k > 0 && k % 3 === 0) cols.push(<div key={`d${k}`} style={{width: size * 0.34, textAlign: 'center', height: LH, lineHeight: `${LH}px`}}>.</div>);
+  }
   return (
-    <div style={{position: 'absolute', left: sx + 36, top: sy - 96, opacity: a, fontFamily: OSWALD, fontWeight: 600, fontSize: 46, color: '#fff', letterSpacing: 3, whiteSpace: 'nowrap'}}>
-      <div style={{background: 'rgba(0,0,0,.65)', padding: '6px 18px', borderLeft: '6px solid #ff2a2a'}}>{ORIGIN.etiket}</div>
-      <div style={{width: 2, height: 52, background: '#ff2a2a', marginLeft: -36 + 34, marginTop: 0, transform: 'translateX(-34px) rotate(0deg)', opacity: 0}} />
+    <div style={{display: 'flex', justifyContent: 'flex-end', fontFamily: MONO, fontWeight: 700, fontSize: size, color, fontVariantNumeric: 'tabular-nums', transform: `translateX(${jitter}px)`}}>
+      {cols}
     </div>
   );
 };
 
-export const BigText: React.FC = () => {
-  const frame = useCurrentFrame();
-  const t = frame / FPS;
-  const {metin, aralik} = SEGMENT_METINLERI.yetmisIkiSaat;
-  const a = interpolate(t, [aralik[0], aralik[0] + 0.4, aralik[1] - 0.5, aralik[1]], [0, 1, 1, 0], clamp);
-  const s = interpolate(t, [aralik[0], aralik[0] + 0.5], [1.25, 1], {...clamp});
-  const end = SEGMENT_METINLERI.devam;
-  const b = interpolate(t, [end.baslangic, end.baslangic + 0.5], [0, 1], clamp);
+// ───── üst bant: GÜN X + saat (y 90–330) ─────
+export const TopBand: React.FC = () => {
+  const {all, counterOnly, t, frame, R} = useUi();
+  const day = dayAt(R, frame);
+  const tFlash = R.t('s0+2.5'), flashEnd = tFlash + 4 / FPS, tRew = R.t('s1-0.15'), tEnd = R.t('s17');
+  let label = String(day);
+  if (t < tRew) {
+    const hookLabel = t < flashEnd ? 30 : Math.round(30 * (1 - Math.min(1, (t - flashEnd) / (tRew - flashEnd))));
+    label = String(hookLabel);
+  }
+  let alpha = all;
+  if (t >= tEnd) {
+    const ec = R.data.endCard;
+    const jump = ec ? R.t(ec.sayacAtlama.at) : 1e9;
+    label = t >= jump ? ec!.sayacAtlama.to : ec!.sayacAtlama.from;
+    const fade = t >= jump + 0.5 ? interpolate(t, [jump + 0.5, jump + 0.9], [1, 0], clamp) : 1;
+    alpha = counterOnly * fade;
+  }
+  const clock = R.data.saatler.find((s) => t >= R.t(s.from) && t < R.t(s.to));
+  const clockA = clock ? interpolate(t, [R.t(clock.from), R.t(clock.from) + 0.3, R.t(clock.to) - 0.3, R.t(clock.to)], [0, 1, 1, 0], clamp) : 0;
   return (
-    <>
-      {a > 0 && (
-        <div style={{position: 'absolute', left: 0, width: W - 80, top: 530, textAlign: 'center', fontFamily: BEBAS, fontSize: 170, color: '#ff2a2a', opacity: a, transform: `scale(${s})`, letterSpacing: 6, textShadow: '0 0 40px rgba(255,0,0,.7)'}}>
-          {metin}
-        </div>
-      )}
-      {b > 0 && (
-        <div style={{position: 'absolute', left: 0, width: W - 80, top: 1140, textAlign: 'center', fontFamily: BEBAS, fontSize: 112, color: '#fff', opacity: b, letterSpacing: 6, transform: `scale(${0.92 + 0.08 * b})`, textShadow: '0 0 30px rgba(255,40,40,.8)'}}>
-          {end.metin}
-        </div>
-      )}
-    </>
+    <div style={{position: 'absolute', left: 0, top: 90, width: 1080, height: 240, opacity: alpha, zIndex: 10}}>
+      <div style={{width: 940, textAlign: 'center', fontFamily: BEBAS, fontSize: 150, lineHeight: '160px', color: '#fff', letterSpacing: 4, textShadow: '0 0 28px rgba(255,255,255,.2)'}}>
+        GÜN {label}
+      </div>
+      <div style={{width: 940, textAlign: 'center', fontFamily: MONO, fontWeight: 700, fontSize: 48, lineHeight: '60px', color: '#ff2a2a', letterSpacing: 4, opacity: clockA, textShadow: '0 0 16px rgba(255,0,0,.5)'}}>
+        {clock?.text ?? '00:00'}
+      </div>
+    </div>
   );
 };
+
+// ───── veri paneli (y 1180–1420) ─────
+const Card: React.FC<{title: string; alive: number; dead: number; pAlive: number; pDead: number; jitter?: number}> = ({title, alive, dead, pAlive, pDead, jitter = 0}) => (
+  <div style={{width: 435, height: 214, boxSizing: 'border-box', background: 'rgba(14,14,14,.78)', border: '1px solid rgba(190,0,0,.7)', borderRadius: 10, padding: '10px 20px', boxShadow: '0 0 24px rgba(160,0,0,.15) inset'}}>
+    <div style={{fontFamily: OSWALD, fontWeight: 600, fontSize: 28, letterSpacing: 5, color: '#ff3b3b', marginBottom: 0}}>{title}</div>
+    <div style={{fontFamily: OSWALD, fontWeight: 500, fontSize: 20, letterSpacing: 3, color: '#9a9a9a'}}>YAŞAYAN</div>
+    <SlotNumber value={alive} prev={pAlive} color="#ffffff" size={44} jitter={jitter} />
+    <div style={{fontFamily: OSWALD, fontWeight: 500, fontSize: 20, letterSpacing: 3, color: '#9a9a9a', marginTop: -2}}>YAŞAYAN ÖLÜ</div>
+    <SlotNumber value={dead} prev={pDead} color="#ff3030" size={44} />
+  </div>
+);
+export const Panel: React.FC = () => {
+  const {all, frame, R, t} = useUi();
+  const v = panel(R, frame, TURKIYE_NUFUS);
+  const pv = panel(R, Math.max(0, frame - 1), TURKIYE_NUFUS);
+  const tc = R.t('s13+0.5');
+  const shaking = t >= tc && t < R.t('s13+3.6');
+  const jit = shaking ? Math.sin(frame * 2.9) * 4 : 0;
+  return (
+    <div style={{position: 'absolute', left: 50, top: 1180, width: 900, height: 240, opacity: all, zIndex: 10}}>
+      <div style={{display: 'flex', gap: 20}}>
+        <Card title="TÜRKİYE" alive={v.turkiyeAlive} dead={v.turkiyeDead} pAlive={pv.turkiyeAlive} pDead={pv.turkiyeDead} />
+        <Card title="ANKARA" alive={v.ankaraAlive} dead={v.ankaraDead} pAlive={pv.ankaraAlive} pDead={pv.ankaraDead} jitter={jit} />
+      </div>
+      <div style={{marginTop: 2, fontFamily: OSWALD, fontWeight: 500, fontSize: 22, color: '#7d7d7d', letterSpacing: 2}}>Başlangıç nüfusu: TÜİK 2025</div>
+    </div>
+  );
+};
+
+export const KurguTag: React.FC = () => (
+  <div style={{position: 'absolute', left: 40, top: 40, fontFamily: OSWALD, fontWeight: 500, fontSize: 28, letterSpacing: 4, color: '#888', opacity: 0.6}}>KURGU</div>
+);
+void counterValue;

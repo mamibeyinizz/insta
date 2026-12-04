@@ -1,32 +1,45 @@
-import React from 'react';
-import {AbsoluteFill, Audio, staticFile, useCurrentFrame} from 'remotion';
+import React, {useMemo} from 'react';
+import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {COLORS, FPS} from './lib/config';
-import {SARSINTI_SN} from './data/timeline';
+import {TimingCtx, resolvePart} from './lib/timing';
 import {MapScene} from './components/MapScene';
-import {BigText, Counter, IntroLabel} from './components/Hud';
+import {KurguTag, Panel, TopBand} from './components/Hud';
+import {SceneFx} from './components/SceneFx';
 import {Subtitles} from './components/Subtitles';
 import {Overlays, glitchState} from './components/Overlays';
+import {AudioLayer} from './components/AudioLayer';
 
-export const ZombiTurkiye: React.FC = () => {
+export type Props = {part: 1 | 2 | 3; avail: string[]; audioSec: number | null};
+
+const Inner: React.FC<Props> = ({part, avail}) => {
   const frame = useCurrentFrame();
-  // İstanbul'a varışta kısa ekran sarsıntısı
-  const f0 = Math.round(SARSINTI_SN * FPS), k = frame - f0;
-  const decay = k >= 0 && k < 18 ? 1 - k / 18 : 0;
-  const g = glitchState(frame);
-  const dx = Math.sin(k * 2.7) * 16 * decay + (g ? (g % 2 ? 12 : -9) : 0);
-  const dy = Math.cos(k * 3.3) * 11 * decay;
+  const R = useMemoR(part);
+  // 8px / 10 kare sarsıntı: "Ama yürüyordu." darbesi
+  const k = frame - R.f('s5+2.0');
+  const decay = k >= 0 && k < 10 ? 1 - k / 10 : 0;
+  const g = glitchState(R, frame);
+  const dx = Math.sin(k * 2.9) * 8 * decay + (g ? (g % 2 ? 10 : -8) : 0);
+  const dy = Math.cos(k * 3.7) * 8 * decay;
   return (
     <AbsoluteFill style={{background: COLORS.bg}}>
-      {/* Ses dosyası public/voiceover.mp3 — yoksa bu satırı kaldırıp sessiz render alınır */}
-      <Audio src={staticFile('voiceover.mp3')} />
+      <AudioLayer part={part} avail={avail} />
       <AbsoluteFill style={{transform: `translate(${dx}px, ${dy}px)`}}>
         <MapScene />
-        <BigText />
-        <IntroLabel />
-        <Counter />
+        <SceneFx />
+        <Panel />
+        <TopBand />
+        <KurguTag />
       </AbsoluteFill>
       <Subtitles />
       <Overlays />
     </AbsoluteFill>
   );
+};
+let _audio: number | null = null;
+const useMemoR = (part: number) => { const R = React.useContext(TimingCtx); void part; return R; };
+
+export const ZombiTurkiye: React.FC<Props> = (props) => {
+  const R = useMemo(() => resolvePart(props.part, props.audioSec), [props.part, props.audioSec]);
+  void _audio; void FPS;
+  return <TimingCtx.Provider value={R}><Inner {...props} /></TimingCtx.Provider>;
 };

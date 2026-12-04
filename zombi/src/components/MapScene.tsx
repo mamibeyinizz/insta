@@ -1,140 +1,209 @@
 import React from 'react';
 import {interpolate, useCurrentFrame} from 'remotion';
-import {COLORS, FPS, H, W} from '../lib/config';
-import {PROVINCES, PROV, ROUTES, bezier, MAMAK} from '../lib/geo';
+import {BOX, COLORS, FPS, H, MAP_BOX, W} from '../lib/config';
+import {ESENLER, KIZILAY_S, MAMAK, PROV, PROVINCES, ROUTES, ULUS_S, ASTI_S, bezier, bezierAngle} from '../lib/geo';
 import {camera, camTransform} from '../lib/camera';
-import {infectedProgress} from '../lib/day';
-import {KAR_BARIYERI_ILLERI, KAR_SURESI, ORIGIN, SINYAL_BASLA, SINYAL_ILI} from '../data/timeline';
+import {provProgress} from '../lib/state';
+import {useTiming} from '../lib/timing';
 
-const lerpHex = (a: number[], b: number[], p: number) => `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * p)).join(',')})`;
-const HEALTHY = [0x1a, 0x1a, 0x1a], RED = [0xb0, 0, 0];
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
-
-const rng = (seed: number) => { let s = seed; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); };
-const snowBox = KAR_BARIYERI_ILLERI.reduce(
-  (b, n) => { const p = PROV[n].bounds; return [Math.min(b[0], p[0][0]), Math.min(b[1], p[0][1]), Math.max(b[2], p[1][0]), Math.max(b[3], p[1][1])]; },
-  [1e9, 1e9, -1e9, -1e9],
-);
-const R = rng(7);
-const FLAKES = Array.from({length: 260}, () => ({
-  x: snowBox[0] + R() * (snowBox[2] - snowBox[0]), y: R() * (snowBox[3] - snowBox[1]),
-  r: 0.9 + R() * 2.2, v: 14 + R() * 34, sway: 4 + R() * 12, ph: R() * 6.28, c: R() < 0.2 ? '#7fb8ff' : '#e8f4ff',
-}));
-const FOG = Array.from({length: 7}, (_, i) => ({x: snowBox[0] + R() * (snowBox[2] - snowBox[0]), y: snowBox[1] + R() * (snowBox[3] - snowBox[1]), rx: 90 + R() * 80, ry: 28 + R() * 20, v: 6 + R() * 10, i}));
+const mixc = (a: number[], b: number[], p: number) => `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * p)).join(',')})`;
+const RED = [0xb0, 0, 0], DARK = [0x4a, 0, 0];
+const smooth = (x: number) => x * x * (3 - 2 * x);
+const [[MX0, MY0], [MX1, MY1]] = MAP_BOX;
+const BUS_DUR = 3.2;
 
 export const MapScene: React.FC = () => {
   const frame = useCurrentFrame();
+  const R = useTiming();
   const t = frame / FPS;
-  const cam = camera(frame);
-  const infected = PROVINCES.filter((p) => infectedProgress(p.name, frame) > 0);
-  const dim = interpolate(t, [0, 0.8, ORIGIN.introBitisSn, ORIGIN.introBitisSn + 1.5], [0.3, 0.3, 0.3, 1], clamp); // 0–5: "harita karanlık"
-  const endDim = interpolate(t, [52.6, 57], [1, 0.06], clamp);
-  const snowA = interpolate(t, [KAR_SURESI[0], KAR_SURESI[0] + 1.5, KAR_SURESI[1] - 1.5, KAR_SURESI[1]], [0, 1, 1, 0], clamp);
-  const pulse = (n: string, i: number) => 0.85 + 0.15 * Math.sin((frame / FPS) * 2 * Math.PI * 0.8 + i * 0.7); // 0.7↔1.0
-  const sigA = interpolate(t, [SINYAL_BASLA, SINYAL_BASLA + 1], [0, 1], clamp);
-  const nev = PROV[SINYAL_ILI];
-  const blink = (Math.floor(frame / 6) % 4) === 3 ? 0.35 : 1; // yanıp sönme
+  const cam = camera(R, frame);
   const sc = cam.scale;
-  const istRoute = ROUTES.find((r) => r.vurgulu)!;
-  const routeFade = interpolate(t, [20, 22], [1, 0.3], clamp);
-  const mamakDot = interpolate(t, [0, 0.4, 8, 10], [0, 1, 1, 0], clamp);
+  const rs = (px: number) => px / sc; // ekran pikseli → dünya birimi
+
+  const prog = R.data.provinceTimeline.map((e) => ({e, p: provProgress(R, e.il, frame)}));
+  const infected = prog.filter((x) => x.p > 0);
+  const done = infected.filter((x) => x.p >= 1);
+  const growing = infected.filter((x) => x.p < 1);
+
+  const tCall = R.t('s1'), tAmb = R.t('s4'), tSp = R.t('s7'), tChild = R.t('s15');
+  const mapDim = t < tChild ? (t >= tCall && t < tAmb ? 0.55 : 1) : interpolate(t, [tChild, tChild + 1], [1, 0.2], clamp);
+  const pulse = (i: number) => 0.85 + 0.15 * Math.sin(t * 2 * Math.PI * 0.8 + i * 0.7); // 0.7 ↔ 1.0
+  const dkAnk = smooth(interpolate(t, [R.t('s13+1'), R.t('s13+3.5')], [0, 1], clamp));
+
+  // hook: flash-forward (Gün 30) + rewind
+  const tFlash = R.t('s0+2.5'), flashEnd = tFlash + 4 / FPS, tRew = R.t('s1-0.15');
+  const flashOn = t >= tFlash && t < flashEnd;
+  const rew = t >= flashEnd && t < tRew ? (t - flashEnd) / (tRew - flashEnd) : -1;
+  const redAll = flashOn || rew >= 0;
+  const wipeX = flashOn ? MX1 + 400 : MX1 + 40 - (MX1 - MX0 + 80) * smooth(Math.max(0, rew));
+
+  // rotalar & otobüsler
+  const tFire = R.t('s8+1.8'), tIst = R.t('s11+2.3');
+  const routeAlpha = t < R.t('s13') ? 1 : interpolate(t, [R.t('s13'), R.t('s13+1')], [1, 0.25], clamp);
+  const showRoutes = t >= tFire - 0.01;
+
+  // metro (stilize)
+  const tM = R.t('s7+0.8');
+  const metroP = interpolate(t, [tM, tM + 2.8], [0, 1], clamp);
+  const stations = [
+    {n: 'KIZILAY', p: KIZILAY_S, at: R.t('s7+1.2'), dx: 16, dy: 34, anchor: 'start'},
+    {n: 'ULUS', p: ULUS_S, at: R.t('s7+2.2'), dx: 16, dy: -8, anchor: 'start'},
+    {n: 'AŞTİ', p: ASTI_S, at: R.t('s7+3.2'), dx: -16, dy: 34, anchor: 'end'},
+  ];
+  const metroD = `M${KIZILAY_S[0]},${KIZILAY_S[1]} L${ULUS_S[0]},${ULUS_S[1]} L${ASTI_S[0]},${ASTI_S[1]}`;
+  const metroAlpha = interpolate(t, [tSp, tSp + 0.4, R.t('s10'), R.t('s10+1')], [0, 1, 1, 0.35], clamp);
+
+  const mamakA = interpolate(t, [tCall, tCall + 0.4, R.t('s7'), R.t('s7+0.6')], [0, 1, 1, 0], clamp);
+  const pingT0 = R.t('s11+3.0'), pingT1 = R.t('s12+0.8');
+  const pingA = interpolate(t, [pingT0, pingT0 + 0.2, pingT1 - 0.4, pingT1], [0, 1, 1, 0], clamp);
+  const wDotT = R.t('s15+0.5'), redT = R.t('s16+2.4');
+  const beats = [R.t('s16'), R.t('s16+0.8'), R.t('s16+1.6')];
+  const wA = interpolate(t, [wDotT, wDotT + 0.4], [0, 1], clamp);
+  const nPulse = beats.reduce((a, b) => a + (t >= b ? 1 : 0), 0);
+  const pb = nPulse ? Math.max(0, 1 - (t - beats[nPulse - 1]) / 0.6) : 0; // her atışta kısa halka
+  const toRed = smooth(interpolate(t, [redT, redT + 0.25], [0, 1], clamp));
+  const dotRGB = mixc([255, 255, 255], [255, 30, 30], toRed);
+  const IST = ESENLER;
 
   return (
     <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{position: 'absolute', inset: 0}}>
       <defs>
-        <filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation={Math.max(1.5, 9 / sc)} /></filter>
-        <filter id="fog" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="22" /></filter>
-        <filter id="sglow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation={3 / Math.sqrt(sc)} /></filter>
-        <clipPath id="snowClip">{KAR_BARIYERI_ILLERI.map((n) => <path key={n} d={PROV[n].d} />)}</clipPath>
-        {ROUTES.map((r, i) => (
-          <mask key={i} id={`rm${i}`} maskUnits="userSpaceOnUse" x="0" y="0" width={W} height={H}>
-            <path d={r.d} fill="none" stroke="#fff" strokeWidth={14} pathLength={1} strokeDasharray={1}
-              strokeDashoffset={1 - interpolate(t, [r.basla, r.basla + r.sure], [0, 1], {...clamp, easing: (x) => 1 - Math.pow(1 - x, 2)})} />
-          </mask>
-        ))}
-      </defs>
-      <g transform={camTransform(cam)}>
-        <g opacity={dim * endDim}>
-          {/* glow katmanı */}
-          <g filter="url(#glow)" opacity={0.75 * Math.pow(endDim, 4)}>
-            {infected.map((p, i) => <path key={p.name} d={p.d} fill="#ff1010" opacity={infectedProgress(p.name, frame) * pulse(p.name, i)} />)}
-          </g>
-          {PROVINCES.map((p, i) => {
-            const k = infectedProgress(p.name, frame);
-            return <path key={p.name} d={p.d} fill={lerpHex(HEALTHY, RED, k)} fillOpacity={k > 0 ? (k < 1 ? 1 : pulse(p.name, i)) : 1}
-              stroke={COLORS.border} strokeWidth={1} vectorEffect="non-scaling-stroke" strokeLinejoin="round" />;
-          })}
-        </g>
-
-        {/* otobüs rotaları */}
-        <g opacity={routeFade * endDim}>
-          {ROUTES.filter((r) => !r.vurgulu).map((r) => {
-            const i = ROUTES.indexOf(r);
-            const p = interpolate(t, [r.basla, r.basla + r.sure], [0, 1], clamp);
-            const h = bezier(r, p);
-            return (
-              <g key={r.il}>
-                <path d={r.d} fill="none" stroke="#ff2a2a" strokeWidth={2.2} strokeDasharray="9 7" vectorEffect="non-scaling-stroke" mask={`url(#rm${i})`} opacity={0.9} />
-                {p > 0 && p < 1 && <circle cx={h[0]} cy={h[1]} r={3.2 / Math.sqrt(sc)} fill="#ff5050" />}
-              </g>
-            );
-          })}
-        </g>
-        {(() => {
-          const i = ROUTES.indexOf(istRoute);
-          const p = interpolate(t, [istRoute.basla, istRoute.basla + istRoute.sure], [0, 1], clamp);
-          if (p <= 0 || t > 40) return null;
-          const h = bezier(istRoute, p);
-          const a = interpolate(t, [36, 40], [1, 0], clamp) * endDim;
+        <clipPath id="boxClip"><rect x={BOX.x} y={BOX.y} width={BOX.w} height={BOX.h} /></clipPath>
+        <clipPath id="wipe"><rect x={0} y={BOX.y} width={Math.max(0, wipeX)} height={BOX.h} /></clipPath>
+        <filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation={Math.max(1.2, 8 / sc)} /></filter>
+        <filter id="sglow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation={rs(5)} /></filter>
+        {/* damar dokusu: statik turbulence, enfekte illerin içine clip'lenir */}
+        <filter id="veins" filterUnits="userSpaceOnUse" x={MX0} y={MY0} width={MX1 - MX0} height={MY1 - MY0}>
+          <feTurbulence type="fractalNoise" baseFrequency="0.09 0.12" numOctaves="3" seed="4" result="n" />
+          <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.12  0 0 0 0 0  0 0 0 0 0  0 0 0 -9 5.2" />
+        </filter>
+        {growing.map(({e, p}, i) => {
+          const pr = PROV[e.il];
+          const [[bx0, by0], [bx1, by1]] = pr.bounds;
+          const bw = bx1 - bx0, bh = by1 - by0, pad = 30;
+          const ease = smooth(p);
           return (
-            <g opacity={a}>
-              <path d={istRoute.d} fill="none" stroke="#ff3030" strokeWidth={9} filter="url(#glow)" mask={`url(#rm${i})`} opacity={0.6} vectorEffect="non-scaling-stroke" />
-              <path d={istRoute.d} fill="none" stroke="#ff6060" strokeWidth={4} strokeDasharray="12 8" vectorEffect="non-scaling-stroke" mask={`url(#rm${i})`} />
-              {p < 1 && <circle cx={h[0]} cy={h[1]} r={5 / Math.sqrt(sc)} fill="#fff" />}
-            </g>
+            <React.Fragment key={e.il}>
+              <filter id={`rag${i}`} filterUnits="userSpaceOnUse" x={bx0 - pad} y={by0 - pad} width={bw + 2 * pad} height={bh + 2 * pad}>
+                <feTurbulence type="fractalNoise" baseFrequency="0.11" numOctaves="3" seed={i + 3} result="n" />
+                <feDisplacementMap in="SourceGraphic" in2="n" scale={Math.max(8, Math.min(bw, bh) * 0.5)} xChannelSelector="R" yChannelSelector="G" />
+              </filter>
+              <mask id={`vm${i}`} maskUnits="userSpaceOnUse" x={bx0 - pad} y={by0 - pad} width={bw + 2 * pad} height={bh + 2 * pad}>
+                <g filter={`url(#rag${i})`}>
+                  {e.stil === 'merkez'
+                    ? <circle cx={MAMAK[0]} cy={MAMAK[1]} r={ease * Math.max(bw, bh) * 0.9} fill="#fff" />
+                    : <path d={pr.d} fill="none" stroke="#fff" strokeWidth={ease * Math.max(bw, bh) * 0.9} strokeLinejoin="round" />}
+                </g>
+              </mask>
+            </React.Fragment>
           );
-        })()}
+        })}
+        <clipPath id="infClip">{done.map(({e}) => <path key={e.il} d={PROV[e.il].d} />)}</clipPath>
+        {ROUTES.map((r, i) => {
+          const dur = r.il === 'İstanbul' ? tIst - tFire : BUS_DUR;
+          const pp = interpolate(t, [tFire, tFire + dur], [0, 1], clamp);
+          return (
+            <mask key={i} id={`rm${i}`} maskUnits="userSpaceOnUse" x={0} y={0} width={W} height={H}>
+              <path d={r.d} fill="none" stroke="#fff" strokeWidth={14} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - (r.il === 'İstanbul' ? pp : 1 - Math.pow(1 - pp, 2))} />
+            </mask>
+          );
+        })}
+        <mask id="metroM" maskUnits="userSpaceOnUse" x={0} y={0} width={W} height={H}>
+          <path d={metroD} fill="none" stroke="#fff" strokeWidth={30} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - metroP} />
+        </mask>
+      </defs>
 
-        {/* kar / sis bariyeri */}
-        {snowA > 0 && (
-          <g clipPath="url(#snowClip)" opacity={snowA * endDim}>
-            <rect x={snowBox[0]} y={snowBox[1]} width={snowBox[2] - snowBox[0]} height={snowBox[3] - snowBox[1]} fill="rgba(110,170,255,0.16)" />
-            {FOG.map((f) => <ellipse key={f.i} filter="url(#fog)" fill="rgba(190,225,255,0.30)" rx={f.rx} ry={f.ry}
-              cx={snowBox[0] + ((f.x - snowBox[0] + t * f.v) % (snowBox[2] - snowBox[0]))} cy={f.y} />)}
-            {FLAKES.map((f, i) => {
-              const H0 = snowBox[3] - snowBox[1];
-              const y = snowBox[1] + ((f.y + t * f.v) % H0);
-              const x = f.x + Math.sin(t * 1.3 + f.ph) * f.sway - t * 6;
-              return <circle key={i} cx={x} cy={y} r={f.r} fill={f.c} opacity={0.85} />;
-            })}
+      <g clipPath="url(#boxClip)">
+        <g transform={camTransform(cam)}>
+          <g opacity={mapDim}>
+            {PROVINCES.map((p) => (
+              <path key={p.name} d={p.d} fill={COLORS.healthy} stroke={COLORS.border} strokeWidth={1} vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
+            ))}
+            <g filter="url(#glow)" opacity={0.7}>
+              {infected.map(({e, p}, i) => <path key={e.il} d={PROV[e.il].d} fill="#ff1010" opacity={p * pulse(i)} />)}
+            </g>
+            {/* yayılan iller: kenardan içe damar (Ankara: Mamak'tan) */}
+            {growing.map(({e}, i) => <path key={e.il} d={PROV[e.il].d} fill={`rgb(${RED.join(',')})`} mask={`url(#vm${i})`} />)}
+            {/* tamamlananlar: kırmızı + damar dokusu + nabız */}
+            {done.map(({e}, i) => (
+              <path key={e.il} d={PROV[e.il].d} fill={e.il === 'Ankara' ? mixc(RED, DARK, dkAnk) : `rgb(${RED.join(',')})`} fillOpacity={pulse(i)} stroke="#3a0000" strokeWidth={1} vectorEffect="non-scaling-stroke" />
+            ))}
+            {done.length > 0 && <g clipPath="url(#infClip)" opacity={0.55}><rect x={MX0} y={MY0} width={MX1 - MX0} height={MY1 - MY0} filter="url(#veins)" /></g>}
+            {PROVINCES.map((p) => <path key={p.name} d={p.d} fill="none" stroke={COLORS.border} strokeOpacity={0.55} strokeWidth={0.8} vectorEffect="non-scaling-stroke" />)}
           </g>
-        )}
-        {snowA > 0 && (
-          <g opacity={snowA * endDim * 0.8}>
-            {KAR_BARIYERI_ILLERI.map((n) => <path key={n} d={PROV[n].d} fill="none" stroke="#8cc4ff" strokeOpacity={0.45} strokeWidth={1.2} vectorEffect="non-scaling-stroke" />)}
-          </g>
-        )}
 
-        {/* Mamak noktası */}
-        <g opacity={mamakDot}>
-          <circle cx={MAMAK[0]} cy={MAMAK[1]} r={(14 + 6 * Math.sin(t * 6)) / sc} fill="#ff1a1a" opacity={0.35} filter="url(#sglow)" />
-          <circle cx={MAMAK[0]} cy={MAMAK[1]} r={8 / sc} fill="#ff2a2a" />
+          {/* hook: flash-forward (Gün 30) + rewind sıyırması */}
+          {redAll && (
+            <g clipPath="url(#wipe)">
+              {PROVINCES.map((p) => <path key={p.name} d={p.d} fill={p.name === 'Nevşehir' ? '#1a1a1a' : '#c40000'} stroke="#600000" strokeWidth={1} vectorEffect="non-scaling-stroke" />)}
+              {rew >= 0 && <rect x={wipeX - rs(3)} y={BOX.y} width={rs(3)} height={BOX.h} fill="#fff" opacity={0.8} />}
+            </g>
+          )}
+
+          {mamakA > 0 && (
+            <g opacity={mamakA}>
+              <circle cx={MAMAK[0]} cy={MAMAK[1]} r={rs(18 + 8 * Math.sin(t * 6))} fill="#ff1a1a" opacity={0.4} filter="url(#sglow)" />
+              <circle cx={MAMAK[0]} cy={MAMAK[1]} r={rs(7)} fill="#ff2a2a" />
+            </g>
+          )}
+
+          {metroP > 0 && (
+            <g opacity={metroAlpha}>
+              <path d={metroD} fill="none" stroke="#ff2020" strokeWidth={6} opacity={0.5} filter="url(#glow)" vectorEffect="non-scaling-stroke" mask="url(#metroM)" />
+              <path d={metroD} fill="none" stroke="#ff4040" strokeWidth={4} strokeDasharray="14 8" strokeDashoffset={-t * 60} vectorEffect="non-scaling-stroke" mask="url(#metroM)" />
+              {stations.map((s) => {
+                const a = interpolate(t, [s.at, s.at + 0.3], [0, 1], clamp);
+                return a > 0 && (
+                  <g key={s.n} opacity={a}>
+                    <circle cx={s.p[0]} cy={s.p[1]} r={rs(7)} fill="#0a0a0a" stroke="#fff" strokeWidth={2} vectorEffect="non-scaling-stroke" />
+                    <text x={s.p[0] + rs(s.dx)} y={s.p[1] + rs(s.dy)} textAnchor={s.anchor as any} fontFamily="Oswald" fontWeight={600} fontSize={rs(24)} fill="#fff" stroke="#000" strokeWidth={rs(4)} paintOrder="stroke" letterSpacing={rs(2)}>{s.n}</text>
+                  </g>
+                );
+              })}
+            </g>
+          )}
+
+          {showRoutes && (
+            <g opacity={routeAlpha}>
+              {ROUTES.map((r, i) => {
+                const isI = r.il === 'İstanbul';
+                const pp = interpolate(t, [tFire, tFire + (isI ? tIst - tFire : BUS_DUR)], [0, 1], clamp);
+                const eased = isI ? pp : 1 - Math.pow(1 - pp, 2);
+                const pos = bezier(r, eased), ang = bezierAngle(r, eased);
+                return (
+                  <g key={r.il}>
+                    <path d={r.d} fill="none" stroke="#ff2a2a" strokeWidth={isI ? 3.2 : 2.2} strokeDasharray="9 7" vectorEffect="non-scaling-stroke" mask={`url(#rm${i})`} opacity={0.95} />
+                    {pp > 0 && pp < 1 && (
+                      <g transform={`translate(${pos[0]} ${pos[1]}) rotate(${ang})`}>
+                        <rect x={-rs(11)} y={-rs(5.5)} width={rs(22)} height={rs(11)} rx={rs(2.5)} fill="#f2f2f2" stroke="#ff2a2a" strokeWidth={1.5} vectorEffect="non-scaling-stroke" />
+                        <rect x={-rs(7)} y={-rs(3.5)} width={rs(13)} height={rs(4)} fill="#b00000" />
+                      </g>
+                    )}
+                  </g>
+                );
+              })}
+            </g>
+          )}
+
+          {/* İstanbul: Esenler varışından sonra kırmızı uyarı noktası (dolgu değil) */}
+          {pingA > 0 && (
+            <g opacity={pingA}>
+              <circle cx={IST[0]} cy={IST[1]} r={rs(16 + 10 * Math.sin(t * 8))} fill="#ff1a1a" opacity={0.45} filter="url(#sglow)" />
+              <circle cx={IST[0]} cy={IST[1]} r={rs(6)} fill="#ff2a2a" />
+            </g>
+          )}
+          {/* çocuk sahnesi: beyaz nokta → 3 nabız → kırmızı */}
+          {wA > 0 && (
+            <g opacity={wA}>
+              <circle cx={IST[0]} cy={IST[1]} r={rs(14 + 40 * (1 - pb))} fill="none" stroke={dotRGB} strokeWidth={2.5} vectorEffect="non-scaling-stroke" opacity={pb * 0.9} />
+              <circle cx={IST[0]} cy={IST[1]} r={rs(16 + 14 * pb + 20 * toRed)} fill={dotRGB} opacity={0.35 + 0.3 * toRed} filter="url(#sglow)" />
+              <circle cx={IST[0]} cy={IST[1]} r={rs(7 + 3 * pb)} fill={dotRGB} />
+            </g>
+          )}
         </g>
-
-        {/* Nevşehir telsiz sinyali */}
-        {sigA > 0 && (
-          <g opacity={sigA}>
-            <path d={nev.d} fill="#101a12" stroke={COLORS.signal} strokeOpacity={0.7} strokeWidth={1.5} vectorEffect="non-scaling-stroke" />
-            {[0, 1, 2].map((i) => {
-              const ph = ((t * 0.9 + i / 3) % 1);
-              return <circle key={i} cx={nev.cx} cy={nev.cy} r={3 + ph * 34} fill="none" stroke={COLORS.signal}
-                strokeWidth={2.4} vectorEffect="non-scaling-stroke" opacity={(1 - ph) * blink} />;
-            })}
-            <circle cx={nev.cx} cy={nev.cy} r={3.2} fill={COLORS.signal} opacity={blink} />
-            <circle cx={nev.cx} cy={nev.cy} r={9} fill={COLORS.signal} opacity={0.35 * blink} filter="url(#sglow)" />
-          </g>
-        )}
       </g>
+      <rect x={BOX.x} y={BOX.y} width={BOX.w} height={BOX.h} fill="none" stroke="rgba(255,255,255,0.07)" strokeWidth={1} />
     </svg>
   );
 };

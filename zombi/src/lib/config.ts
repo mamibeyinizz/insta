@@ -12,5 +12,10 @@ export const COLORS = {
   signal: '#3dff7a',
 };
 // Haritanın oturduğu alan (sağda Instagram UI payı bırakılarak)
-export const MAP_BOX: [[number, number], [number, number]] = [[40, 450], [960, 1350]];
+// Sabit grid: harita kutusu y 360–1160, içinde 40px padding ile fit
+export const BOX = {x: 0, y: 360, w: 1080, h: 800, pad: 40};
+export const MAP_BOX: [[number, number], [number, number]] = [[BOX.x + BOX.pad, BOX.y + BOX.pad], [BOX.x + BOX.w - BOX.pad, BOX.y + BOX.h - BOX.pad]];
+export const BOX_CENTER: [number, number] = [BOX.x + BOX.w / 2, BOX.y + BOX.h / 2];
 export const SAFE = {bottom: 250, right: 140};
+
+export const SPREAD_BUS_SEC = 3.2;
