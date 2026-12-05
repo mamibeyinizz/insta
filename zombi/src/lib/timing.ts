@@ -5,6 +5,7 @@ import {B1} from '../parts/b1';
 import {B2} from '../parts/b2';
 import {B3} from '../parts/b3';
 import captionsB1 from '../parts/b1.captions.json';
+import captionsB2 from '../parts/b2.captions.json';
 
 export type Caption = {text: string; startMs: number; endMs: number};
 export type Word = {w: string; start: number; end: number};
@@ -21,7 +22,7 @@ export type Resolved = {
 
 const PARTS: Record<number, {data: PartData; captions: Caption[]}> = {
   1: {data: B1, captions: captionsB1 as Caption[]},
-  2: {data: B2, captions: []},
+  2: {data: B2, captions: captionsB2 as Caption[]},
   3: {data: B3, captions: []},
 };
 

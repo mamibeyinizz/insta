@@ -1,11 +1,14 @@
 import React from 'react';
-import {Audio, Sequence, staticFile} from 'remotion';
+import {Audio, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import {FPS} from '../lib/config';
 import {useTiming} from '../lib/timing';
 
 // Dosya yoksa (avail'de değilse) sessiz geçer; eksikler calculateMetadata'da listelenir. Web Audio sentezi YOK.
-export const AudioLayer: React.FC<{part: number; avail: string[]}> = ({part, avail}) => {
+export const AudioLayer: React.FC<{part: number; avail: string[]; srcMap?: Record<string, string>}> = ({part, avail, srcMap = {}}) => {
+  const sfxSrc = (p: string) => staticFile(srcMap[p] ?? p); // eksik gerçek dosya → _fallback/
   const R = useTiming();
+  // mutlak kare: loop'lu <Audio> volume callback'ine gelen kare her döngüde sıfırlanır → kapanıştaki F kullanılır
+  const F = useCurrentFrame();
   const wins = [
     ...R.data.sessizlikler.map((s) => ({f0: R.f(s.at), f1: R.f(s.at) + Math.round(s.sure * FPS), sfxOnly: !!s.sfxOnly, haric: s.haric ?? []})),
     // ses boşlukları: ambiyans dahil tam sessizlik
@@ -41,11 +44,12 @@ export const AudioLayer: React.FC<{part: number; avail: string[]}> = ({part, ava
     <>
       {avail.includes(voice) && segs.map(([from, src0, dur], i) => (
         <Sequence key={`v${i}`} from={from} durationInFrames={dur} layout="none">
-          <Audio src={staticFile(voice)} startFrom={src0} volume={(f) => duck(f + from, null)} />
+          <Audio src={staticFile(voice)} startFrom={src0} volume={() => duck(F, null)} />
         </Sequence>
       ))}
       {amb && avail.includes(`sfx/${amb.file}`) && (
-        <Sequence from={0} durationInFrames={total} layout="none"><Audio src={staticFile(`sfx/${amb.file}`)} loop volume={(f) => {
+        <Sequence from={0} durationInFrames={total} layout="none"><Audio src={sfxSrc(`sfx/${amb.file}`)} loop volume={() => {
+          const f = F;
           let s = 0;
           for (let k = 0; k < 4; k++) s += speaking(f - k) ? 1 : 0;
           const g = 1 - (1 - Math.pow(10, amb.duckDb / 20)) * (s / 4);
@@ -55,7 +59,7 @@ export const AudioLayer: React.FC<{part: number; avail: string[]}> = ({part, ava
       {/* tail drone: son 1.5 sn, −33 dB. Dosya yoksa render sonrası scripts/tail.sh ffmpeg ile ekler */}
       {avail.includes('sfx/tail_drone.mp3') && (
         <Sequence from={total - 45} durationInFrames={45} layout="none">
-          <Audio src={staticFile('sfx/tail_drone.mp3')} loop volume={(f) => 0.0224 * tail(f + total - 45)} />
+          <Audio src={staticFile('sfx/tail_drone.mp3')} loop volume={() => 0.0224 * tail(F)} />
         </Sequence>
       )}
       {R.data.sfx.map((s, i) => {
@@ -66,7 +70,7 @@ export const AudioLayer: React.FC<{part: number; avail: string[]}> = ({part, ava
         const vol = s.volume ?? 1;
         return (
           <Sequence key={i} from={from} durationInFrames={dur} layout="none">
-            <Audio src={staticFile(path)} loop={!!s.loop} playbackRate={s.rate ?? 1} volume={(f) => vol * duck(f + from, s.file) * tail(f + from)} />
+            <Audio src={sfxSrc(path)} loop={!!s.loop} playbackRate={s.rate ?? 1} volume={() => vol * duck(F, s.file) * tail(F)} />
           </Sequence>
         );
       })}

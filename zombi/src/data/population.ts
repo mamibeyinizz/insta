@@ -1,15 +1,89 @@
-// TÜİK ADNKS 2025 (31.12.2025). null = doğrulanmış veri yok (sayaç o ili 0 sayar, uydurma yok).
-// Kaynaklar: Türkiye/Ankara kullanıcı; diğerleri TÜİK sonuçlarını aktaran haber/nüfus siteleri (TÜİK tablosundan teyit edilmedi).
+// TÜİK ADNKS 2025 (31.12.2025) — 81 il. Anahtarlar GeoJSON il adlarıyla aynı.
+// Kaynak: nufusu.com/iller (TÜİK 2025 aktarımı, resmî bülten okunamadı). Toplam = 86.092.168 (resmî toplamla birebir, assert'li).
+// Ayrıca teyit: İstanbul, Ankara, Konya, Kayseri, Eskişehir, Kırşehir, Aksaray, Kırıkkale, Çankırı (önceki kaynaklar), Bayburt.
 export const TURKIYE_NUFUS = 86092168;
 export const POPULATION: Record<string, number | null> = {
-  Ankara: 5910320,
-  İstanbul: 15754053, // gazeteankara.com.tr
-  Konya: 2343409, // sarisivat.com
-  Kayseri: 1458991, // haber.net
-  Eskişehir: 927956, // haber.net
-  Kırşehir: 242777, // haber.net
-  Aksaray: 441136, // nufusune.com, yenigungazete.com
-  Kırıkkale: 282830, // nufusune.com
-  Çankırı: 200549, // nufusune.com, haberci18.com
-  Bolu: null, // tek kaynakta 327.173 görüldü, doğrulanamadı
+  'Adana': 2283609,
+  'Adıyaman': 617821,
+  'Afyon': 751808, // Afyonkarahisar (GeoJSON adı Afyon)
+  'Ağrı': 491489,
+  'Aksaray': 441136,
+  'Amasya': 342242,
+  'Ankara': 5910320,
+  'Antalya': 2777677,
+  'Ardahan': 90392,
+  'Artvin': 167531,
+  'Aydın': 1172107,
+  'Balıkesir': 1284517,
+  'Bartın': 206663,
+  'Batman': 662626,
+  'Bayburt': 82836,
+  'Bilecik': 228995,
+  'Bingöl': 282299,
+  'Bitlis': 360423,
+  'Bolu': 327173,
+  'Burdur': 277226,
+  'Bursa': 3263011,
+  'Çanakkale': 573976,
+  'Çankırı': 200549,
+  'Çorum': 519590,
+  'Denizli': 1060975,
+  'Diyarbakır': 1852356,
+  'Düzce': 415622,
+  'Edirne': 422438,
+  'Elazığ': 605678,
+  'Erzincan': 239625,
+  'Erzurum': 736877,
+  'Eskişehir': 927956,
+  'Gaziantep': 2222415,
+  'Giresun': 455074,
+  'Gümüşhane': 138807,
+  'Hakkari': 279681,
+  'Hatay': 1577531,
+  'Iğdır': 205071,
+  'Isparta': 445303,
+  'İstanbul': 15754053,
+  'İzmir': 4504185,
+  'Kahramanmaraş': 1146278,
+  'Karabük': 249614,
+  'Karaman': 262355,
+  'Kars': 268991,
+  'Kastamonu': 379934,
+  'Kayseri': 1458991,
+  'Kilis': 157363,
+  'Kırıkkale': 282830,
+  'Kırklareli': 379595,
+  'Kırşehir': 242777,
+  'Kocaeli': 2161171,
+  'Konya': 2343409,
+  'Kütahya': 570478,
+  'Malatya': 755854,
+  'Manisa': 1477756,
+  'Mardin': 903576,
+  'Mersin': 1956428,
+  'Muğla': 1099547,
+  'Muş': 389127,
+  'Nevşehir': 320150,
+  'Niğde': 374492,
+  'Ordu': 768087,
+  'Osmaniye': 564123,
+  'Rize': 346947,
+  'Sakarya': 1123693,
+  'Samsun': 1392403,
+  'Şanlıurfa': 2265800,
+  'Siirt': 332369,
+  'Sinop': 225848,
+  'Şırnak': 573666,
+  'Sivas': 631401,
+  'Tekirdağ': 1208441,
+  'Tokat': 614141,
+  'Trabzon': 823323,
+  'Tunceli': 85083,
+  'Uşak': 374405,
+  'Van': 1112013,
+  'Yalova': 311635,
+  'Yozgat': 413208,
+  'Zonguldak': 585203,
 };
+const _sum = Object.values(POPULATION).reduce<number>((a, b) => a + (b ?? 0), 0);
+if (_sum !== TURKIYE_NUFUS) throw new Error(`population.ts toplamı ${_sum} ≠ ${TURKIYE_NUFUS}`);

@@ -33,6 +33,7 @@ export type PartData = {
   fallbackSaniye: number;
   sesBosluklari?: {id: string; at: number; sure: number}[]; // ham ses saniyesinde eklenen tam sessizlik (sonrası kayar)
   intentionalSilences?: Ref[]; // QA: yalnız bu ref'lerde başlayan sessizliklere izin (−60 dB, 0.3 sn)
+  sfxFallback?: boolean; // eksik sfx → public/sfx/_fallback/ (scripts/sfx-fallback.mjs)
   sessizlikler: {at: Ref; sure: number; sfxOnly?: boolean; haric?: string[]}[]; // haric: bu pencerede susmayan sfx dosyaları
   ambiyans?: {file: string; volume: number; fadeIn: number; duckDb: number}; // konuşmada ducking // sesin kesildiği pencereler (sfxOnly: anlatıcı susmaz)
   saatler: {from: Ref; to: Ref; text: string}[];

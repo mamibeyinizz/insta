@@ -8,8 +8,9 @@ import {SceneFx} from './components/SceneFx';
 import {Subtitles} from './components/Subtitles';
 import {Overlays, glitchState} from './components/Overlays';
 import {AudioLayer} from './components/AudioLayer';
+import {B2Video} from './scenes/b2/B2Video';
 
-export type Props = {part: 1 | 2 | 3; avail: string[]; audioSec: number | null};
+export type Props = {part: 1 | 2 | 3; avail: string[]; audioSec: number | null; srcMap?: Record<string, string>; b1Sec?: number | null};
 
 const Inner: React.FC<Props> = ({part, avail}) => {
   const frame = useCurrentFrame();
@@ -44,5 +45,5 @@ const useMemoR = (part: number) => { const R = React.useContext(TimingCtx); void
 export const ZombiTurkiye: React.FC<Props> = (props) => {
   const R = useMemo(() => resolvePart(props.part, props.audioSec), [props.part, props.audioSec]);
   void _audio; void FPS;
-  return <TimingCtx.Provider value={R}><Inner {...props} /></TimingCtx.Provider>;
+  return <TimingCtx.Provider value={R}>{props.part === 2 ? <B2Video {...props} /> : <Inner {...props} />}</TimingCtx.Provider>;
 };
