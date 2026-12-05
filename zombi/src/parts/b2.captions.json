@@ -1,0 +1,1738 @@
+[
+ {
+  "text": "İstanbul",
+  "startMs": 70,
+  "endMs": 850,
+  "timestampMs": 600,
+  "confidence": 0.881953
+ },
+ {
+  "text": "'d",
+  "startMs": 850,
+  "endMs": 1040,
+  "timestampMs": 600,
+  "confidence": 0.989181
+ },
+ {
+  "text": "aki",
+  "startMs": 1040,
+  "endMs": 1390,
+  "timestampMs": 920,
+  "confidence": 0.987457
+ },
+ {
+  "text": " o",
+  "startMs": 1390,
+  "endMs": 1410,
+  "timestampMs": 1120,
+  "confidence": 0.986801
+ },
+ {
+  "text": " çocuk",
+  "startMs": 1410,
+  "endMs": 2010,
+  "timestampMs": 1480,
+  "confidence": 0.995951
+ },
+ {
+  "text": " hiç",
+  "startMs": 2010,
+  "endMs": 2200,
+  "timestampMs": 2280,
+  "confidence": 0.853155
+ },
+ {
+  "text": " ",
+  "startMs": 2200,
+  "endMs": 2200,
+  "timestampMs": 2520,
+  "confidence": 0.874333
+ },
+ {
+  "text": "ıs",
+  "startMs": 2200,
+  "endMs": 2350,
+  "timestampMs": 2520,
+  "confidence": 0.958828
+ },
+ {
+  "text": "ır",
+  "startMs": 2350,
+  "endMs": 2500,
+  "timestampMs": 2620,
+  "confidence": 0.998283
+ },
+ {
+  "text": "ıl",
+  "startMs": 2500,
+  "endMs": 2650,
+  "timestampMs": 2760,
+  "confidence": 0.993377
+ },
+ {
+  "text": "mam",
+  "startMs": 2650,
+  "endMs": 2780,
+  "timestampMs": 2900,
+  "confidence": 0.992771
+ },
+ {
+  "text": "ış",
+  "startMs": 2780,
+  "endMs": 3020,
+  "timestampMs": 3100,
+  "confidence": 0.997518
+ },
+ {
+  "text": "tı",
+  "startMs": 3020,
+  "endMs": 3400,
+  "timestampMs": 3500,
+  "confidence": 0.96192
+ },
+ {
+  "text": " ve",
+  "startMs": 3400,
+  "endMs": 3600,
+  "timestampMs": 3800,
+  "confidence": 0.341002
+ },
+ {
+  "text": " bu",
+  "startMs": 3600,
+  "endMs": 3630,
+  "timestampMs": 4280,
+  "confidence": 0.982379
+ },
+ {
+  "text": " her",
+  "startMs": 3630,
+  "endMs": 3910,
+  "timestampMs": 4660,
+  "confidence": 0.941325
+ },
+ {
+  "text": " şeyi",
+  "startMs": 3910,
+  "endMs": 4420,
+  "timestampMs": 4800,
+  "confidence": 0.987445
+ },
+ {
+  "text": " değiş",
+  "startMs": 4420,
+  "endMs": 5160,
+  "timestampMs": 5240,
+  "confidence": 0.996474
+ },
+ {
+  "text": "t",
+  "startMs": 5160,
+  "endMs": 5240,
+  "timestampMs": 5320,
+  "confidence": 0.989668
+ },
+ {
+  "text": "irdi",
+  "startMs": 5240,
+  "endMs": 5650,
+  "timestampMs": 6020,
+  "confidence": 0.994985
+ },
+ {
+  "text": ".",
+  "startMs": 5650,
+  "endMs": 5680,
+  "timestampMs": 6420,
+  "confidence": 0.914466
+ },
+ {
+  "text": " Gün",
+  "startMs": 5680,
+  "endMs": 6500,
+  "timestampMs": 6440,
+  "confidence": 0.871971
+ },
+ {
+  "text": " 5",
+  "startMs": 6500,
+  "endMs": 7310,
+  "timestampMs": 7240,
+  "confidence": 0.896312
+ },
+ {
+  "text": ".",
+  "startMs": 7310,
+  "endMs": 7370,
+  "timestampMs": 7500,
+  "confidence": 0.424267
+ },
+ {
+  "text": " Kö",
+  "startMs": 7370,
+  "endMs": 7600,
+  "timestampMs": 7580,
+  "confidence": 0.584089
+ },
+ {
+  "text": "pr",
+  "startMs": 7600,
+  "endMs": 7620,
+  "timestampMs": 7700,
+  "confidence": 0.522496
+ },
+ {
+  "text": "üler",
+  "startMs": 7620,
+  "endMs": 7940,
+  "timestampMs": 7900,
+  "confidence": 0.997874
+ },
+ {
+  "text": " kap",
+  "startMs": 7940,
+  "endMs": 8170,
+  "timestampMs": 8220,
+  "confidence": 0.997725
+ },
+ {
+  "text": "at",
+  "startMs": 8170,
+  "endMs": 8250,
+  "timestampMs": 8320,
+  "confidence": 0.986224
+ },
+ {
+  "text": "ıldı",
+  "startMs": 8250,
+  "endMs": 8810,
+  "timestampMs": 8560,
+  "confidence": 0.990885
+ },
+ {
+  "text": " ama",
+  "startMs": 8810,
+  "endMs": 8900,
+  "timestampMs": 9060,
+  "confidence": 0.599096
+ },
+ {
+  "text": " mar",
+  "startMs": 8900,
+  "endMs": 9120,
+  "timestampMs": 9380,
+  "confidence": 0.426775
+ },
+ {
+  "text": "mar",
+  "startMs": 9120,
+  "endMs": 9340,
+  "timestampMs": 9520,
+  "confidence": 0.982701
+ },
+ {
+  "text": "ay",
+  "startMs": 9340,
+  "endMs": 9490,
+  "timestampMs": 9640,
+  "confidence": 0.994558
+ },
+ {
+  "text": " açık",
+  "startMs": 9490,
+  "endMs": 9940,
+  "timestampMs": 9940,
+  "confidence": 0.995771
+ },
+ {
+  "text": " kald",
+  "startMs": 9940,
+  "endMs": 10210,
+  "timestampMs": 10280,
+  "confidence": 0.996521
+ },
+ {
+  "text": "ı",
+  "startMs": 10210,
+  "endMs": 10450,
+  "timestampMs": 10700,
+  "confidence": 0.99955
+ },
+ {
+  "text": ".",
+  "startMs": 10450,
+  "endMs": 10560,
+  "timestampMs": 10820,
+  "confidence": 0.899779
+ },
+ {
+  "text": " Vir",
+  "startMs": 10560,
+  "endMs": 10820,
+  "timestampMs": 11100,
+  "confidence": 0.876782
+ },
+ {
+  "text": "üs",
+  "startMs": 10820,
+  "endMs": 10950,
+  "timestampMs": 11320,
+  "confidence": 0.992057
+ },
+ {
+  "text": ",",
+  "startMs": 10950,
+  "endMs": 11210,
+  "timestampMs": 11460,
+  "confidence": 0.439466
+ },
+ {
+  "text": " bo",
+  "startMs": 11210,
+  "endMs": 11340,
+  "timestampMs": 11620,
+  "confidence": 0.590333
+ },
+ {
+  "text": "ğ",
+  "startMs": 11340,
+  "endMs": 11390,
+  "timestampMs": 11680,
+  "confidence": 0.990784
+ },
+ {
+  "text": "az",
+  "startMs": 11390,
+  "endMs": 11470,
+  "timestampMs": 11700,
+  "confidence": 0.999704
+ },
+ {
+  "text": "ın",
+  "startMs": 11470,
+  "endMs": 11660,
+  "timestampMs": 11900,
+  "confidence": 0.996974
+ },
+ {
+  "text": " alt",
+  "startMs": 11660,
+  "endMs": 11860,
+  "timestampMs": 12080,
+  "confidence": 0.998536
+ },
+ {
+  "text": "ından",
+  "startMs": 11860,
+  "endMs": 12250,
+  "timestampMs": 12400,
+  "confidence": 0.976057
+ },
+ {
+  "text": " An",
+  "startMs": 12250,
+  "endMs": 12400,
+  "timestampMs": 12680,
+  "confidence": 0.991308
+ },
+ {
+  "text": "ad",
+  "startMs": 12400,
+  "endMs": 12510,
+  "timestampMs": 12760,
+  "confidence": 0.999539
+ },
+ {
+  "text": "olu",
+  "startMs": 12510,
+  "endMs": 12700,
+  "timestampMs": 12840,
+  "confidence": 0.995672
+ },
+ {
+  "text": "'",
+  "startMs": 12700,
+  "endMs": 12760,
+  "timestampMs": 12840,
+  "confidence": 0.997387
+ },
+ {
+  "text": "ya",
+  "startMs": 12760,
+  "endMs": 12890,
+  "timestampMs": 12960,
+  "confidence": 0.998049
+ },
+ {
+  "text": " geç",
+  "startMs": 12890,
+  "endMs": 13150,
+  "timestampMs": 13320,
+  "confidence": 0.998675
+ },
+ {
+  "text": "ti",
+  "startMs": 13150,
+  "endMs": 13280,
+  "timestampMs": 13780,
+  "confidence": 0.995672
+ },
+ {
+  "text": ".",
+  "startMs": 13280,
+  "endMs": 13560,
+  "timestampMs": 14060,
+  "confidence": 0.989697
+ },
+ {
+  "text": " Gün",
+  "startMs": 13560,
+  "endMs": 14080,
+  "timestampMs": 14200,
+  "confidence": 0.994896
+ },
+ {
+  "text": " 7",
+  "startMs": 14080,
+  "endMs": 14460,
+  "timestampMs": 14760,
+  "confidence": 0.996641
+ },
+ {
+  "text": ".",
+  "startMs": 14460,
+  "endMs": 14960,
+  "timestampMs": 15000,
+  "confidence": 0.984487
+ },
+ {
+  "text": " 16",
+  "startMs": 14960,
+  "endMs": 15340,
+  "timestampMs": 15340,
+  "confidence": 0.625351
+ },
+ {
+  "text": " mily",
+  "startMs": 15340,
+  "endMs": 15630,
+  "timestampMs": 15660,
+  "confidence": 0.975487
+ },
+ {
+  "text": "on",
+  "startMs": 15630,
+  "endMs": 15780,
+  "timestampMs": 15780,
+  "confidence": 0.995752
+ },
+ {
+  "text": "luk",
+  "startMs": 15780,
+  "endMs": 16000,
+  "timestampMs": 15920,
+  "confidence": 0.995613
+ },
+ {
+  "text": " şeh",
+  "startMs": 16000,
+  "endMs": 16440,
+  "timestampMs": 16220,
+  "confidence": 0.964439
+ },
+ {
+  "text": "ir",
+  "startMs": 16440,
+  "endMs": 16450,
+  "timestampMs": 16420,
+  "confidence": 0.999367
+ },
+ {
+  "text": " 72",
+  "startMs": 16450,
+  "endMs": 16920,
+  "timestampMs": 16940,
+  "confidence": 0.944353
+ },
+ {
+  "text": " saat",
+  "startMs": 16920,
+  "endMs": 17200,
+  "timestampMs": 17420,
+  "confidence": 0.91482
+ },
+ {
+  "text": "te",
+  "startMs": 17200,
+  "endMs": 17400,
+  "timestampMs": 17560,
+  "confidence": 0.891116
+ },
+ {
+  "text": " düş",
+  "startMs": 17400,
+  "endMs": 17730,
+  "timestampMs": 17860,
+  "confidence": 0.999072
+ },
+ {
+  "text": "t",
+  "startMs": 17730,
+  "endMs": 17800,
+  "timestampMs": 17880,
+  "confidence": 0.996635
+ },
+ {
+  "text": "ü",
+  "startMs": 17800,
+  "endMs": 18040,
+  "timestampMs": 18220,
+  "confidence": 0.999426
+ },
+ {
+  "text": ".",
+  "startMs": 18040,
+  "endMs": 18160,
+  "timestampMs": 18500,
+  "confidence": 0.935442
+ },
+ {
+  "text": " Siz",
+  "startMs": 18160,
+  "endMs": 18450,
+  "timestampMs": 18640,
+  "confidence": 0.996451
+ },
+ {
+  "text": "in",
+  "startMs": 18450,
+  "endMs": 18590,
+  "timestampMs": 18860,
+  "confidence": 0.998757
+ },
+ {
+  "text": " en",
+  "startMs": 18590,
+  "endMs": 18810,
+  "timestampMs": 19100,
+  "confidence": 0.992793
+ },
+ {
+  "text": " çok",
+  "startMs": 18810,
+  "endMs": 19100,
+  "timestampMs": 19300,
+  "confidence": 0.99674
+ },
+ {
+  "text": " s",
+  "startMs": 19100,
+  "endMs": 19220,
+  "timestampMs": 19520,
+  "confidence": 0.993547
+ },
+ {
+  "text": "ord",
+  "startMs": 19220,
+  "endMs": 19430,
+  "timestampMs": 19600,
+  "confidence": 0.993731
+ },
+ {
+  "text": "uğ",
+  "startMs": 19430,
+  "endMs": 19680,
+  "timestampMs": 19720,
+  "confidence": 0.998548
+ },
+ {
+  "text": "unuz",
+  "startMs": 19680,
+  "endMs": 20050,
+  "timestampMs": 19860,
+  "confidence": 0.99883
+ },
+ {
+  "text": " şeh",
+  "startMs": 20050,
+  "endMs": 20530,
+  "timestampMs": 20180,
+  "confidence": 0.972335
+ },
+ {
+  "text": "ir",
+  "startMs": 20530,
+  "endMs": 20610,
+  "timestampMs": 20660,
+  "confidence": 0.99971
+ },
+ {
+  "text": " B",
+  "startMs": 20610,
+  "endMs": 20660,
+  "timestampMs": 20860,
+  "confidence": 0.758319
+ },
+ {
+  "text": "urs",
+  "startMs": 20660,
+  "endMs": 20860,
+  "timestampMs": 21020,
+  "confidence": 0.997824
+ },
+ {
+  "text": "a",
+  "startMs": 20860,
+  "endMs": 20940,
+  "timestampMs": 21440,
+  "confidence": 0.999828
+ },
+ {
+  "text": ".",
+  "startMs": 20940,
+  "endMs": 21280,
+  "timestampMs": 21700,
+  "confidence": 0.968221
+ },
+ {
+  "text": " Gün",
+  "startMs": 21280,
+  "endMs": 21790,
+  "timestampMs": 21900,
+  "confidence": 0.997322
+ },
+ {
+  "text": " 6",
+  "startMs": 21790,
+  "endMs": 22160,
+  "timestampMs": 22600,
+  "confidence": 0.99779
+ },
+ {
+  "text": ".",
+  "startMs": 22160,
+  "endMs": 22510,
+  "timestampMs": 22840,
+  "confidence": 0.991047
+ },
+ {
+  "text": " U",
+  "startMs": 22510,
+  "endMs": 22770,
+  "timestampMs": 23000,
+  "confidence": 0.874418
+ },
+ {
+  "text": "lud",
+  "startMs": 22770,
+  "endMs": 22810,
+  "timestampMs": 23080,
+  "confidence": 0.774982
+ },
+ {
+  "text": "a",
+  "startMs": 22810,
+  "endMs": 22870,
+  "timestampMs": 23180,
+  "confidence": 0.984605
+ },
+ {
+  "text": "ğ",
+  "startMs": 22870,
+  "endMs": 23000,
+  "timestampMs": 23200,
+  "confidence": 0.753751
+ },
+ {
+  "text": "'",
+  "startMs": 23000,
+  "endMs": 23060,
+  "timestampMs": 23200,
+  "confidence": 0.986931
+ },
+ {
+  "text": "a",
+  "startMs": 23060,
+  "endMs": 23120,
+  "timestampMs": 23300,
+  "confidence": 0.96044
+ },
+ {
+  "text": " kaç",
+  "startMs": 23120,
+  "endMs": 23380,
+  "timestampMs": 23480,
+  "confidence": 0.991474
+ },
+ {
+  "text": "an",
+  "startMs": 23380,
+  "endMs": 23510,
+  "timestampMs": 23660,
+  "confidence": 0.999703
+ },
+ {
+  "text": "lar",
+  "startMs": 23510,
+  "endMs": 23700,
+  "timestampMs": 23860,
+  "confidence": 0.997014
+ },
+ {
+  "text": " telef",
+  "startMs": 23700,
+  "endMs": 24020,
+  "timestampMs": 24140,
+  "confidence": 0.730982
+ },
+ {
+  "text": "or",
+  "startMs": 24020,
+  "endMs": 24150,
+  "timestampMs": 24280,
+  "confidence": 0.175294
+ },
+ {
+  "text": "ikte",
+  "startMs": 24150,
+  "endMs": 24410,
+  "timestampMs": 24440,
+  "confidence": 0.890821
+ },
+ {
+  "text": " mah",
+  "startMs": 24410,
+  "endMs": 24600,
+  "timestampMs": 24760,
+  "confidence": 0.996364
+ },
+ {
+  "text": "sur",
+  "startMs": 24600,
+  "endMs": 24790,
+  "timestampMs": 24920,
+  "confidence": 0.770217
+ },
+ {
+  "text": " kald",
+  "startMs": 24790,
+  "endMs": 25050,
+  "timestampMs": 25200,
+  "confidence": 0.998839
+ },
+ {
+  "text": "ı",
+  "startMs": 25050,
+  "endMs": 25180,
+  "timestampMs": 25460,
+  "confidence": 0.999222
+ },
+ {
+  "text": ".",
+  "startMs": 25180,
+  "endMs": 25440,
+  "timestampMs": 25720,
+  "confidence": 0.920681
+ },
+ {
+  "text": " A",
+  "startMs": 25440,
+  "endMs": 25620,
+  "timestampMs": 25840,
+  "confidence": 0.995057
+ },
+ {
+  "text": "şa",
+  "startMs": 25620,
+  "endMs": 25690,
+  "timestampMs": 25960,
+  "confidence": 0.975468
+ },
+ {
+  "text": "ğı",
+  "startMs": 25690,
+  "endMs": 25950,
+  "timestampMs": 26000,
+  "confidence": 0.990539
+ },
+ {
+  "text": "d",
+  "startMs": 25950,
+  "endMs": 26010,
+  "timestampMs": 26080,
+  "confidence": 0.994746
+ },
+ {
+  "text": "aki",
+  "startMs": 26010,
+  "endMs": 26200,
+  "timestampMs": 26200,
+  "confidence": 0.999691
+ },
+ {
+  "text": " şeh",
+  "startMs": 26200,
+  "endMs": 26520,
+  "timestampMs": 26440,
+  "confidence": 0.986389
+ },
+ {
+  "text": "ird",
+  "startMs": 26520,
+  "endMs": 26650,
+  "timestampMs": 26580,
+  "confidence": 0.976822
+ },
+ {
+  "text": "e",
+  "startMs": 26650,
+  "endMs": 26710,
+  "timestampMs": 26780,
+  "confidence": 0.998704
+ },
+ {
+  "text": " artık",
+  "startMs": 26710,
+  "endMs": 27100,
+  "timestampMs": 27080,
+  "confidence": 0.998409
+ },
+ {
+  "text": " kimse",
+  "startMs": 27100,
+  "endMs": 27420,
+  "timestampMs": 27500,
+  "confidence": 0.996565
+ },
+ {
+  "text": " yok",
+  "startMs": 27420,
+  "endMs": 27660,
+  "timestampMs": 27800,
+  "confidence": 0.998513
+ },
+ {
+  "text": "tu",
+  "startMs": 27660,
+  "endMs": 27740,
+  "timestampMs": 27940,
+  "confidence": 0.996215
+ },
+ {
+  "text": ".",
+  "startMs": 27740,
+  "endMs": 28000,
+  "timestampMs": 27980,
+  "confidence": 0.983177
+ },
+ {
+  "text": " Gün",
+  "startMs": 28250,
+  "endMs": 28430,
+  "timestampMs": 28480,
+  "confidence": 0.995046
+ },
+ {
+  "text": " 12",
+  "startMs": 28430,
+  "endMs": 29400,
+  "timestampMs": 29220,
+  "confidence": 0.995137
+ },
+ {
+  "text": ".",
+  "startMs": 29400,
+  "endMs": 29460,
+  "timestampMs": 29660,
+  "confidence": 0.967707
+ },
+ {
+  "text": " İ",
+  "startMs": 29460,
+  "endMs": 29610,
+  "timestampMs": 29700,
+  "confidence": 0.97018
+ },
+ {
+  "text": "z",
+  "startMs": 29610,
+  "endMs": 29710,
+  "timestampMs": 29840,
+  "confidence": 0.998729
+ },
+ {
+  "text": "mir",
+  "startMs": 29710,
+  "endMs": 30030,
+  "timestampMs": 30120,
+  "confidence": 0.99866
+ },
+ {
+  "text": ",",
+  "startMs": 30030,
+  "endMs": 30240,
+  "timestampMs": 30280,
+  "confidence": 0.96157
+ },
+ {
+  "text": " Ant",
+  "startMs": 30240,
+  "endMs": 30560,
+  "timestampMs": 30620,
+  "confidence": 0.995308
+ },
+ {
+  "text": "al",
+  "startMs": 30560,
+  "endMs": 30770,
+  "timestampMs": 30840,
+  "confidence": 0.991734
+ },
+ {
+  "text": "ya",
+  "startMs": 30770,
+  "endMs": 31100,
+  "timestampMs": 30980,
+  "confidence": 0.999992
+ },
+ {
+  "text": ",",
+  "startMs": 31100,
+  "endMs": 31190,
+  "timestampMs": 31180,
+  "confidence": 0.976071
+ },
+ {
+  "text": " Ad",
+  "startMs": 31190,
+  "endMs": 31390,
+  "timestampMs": 31420,
+  "confidence": 0.995444
+ },
+ {
+  "text": "ana",
+  "startMs": 31390,
+  "endMs": 32030,
+  "timestampMs": 31780,
+  "confidence": 0.982701
+ },
+ {
+  "text": " sah",
+  "startMs": 32030,
+  "endMs": 32040,
+  "timestampMs": 32300,
+  "confidence": 0.315569
+ },
+ {
+  "text": "il",
+  "startMs": 32040,
+  "endMs": 32180,
+  "timestampMs": 32440,
+  "confidence": 0.97275
+ },
+ {
+  "text": " şeh",
+  "startMs": 32180,
+  "endMs": 32490,
+  "timestampMs": 32660,
+  "confidence": 0.994486
+ },
+ {
+  "text": "irl",
+  "startMs": 32490,
+  "endMs": 32720,
+  "timestampMs": 32800,
+  "confidence": 0.985834
+ },
+ {
+  "text": "eri",
+  "startMs": 32720,
+  "endMs": 33060,
+  "timestampMs": 33040,
+  "confidence": 0.998047
+ },
+ {
+  "text": " bir",
+  "startMs": 33060,
+  "endMs": 33180,
+  "timestampMs": 33260,
+  "confidence": 0.973548
+ },
+ {
+  "text": "er",
+  "startMs": 33180,
+  "endMs": 33330,
+  "timestampMs": 33460,
+  "confidence": 0.999704
+ },
+ {
+  "text": " bir",
+  "startMs": 33330,
+  "endMs": 33560,
+  "timestampMs": 33580,
+  "confidence": 0.989729
+ },
+ {
+  "text": "er",
+  "startMs": 33560,
+  "endMs": 33720,
+  "timestampMs": 33760,
+  "confidence": 0.999973
+ },
+ {
+  "text": " kar",
+  "startMs": 33720,
+  "endMs": 33940,
+  "timestampMs": 34020,
+  "confidence": 0.99774
+ },
+ {
+  "text": "ardı",
+  "startMs": 33940,
+  "endMs": 34350,
+  "timestampMs": 34340,
+  "confidence": 0.998864
+ },
+ {
+  "text": ".",
+  "startMs": 34350,
+  "endMs": 34440,
+  "timestampMs": 34720,
+  "confidence": 0.984981
+ },
+ {
+  "text": " Gün",
+  "startMs": 34440,
+  "endMs": 34710,
+  "timestampMs": 34880,
+  "confidence": 0.997202
+ },
+ {
+  "text": " 14",
+  "startMs": 34710,
+  "endMs": 35110,
+  "timestampMs": 35600,
+  "confidence": 0.997265
+ },
+ {
+  "text": ".",
+  "startMs": 35110,
+  "endMs": 35340,
+  "timestampMs": 35800,
+  "confidence": 0.995494
+ },
+ {
+  "text": " Dev",
+  "startMs": 35340,
+  "endMs": 35720,
+  "timestampMs": 36020,
+  "confidence": 0.958534
+ },
+ {
+  "text": "let",
+  "startMs": 35720,
+  "endMs": 35770,
+  "timestampMs": 36180,
+  "confidence": 0.998881
+ },
+ {
+  "text": "in",
+  "startMs": 35770,
+  "endMs": 35850,
+  "timestampMs": 36440,
+  "confidence": 0.993286
+ },
+ {
+  "text": " son",
+  "startMs": 35850,
+  "endMs": 36040,
+  "timestampMs": 36580,
+  "confidence": 0.996383
+ },
+ {
+  "text": " yay",
+  "startMs": 36040,
+  "endMs": 36250,
+  "timestampMs": 36780,
+  "confidence": 0.992792
+ },
+ {
+  "text": "ını",
+  "startMs": 36250,
+  "endMs": 36590,
+  "timestampMs": 36900,
+  "confidence": 0.979923
+ },
+ {
+  "text": " yap",
+  "startMs": 36590,
+  "endMs": 36790,
+  "timestampMs": 37160,
+  "confidence": 0.990386
+ },
+ {
+  "text": "ıldı",
+  "startMs": 36790,
+  "endMs": 37200,
+  "timestampMs": 37560,
+  "confidence": 0.998658
+ },
+ {
+  "text": ".",
+  "startMs": 37200,
+  "endMs": 37480,
+  "timestampMs": 37780,
+  "confidence": 0.748384
+ },
+ {
+  "text": " Sonra",
+  "startMs": 37480,
+  "endMs": 37960,
+  "timestampMs": 38220,
+  "confidence": 0.995247
+ },
+ {
+  "text": " bütün",
+  "startMs": 37960,
+  "endMs": 38640,
+  "timestampMs": 38760,
+  "confidence": 0.962571
+ },
+ {
+  "text": " r",
+  "startMs": 38640,
+  "endMs": 38730,
+  "timestampMs": 39020,
+  "confidence": 0.893661
+ },
+ {
+  "text": "ady",
+  "startMs": 38730,
+  "endMs": 39020,
+  "timestampMs": 39040,
+  "confidence": 0.999138
+ },
+ {
+  "text": "olar",
+  "startMs": 39020,
+  "endMs": 39400,
+  "timestampMs": 39280,
+  "confidence": 0.999453
+ },
+ {
+  "text": " sust",
+  "startMs": 39400,
+  "endMs": 39920,
+  "timestampMs": 39640,
+  "confidence": 0.993117
+ },
+ {
+  "text": "u",
+  "startMs": 39920,
+  "endMs": 40280,
+  "timestampMs": 40000,
+  "confidence": 0.999657
+ },
+ {
+  "text": " ama",
+  "startMs": 40280,
+  "endMs": 40510,
+  "timestampMs": 40500,
+  "confidence": 0.238841
+ },
+ {
+  "text": " Kar",
+  "startMs": 40510,
+  "endMs": 40650,
+  "timestampMs": 40780,
+  "confidence": 0.94289
+ },
+ {
+  "text": "aden",
+  "startMs": 40650,
+  "endMs": 40870,
+  "timestampMs": 40940,
+  "confidence": 0.999676
+ },
+ {
+  "text": "iz",
+  "startMs": 40870,
+  "endMs": 41030,
+  "timestampMs": 41040,
+  "confidence": 0.999485
+ },
+ {
+  "text": "'",
+  "startMs": 41030,
+  "endMs": 41030,
+  "timestampMs": 41040,
+  "confidence": 0.995896
+ },
+ {
+  "text": "in",
+  "startMs": 41030,
+  "endMs": 41140,
+  "timestampMs": 41220,
+  "confidence": 0.970791
+ },
+ {
+  "text": " da",
+  "startMs": 41140,
+  "endMs": 41250,
+  "timestampMs": 41420,
+  "confidence": 0.926182
+ },
+ {
+  "text": "ğ",
+  "startMs": 41250,
+  "endMs": 41360,
+  "timestampMs": 41480,
+  "confidence": 0.999655
+ },
+ {
+  "text": "ları",
+  "startMs": 41360,
+  "endMs": 41680,
+  "timestampMs": 41700,
+  "confidence": 0.996848
+ },
+ {
+  "text": " ve",
+  "startMs": 41680,
+  "endMs": 41920,
+  "timestampMs": 41940,
+  "confidence": 0.886117
+ },
+ {
+  "text": " Do",
+  "startMs": 41920,
+  "endMs": 41950,
+  "timestampMs": 42140,
+  "confidence": 0.460006
+ },
+ {
+  "text": "ğu",
+  "startMs": 41950,
+  "endMs": 42120,
+  "timestampMs": 42140,
+  "confidence": 0.938219
+ },
+ {
+  "text": "'",
+  "startMs": 42120,
+  "endMs": 42170,
+  "timestampMs": 42140,
+  "confidence": 0.998654
+ },
+ {
+  "text": "nun",
+  "startMs": 42170,
+  "endMs": 42390,
+  "timestampMs": 42320,
+  "confidence": 0.99519
+ },
+ {
+  "text": " k",
+  "startMs": 42390,
+  "endMs": 42390,
+  "timestampMs": 42540,
+  "confidence": 0.980754
+ },
+ {
+  "text": "ış",
+  "startMs": 42390,
+  "endMs": 42610,
+  "timestampMs": 42640,
+  "confidence": 0.992311
+ },
+ {
+  "text": "ı",
+  "startMs": 42610,
+  "endMs": 42780,
+  "timestampMs": 42840,
+  "confidence": 0.997672
+ },
+ {
+  "text": " vir",
+  "startMs": 42780,
+  "endMs": 42890,
+  "timestampMs": 43080,
+  "confidence": 0.96883
+ },
+ {
+  "text": "üs",
+  "startMs": 42890,
+  "endMs": 43110,
+  "timestampMs": 43140,
+  "confidence": 0.995866
+ },
+ {
+  "text": "ü",
+  "startMs": 43110,
+  "endMs": 43170,
+  "timestampMs": 43260,
+  "confidence": 0.997103
+ },
+ {
+  "text": " y",
+  "startMs": 43170,
+  "endMs": 43220,
+  "timestampMs": 43320,
+  "confidence": 0.996497
+ },
+ {
+  "text": "avaş",
+  "startMs": 43220,
+  "endMs": 43500,
+  "timestampMs": 43580,
+  "confidence": 0.998504
+ },
+ {
+  "text": "l",
+  "startMs": 43500,
+  "endMs": 43550,
+  "timestampMs": 43720,
+  "confidence": 0.99398
+ },
+ {
+  "text": "att",
+  "startMs": 43550,
+  "endMs": 43780,
+  "timestampMs": 43860,
+  "confidence": 0.996379
+ },
+ {
+  "text": "ı",
+  "startMs": 43780,
+  "endMs": 43820,
+  "timestampMs": 44120,
+  "confidence": 0.998816
+ },
+ {
+  "text": ".",
+  "startMs": 43820,
+  "endMs": 44080,
+  "timestampMs": 44360,
+  "confidence": 0.991938
+ },
+ {
+  "text": " Gün",
+  "startMs": 44080,
+  "endMs": 44350,
+  "timestampMs": 44480,
+  "confidence": 0.998407
+ },
+ {
+  "text": " 21",
+  "startMs": 44350,
+  "endMs": 44760,
+  "timestampMs": 44920,
+  "confidence": 0.994757
+ },
+ {
+  "text": "'d",
+  "startMs": 44760,
+  "endMs": 44890,
+  "timestampMs": 45080,
+  "confidence": 0.841224
+ },
+ {
+  "text": "e",
+  "startMs": 44890,
+  "endMs": 44940,
+  "timestampMs": 45200,
+  "confidence": 0.99931
+ },
+ {
+  "text": " Türkiye",
+  "startMs": 44940,
+  "endMs": 45500,
+  "timestampMs": 45600,
+  "confidence": 0.98524
+ },
+ {
+  "text": "'",
+  "startMs": 45500,
+  "endMs": 45560,
+  "timestampMs": 45600,
+  "confidence": 0.990395
+ },
+ {
+  "text": "nin",
+  "startMs": 45560,
+  "endMs": 45760,
+  "timestampMs": 45780,
+  "confidence": 0.998475
+ },
+ {
+  "text": " %",
+  "startMs": 45760,
+  "endMs": 45830,
+  "timestampMs": 46120,
+  "confidence": 0.825654
+ },
+ {
+  "text": "80",
+  "startMs": 45830,
+  "endMs": 46240,
+  "timestampMs": 46460,
+  "confidence": 0.977215
+ },
+ {
+  "text": "'",
+  "startMs": 46240,
+  "endMs": 46300,
+  "timestampMs": 46460,
+  "confidence": 0.979636
+ },
+ {
+  "text": "i",
+  "startMs": 46300,
+  "endMs": 46390,
+  "timestampMs": 46620,
+  "confidence": 0.954287
+ },
+ {
+  "text": " kay",
+  "startMs": 46390,
+  "endMs": 46570,
+  "timestampMs": 46860,
+  "confidence": 0.997681
+ },
+ {
+  "text": "bed",
+  "startMs": 46570,
+  "endMs": 46760,
+  "timestampMs": 47020,
+  "confidence": 0.994031
+ },
+ {
+  "text": "il",
+  "startMs": 46760,
+  "endMs": 46880,
+  "timestampMs": 47140,
+  "confidence": 0.997025
+ },
+ {
+  "text": "miş",
+  "startMs": 46880,
+  "endMs": 47160,
+  "timestampMs": 47380,
+  "confidence": 0.999699
+ },
+ {
+  "text": "ti",
+  "startMs": 47160,
+  "endMs": 47320,
+  "timestampMs": 47620,
+  "confidence": 0.990819
+ },
+ {
+  "text": ".",
+  "startMs": 47320,
+  "endMs": 47640,
+  "timestampMs": 47940,
+  "confidence": 0.939746
+ },
+ {
+  "text": " Sonra",
+  "startMs": 47640,
+  "endMs": 48000,
+  "timestampMs": 48340,
+  "confidence": 0.998112
+ },
+ {
+  "text": " Kap",
+  "startMs": 48000,
+  "endMs": 48210,
+  "timestampMs": 48600,
+  "confidence": 0.498811
+ },
+ {
+  "text": "ad",
+  "startMs": 48210,
+  "endMs": 48360,
+  "timestampMs": 48720,
+  "confidence": 0.970016
+ },
+ {
+  "text": "ok",
+  "startMs": 48360,
+  "endMs": 48510,
+  "timestampMs": 48820,
+  "confidence": 0.931194
+ },
+ {
+  "text": "ya",
+  "startMs": 48510,
+  "endMs": 48630,
+  "timestampMs": 48880,
+  "confidence": 0.992536
+ },
+ {
+  "text": "'d",
+  "startMs": 48630,
+  "endMs": 48800,
+  "timestampMs": 49040,
+  "confidence": 0.996614
+ },
+ {
+  "text": "an",
+  "startMs": 48800,
+  "endMs": 48910,
+  "timestampMs": 49160,
+  "confidence": 0.997387
+ },
+ {
+  "text": " bir",
+  "startMs": 48910,
+  "endMs": 49120,
+  "timestampMs": 49400,
+  "confidence": 0.99353
+ },
+ {
+  "text": " t",
+  "startMs": 49120,
+  "endMs": 49190,
+  "timestampMs": 49560,
+  "confidence": 0.996753
+ },
+ {
+  "text": "els",
+  "startMs": 49190,
+  "endMs": 49400,
+  "timestampMs": 49620,
+  "confidence": 0.990739
+ },
+ {
+  "text": "iz",
+  "startMs": 49400,
+  "endMs": 49510,
+  "timestampMs": 49780,
+  "confidence": 0.999809
+ },
+ {
+  "text": " sin",
+  "startMs": 49510,
+  "endMs": 49740,
+  "timestampMs": 50000,
+  "confidence": 0.990524
+ },
+ {
+  "text": "y",
+  "startMs": 49740,
+  "endMs": 49820,
+  "timestampMs": 50040,
+  "confidence": 0.994844
+ },
+ {
+  "text": "ali",
+  "startMs": 49820,
+  "endMs": 50030,
+  "timestampMs": 50100,
+  "confidence": 0.991195
+ },
+ {
+  "text": " geldi",
+  "startMs": 50030,
+  "endMs": 50380,
+  "timestampMs": 50520,
+  "confidence": 0.999268
+ },
+ {
+  "text": ".",
+  "startMs": 50380,
+  "endMs": 50680,
+  "timestampMs": 51020,
+  "confidence": 0.948898
+ },
+ {
+  "text": " A",
+  "startMs": 50680,
+  "endMs": 50980,
+  "timestampMs": 51200,
+  "confidence": 0.994679
+ },
+ {
+  "text": "ynı",
+  "startMs": 50980,
+  "endMs": 51040,
+  "timestampMs": 51320,
+  "confidence": 0.997826
+ },
+ {
+  "text": " mes",
+  "startMs": 51040,
+  "endMs": 51260,
+  "timestampMs": 51580,
+  "confidence": 0.998791
+ },
+ {
+  "text": "aj",
+  "startMs": 51260,
+  "endMs": 51470,
+  "timestampMs": 51680,
+  "confidence": 0.989102
+ },
+ {
+  "text": "ı",
+  "startMs": 51470,
+  "endMs": 51540,
+  "timestampMs": 51880,
+  "confidence": 0.999357
+ },
+ {
+  "text": " tekrar",
+  "startMs": 51540,
+  "endMs": 52000,
+  "timestampMs": 52340,
+  "confidence": 0.995699
+ },
+ {
+  "text": " tekrar",
+  "startMs": 52000,
+  "endMs": 52420,
+  "timestampMs": 52780,
+  "confidence": 0.984523
+ },
+ {
+  "text": " söyl",
+  "startMs": 52420,
+  "endMs": 52820,
+  "timestampMs": 53080,
+  "confidence": 0.998531
+ },
+ {
+  "text": "üy",
+  "startMs": 52820,
+  "endMs": 53010,
+  "timestampMs": 53200,
+  "confidence": 0.973272
+ },
+ {
+  "text": "ordu",
+  "startMs": 53010,
+  "endMs": 53290,
+  "timestampMs": 53460,
+  "confidence": 0.999298
+ },
+ {
+  "text": ".",
+  "startMs": 53290,
+  "endMs": 53600,
+  "timestampMs": 54040,
+  "confidence": 0.788133
+ },
+ {
+  "text": " \"",
+  "startMs": 53600,
+  "endMs": 53700,
+  "timestampMs": 54040,
+  "confidence": 0.628215
+ },
+ {
+  "text": "B",
+  "startMs": 53700,
+  "endMs": 54010,
+  "timestampMs": 54160,
+  "confidence": 0.993014
+ },
+ {
+  "text": "ur",
+  "startMs": 54010,
+  "endMs": 54020,
+  "timestampMs": 54340,
+  "confidence": 0.995397
+ },
+ {
+  "text": "aya",
+  "startMs": 54020,
+  "endMs": 54320,
+  "timestampMs": 54680,
+  "confidence": 0.999432
+ },
+ {
+  "text": " gel",
+  "startMs": 54320,
+  "endMs": 54730,
+  "timestampMs": 55100,
+  "confidence": 0.965858
+ },
+ {
+  "text": "me",
+  "startMs": 54730,
+  "endMs": 54840,
+  "timestampMs": 55240,
+  "confidence": 0.993127
+ },
+ {
+  "text": "yin",
+  "startMs": 54840,
+  "endMs": 55140,
+  "timestampMs": 55380,
+  "confidence": 0.99862
+ },
+ {
+  "text": ".\"",
+  "startMs": 55140,
+  "endMs": 55600,
+  "timestampMs": 55580,
+  "confidence": 0.555894
+ },
+ {
+  "text": " B",
+  "startMs": 55600,
+  "endMs": 55910,
+  "timestampMs": 56020,
+  "confidence": 0.77843
+ },
+ {
+  "text": "öl",
+  "startMs": 55910,
+  "endMs": 56050,
+  "timestampMs": 56200,
+  "confidence": 0.859462
+ },
+ {
+  "text": "üm",
+  "startMs": 56050,
+  "endMs": 56390,
+  "timestampMs": 56300,
+  "confidence": 0.999415
+ },
+ {
+  "text": " 3",
+  "startMs": 56390,
+  "endMs": 57010,
+  "timestampMs": 56900,
+  "confidence": 0.985585
+ },
+ {
+  "text": " Son",
+  "startMs": 57010,
+  "endMs": 57120,
+  "timestampMs": 57400,
+  "confidence": 0.520645
+ },
+ {
+  "text": " S",
+  "startMs": 57120,
+  "endMs": 57120,
+  "timestampMs": 57580,
+  "confidence": 0.885983
+ },
+ {
+  "text": "ığın",
+  "startMs": 57120,
+  "endMs": 57830,
+  "timestampMs": 57720,
+  "confidence": 0.873148
+ },
+ {
+  "text": "ak",
+  "startMs": 57830,
+  "endMs": 58020,
+  "timestampMs": 58000,
+  "confidence": 0.99915
+ }
+]
