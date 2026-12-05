@@ -1,0 +1,352 @@
+{
+ "safe": {
+  "top": 250,
+  "bottom": 1580,
+  "left": 65,
+  "right": 1015
+ },
+ "captions": [
+  {
+   "i": 0,
+   "text": "İşletmenize gelen müşteri için her şey QR kodu okutmasıyla başlar.",
+   "lines": 2,
+   "font": "44px",
+   "box": [
+    183,
+    1446,
+    897,
+    1560
+   ],
+   "ok": true
+  },
+  {
+   "i": 1,
+   "text": "Müşteriyi misafir karşılama ekranı karşılar:",
+   "lines": 1,
+   "font": "44px",
+   "box": [
+    93,
+    1473,
+    987,
+    1533
+   ],
+   "ok": true
+  },
+  {
+   "i": 2,
+   "text": "wifi şifresi, iletişim, rezervasyon, sosyal medya.",
+   "lines": 2,
+   "font": "44px",
+   "box": [
+    251,
+    1446,
+    829,
+    1560
+   ],
+   "ok": true
+  },
+  {
+   "i": 3,
+   "text": "Ve bu ekrandan direkt menüye geçebilir.",
+   "lines": 1,
+   "font": "44px",
+   "box": [
+    119,
+    1473,
+    961,
+    1533
+   ],
+   "ok": true
+  },
+  {
+   "i": 4,
+   "text": "Menüde kampanyalarınızı müşteri anında görür.",
+   "lines": 2,
+   "font": "44px",
+   "box": [
+    270,
+    1446,
+    810,
+    1560
+   ],
+   "ok": true
+  },
+  {
+   "i": 5,
+   "text": "Dilerse dil seçeneğine dokunup 29 farklı dilden kendi dilini seçebilir.",
+   "lines": 2,
+   "font": "44px",
+   "box": [
+    179,
+    1446,
+    901,
+    1560
+   ],
+   "ok": true
+  },
+  {
+   "i": 6,
+   "text": "Ürüne dokunur, içeriğini ve alerjenlerini görür.",
+   "lines": 2,
+   "font": "44px",
+   "box": [
+    286,
+    1446,
+    794,
+    1560
+   ],
+   "ok": true
+  },
+  {
+   "i": 7,
+   "text": "Aradığını kolayca bulur.",
+   "lines": 1,
+   "font": "44px",
+   "box": [
+    294,
+    1473,
+    786,
+    1533
+   ],
+   "ok": true
+  },
+  {
+   "i": 8,
+   "text": "İstediği içeriği filtreler:",
+   "lines": 1,
+   "font": "44px",
+   "box": [
+    297,
+    1473,
+    783,
+    1533
+   ],
+   "ok": true
+  },
+  {
+   "i": 9,
+   "text": "isterse karbonhidrat türüne, isterse protein türüne göre.",
+   "lines": 2,
+   "font": "44px",
+   "box": [
+    241,
+    1446,
+    839,
+    1560
+   ],
+   "ok": true
+  },
+  {
+   "i": 10,
+   "text": "Beğendiğini tek dokunuşla sepete ekler.",
+   "lines": 1,
+   "font": "44px",
+   "box": [
+    120,
+    1473,
+    960,
+    1533
+   ],
+   "ok": true
+  },
+  {
+   "i": 11,
+   "text": "Aklına takılan olursa menüyü bilen asistan yanıtlar,",
+   "lines": 2,
+   "font": "44px",
+   "box": [
+    236,
+    1446,
+    844,
+    1560
+   ],
+   "ok": true
+  },
+  {
+   "i": 12,
+   "text": "önerdiği ürünü tek dokunuşla sepete ekler.",
+   "lines": 1,
+   "font": "44px",
+   "box": [
+    90,
+    1473,
+    990,
+    1533
+   ],
+   "ok": true
+  },
+  {
+   "i": 13,
+   "text": "Ürün notunu yazar:",
+   "lines": 1,
+   "font": "44px",
+   "box": [
+    337,
+    1473,
+    743,
+    1533
+   ],
+   "ok": true
+  },
+  {
+   "i": 14,
+   "text": "acısız olsun.",
+   "lines": 1,
+   "font": "44px",
+   "box": [
+    409,
+    1473,
+    671,
+    1533
+   ],
+   "ok": true
+  },
+  {
+   "i": 15,
+   "text": "Siparişi gönderir,",
+   "lines": 1,
+   "font": "44px",
+   "box": [
+    359,
+    1473,
+    721,
+    1533
+   ],
+   "ok": true
+  },
+  {
+   "i": 16,
+   "text": "sipariş masa adıyla servis panelinize düşer.",
+   "lines": 1,
+   "font": "44px",
+   "box": [
+    88,
+    1473,
+    992,
+    1533
+   ],
+   "ok": true
+  },
+  {
+   "i": 17,
+   "text": "Garson mu lazım?",
+   "lines": 1,
+   "font": "44px",
+   "box": [
+    353,
+    1473,
+    727,
+    1533
+   ],
+   "ok": true
+  },
+  {
+   "i": 18,
+   "text": "Tek dokunuş.",
+   "lines": 1,
+   "font": "44px",
+   "box": [
+    400,
+    1473,
+    680,
+    1533
+   ],
+   "ok": true
+  },
+  {
+   "i": 19,
+   "text": "Hesap mı?",
+   "lines": 1,
+   "font": "44px",
+   "box": [
+    430,
+    1473,
+    650,
+    1533
+   ],
+   "ok": true
+  },
+  {
+   "i": 20,
+   "text": "Bir dokunuş daha.",
+   "lines": 1,
+   "font": "44px",
+   "box": [
+    351,
+    1473,
+    729,
+    1533
+   ],
+   "ok": true
+  },
+  {
+   "i": 21,
+   "text": "İstek masa adıyla ekibinize iletilir.",
+   "lines": 1,
+   "font": "44px",
+   "box": [
+    187,
+    1473,
+    893,
+    1533
+   ],
+   "ok": true
+  },
+  {
+   "i": 22,
+   "text": "Memnun kalan müşteri, hesabını istediği an puanlamaya yönlendirilir.",
+   "lines": 2,
+   "font": "44px",
+   "box": [
+    159,
+    1446,
+    921,
+    1560
+   ],
+   "ok": true
+  },
+  {
+   "i": 23,
+   "text": "Böylece puanlarınız artar.",
+   "lines": 1,
+   "font": "44px",
+   "box": [
+    271,
+    1473,
+    809,
+    1533
+   ],
+   "ok": true
+  },
+  {
+   "i": 24,
+   "text": "QR Menu Official.",
+   "lines": 1,
+   "font": "44px",
+   "box": [
+    358,
+    1473,
+    722,
+    1533
+   ],
+   "ok": true
+  }
+ ],
+ "tag": {
+  "box": [
+   838,
+   300,
+   970,
+   360
+  ],
+  "ok": true
+ },
+ "underline_elements": 0,
+ "phone_screen": [
+  280,
+  276,
+  800,
+  1402
+ ],
+ "all_ok": true
+}

@@ -1,0 +1,29 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>reel1 katman</title>
+<style>
+@font-face{font-family:"Manrope";src:url(assets/manrope-var-latin.woff2) format("woff2");font-weight:200 800;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+20BA,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Manrope";src:url(assets/manrope-var-latin-ext.woff2) format("woff2");font-weight:200 800;unicode-range:U+0100-024F,U+0259,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:transparent;font-family:"Manrope",system-ui,sans-serif}
+#bg{position:absolute;inset:0}
+/* Telefon: ekran 520x1126 @ (280,276); çerçeve 18 px. Ekran deliği saydam: alttan kayıt videosu görünür. */
+#phone{position:absolute;left:262px;top:258px;width:556px;height:1162px;border-radius:72px;pointer-events:none}
+#s1,#end{position:absolute;overflow:hidden}
+#s1{left:280px;top:276px;width:520px;height:1126px;border-radius:54px}
+#cap{position:absolute;z-index:3;left:70px;width:940px;top:1436px;height:136px;display:flex;align-items:center;justify-content:center;text-align:center}
+#capin{font-weight:800;font-size:44px;line-height:1.22;color:#fff;letter-spacing:-.01em;text-wrap:balance;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+#capin span{color:rgba(255,255,255,.55);transition:none}
+#capin span.p{color:#fff}
+#capin span.on{color:#e8c978}
+#tag{position:absolute;left:838px;top:300px;padding:10px 18px;border-radius:999px;background:rgba(13,43,34,.92);border:2px solid #c9a84c;color:#e8c978;font-weight:700;font-size:26px;letter-spacing:.02em;opacity:0}
+#end{inset:0;opacity:0;background:radial-gradient(120% 80% at 50% 42%,#164536 0%,#0d2b22 55%,#06170f 100%);display:flex;flex-direction:column;align-items:center;justify-content:center}
+#end img{width:760px;margin-top:-160px}
+#end .rule{width:180px;height:4px;border-radius:2px;background:#c9a84c;margin:46px 0 30px}
+#end .sub{color:#efe6cc;font-weight:500;font-size:36px;letter-spacing:.01em}
+</style></head><body>
+<canvas id="bg" width="1080" height="1920"></canvas>
+<canvas id="phone" width="556" height="1162"></canvas>
+<canvas id="s1" width="1040" height="2252"></canvas>
+<div id="tag">Temsili</div>
+<div id="cap"><div id="capin"></div></div>
+<div id="end"><img src="assets/qr-menu-official-logo-v4.svg" alt="QR Menu Official"><div class="rule"></div><div class="sub">Müşteri gözüyle QR menü</div></div>
+<script src="scene.js"></script>
+</body></html>
