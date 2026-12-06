@@ -1,0 +1,5 @@
+
+# Reel çıktıları git dışı
+out/reel1_musteri_*.mp4
+out/verify_reel1*/
+out/contact_reel1*/
