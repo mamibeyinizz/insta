@@ -4,7 +4,7 @@ import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url
 const dir = path.dirname(fileURLToPath(import.meta.url));
 const [outDir, fps, k, n, total, ...times] = process.argv.slice(2);
 fs.mkdirSync(outDir, { recursive: true });
-const TIMING = JSON.parse(fs.readFileSync(dir + '/timing.json'));
+const TIMING = JSON.parse(fs.readFileSync(process.env.TIMING_FILE || (dir + '/timing.json')));
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
 page.on('pageerror', e => console.error('PAGEERR', e.message));

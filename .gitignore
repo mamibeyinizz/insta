@@ -3,3 +3,4 @@
 out/reel1_musteri_*.mp4
 out/verify_reel1*/
 out/contact_reel1*/
+src/reel1-musteri/tools/__pycache__/

@@ -1,6 +1,6 @@
 /* Reel 1 – katman sahnesi (deterministik: window.frame(t)). Kayıt videosu ffmpeg'de bu katmanın ALTINA, ekran deliğine yerleşir.
    window.TIMING render.mjs tarafından timing.json'dan enjekte edilir. */
-const SX = 280, SY = 276, SW = 520, SH = 1126, SR = 54;          // ekran deliği
+const SX = 119, SY = 100, SW = 842, SH = 1316, SR = 56;          // ekran deliği
 const GOLD = '#c9a84c', GOLD_L = '#e8c978', GREEN = '#0d2b22';
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 const ss = (a, b, x) => { const u = clamp((x - a) / (b - a), 0, 1); return u * u * (3 - 2 * u); };
@@ -18,15 +18,15 @@ function drawBg() {
   c.strokeStyle = 'rgba(201,168,76,.07)'; c.lineWidth = 2;
   for (let i = -20; i < 40; i++) { c.beginPath(); c.moveTo(i * 70, 0); c.lineTo(i * 70 + 1100, 1920); c.stroke(); }
   // telefon gölgesi
-  c.save(); c.shadowColor = 'rgba(0,0,0,.55)'; c.shadowBlur = 70; c.shadowOffsetY = 26; c.fillStyle = '#000'; rr(c, 262, 258, 556, 1162, 72); c.fill(); c.restore();
-  c.save(); rr(c, 264, 260, 552, 1158, 70); c.clip(); c.clearRect(0, 0, 1080, 1920); c.restore();
+  c.save(); c.shadowColor = 'rgba(0,0,0,.55)'; c.shadowBlur = 60; c.shadowOffsetY = 22; c.fillStyle = '#000'; rr(c, 105, 86, 870, 1344, 76); c.fill(); c.restore();
+  c.save(); rr(c, 107, 88, 866, 1340, 74); c.clip(); c.clearRect(0, 0, 1080, 1920); c.restore();
   // telefon çerçevesi (delikli)
   const p = document.getElementById('phone').getContext('2d');
-  const bz = p.createLinearGradient(0, 0, 556, 1162); bz.addColorStop(0, '#2b302d'); bz.addColorStop(.5, '#121513'); bz.addColorStop(1, '#262a27');
-  p.fillStyle = bz; rr(p, 0, 0, 556, 1162, 72); p.fill();
-  p.strokeStyle = 'rgba(201,168,76,.55)'; p.lineWidth = 3; rr(p, 1.5, 1.5, 553, 1159, 70.5); p.stroke();
-  p.strokeStyle = 'rgba(255,255,255,.08)'; p.lineWidth = 2; rr(p, 8, 8, 540, 1146, 64); p.stroke();
-  p.save(); rr(p, 18, 18, 520, 1126, SR); p.clip(); p.clearRect(0, 0, 556, 1162); p.restore();
+  const bz = p.createLinearGradient(0, 0, 870, 1344); bz.addColorStop(0, '#2b302d'); bz.addColorStop(.5, '#121513'); bz.addColorStop(1, '#262a27');
+  p.fillStyle = bz; rr(p, 0, 0, 870, 1344, 76); p.fill();
+  p.strokeStyle = 'rgba(201,168,76,.55)'; p.lineWidth = 3; rr(p, 1.5, 1.5, 867, 1341, 74.5); p.stroke();
+  p.strokeStyle = 'rgba(255,255,255,.08)'; p.lineWidth = 2; rr(p, 8, 8, 854, 1328, 68); p.stroke();
+  p.save(); rr(p, 14, 14, SW, SH, SR); p.clip(); p.clearRect(0, 0, 870, 1344); p.restore();
   // yan tuşlar
   p.fillStyle = '#1b1f1c';
 }
@@ -38,8 +38,8 @@ const QR = (() => { // 25x25 sözde QR deseni (sabit tohum) + bulucu kareler
     const d = Math.max(Math.abs(x - 3), Math.abs(y - 3)); m[Y][X] = (d === 3 || d <= 1) && x >= 0 && y >= 0 && x < 7 && y < 7 ? 1 : 0; } };
   fp(0, 0); fp(N - 7, 0); fp(0, N - 7); return m; })();
 function scene1(t) {
-  const cv = document.getElementById('s1'), c = cv.getContext('2d'); const K = 2; c.setTransform(K, 0, 0, K, 0, 0);
-  const W = SW, H = SH; c.clearRect(0, 0, W, H);
+  const cv = document.getElementById('s1'), c = cv.getContext('2d'); const S = SW / 520, K = 2 * S; c.setTransform(K, 0, 0, K, 0, 0);
+  const W = 520, H = SH / S; c.clearRect(0, 0, W, H);
   if (t > 4.6) { cv.style.opacity = 0; return; }
   cv.style.opacity = 1 - ss(4.2, 4.5, t);
   // kamera görüntüsü: masa yüzeyi (bulanık ahşap)
@@ -98,7 +98,7 @@ window.frame = function (t) {
   const T = window.TIMING, B = T.bounds;
   scene1(t);
   caption(t);
-  document.getElementById('tag').style.opacity = ss(B[4] + .1, B[4] + .4, t) * (1 - ss(B[5] - .2, B[5], t));
+  { const g = T.tag; document.getElementById('tag').style.opacity = g && t >= g.on && t < g.off ? 1 : 0; }   // sohbet açıkken görünür, kapanınca aynı karede kalkar
   const endA = T.words.qrmenu - 0.4; document.getElementById('end').style.opacity = ss(endA, endA + .45, t);
   const ph = document.getElementById('phone'); ph.style.opacity = 1;
   const intro = eo(t / .5); document.body.style.setProperty('--i', intro);
