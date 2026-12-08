@@ -1,0 +1,46 @@
+<!doctype html><meta charset="utf-8">
+<style>
+@font-face{font-family:"Manrope";src:url(../assets/manrope-var-latin.woff2) format("woff2");font-weight:200 800;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+20BA,U+2122}
+@font-face{font-family:"Manrope";src:url(../assets/manrope-var-latin-ext.woff2) format("woff2");font-weight:200 800;unicode-range:U+0100-024F,U+0259,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000;font-family:"Manrope",system-ui,sans-serif}
+#live{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:540px 960px;display:block}
+.ring{position:absolute;box-sizing:border-box;border-radius:50%;border:6px solid #c9a84c;display:none;pointer-events:none}
+.cap{position:absolute;left:0;width:1080px;top:250px;display:flex;justify-content:center;opacity:0}
+.cap div{box-sizing:border-box;max-width:920px;background:rgba(11,31,23,.82);color:#fff;border-radius:28px;padding:18px 28px;font-weight:800;font-size:56px;line-height:1.2;text-align:center;text-wrap:balance}
+.cap em{font-style:normal;color:#e3c97a}
+</style>
+<img id="live">
+<div id="rings"></div>
+<div class="cap" id="capA"><div></div></div><div class="cap" id="capB"><div></div></div>
+<script>
+const cl=(x,a,b)=>Math.min(1,Math.max(0,(x-a)/(b-a))),out3=x=>1-Math.pow(1-x,3),sm=x=>x*x*(3-2*x);
+let P=null;
+function init(plan){P=plan;const box=document.getElementById('rings');P.rings.forEach((r,i)=>{const d=document.createElement('div');d.className='ring';d.id='r'+i;box.appendChild(d)})}
+async function frame(t,src){
+  const z=1+(P.zoom_end-1)*sm(cl(t,0,P.DUR)),live=document.getElementById('live');
+  live.style.transform=`scale(${z})`;
+  if(live.getAttribute('src')!==src){live.src=src;await live.decode()}
+  const rects=[];
+  P.rings.forEach((r,i)=>{const el=document.getElementById('r'+i),u=t-r.start,IN=0.15,OUT=0.15,tot=IN+r.hold+OUT;
+    if(u<0||u>tot){el.style.display='none';return}
+    const D0=r.d*1+20; let a,D;
+    if(u<IN){const k=out3(u/IN);a=k;D=D0+24*(1-k)}else if(u<IN+r.hold){a=1;D=D0}else{const k=(u-IN-r.hold)/OUT;a=1-k;D=D0+24*k}
+    const px=540+(r.cx-540)*z,py=960+(r.cy-960)*z,Dz=D*z; // halka da kırpma dönüşümüyle ölçeklenir
+    el.style.display='block';el.style.left=(px-Dz/2)+'px';el.style.top=(py-Dz/2)+'px';el.style.width=Dz+'px';el.style.height=Dz+'px';el.style.opacity=a.toFixed(3);
+    rects.push({i,ikon:r.ikon,u:+u.toFixed(3),a:+a.toFixed(3),x:px-Dz/2,y:py-Dz/2,w:Dz,h:Dz});});
+  // altyazı: parça i, [start_i-0.05, start_i+0.10] aralığında çapraz solma ile görünür; sonraki parçanın solma başlangıcına kadar kalır
+  const C=P.cues,act=[];
+  C.forEach((c,i)=>{const nxt=i+1<C.length?C[i+1].start:c.speech_end+0.02;
+    const fin=cl(t,c.start-0.05,c.start+0.10),fout=i+1<C.length?1-cl(t,nxt-0.05,nxt+0.10):1-cl(t,nxt,nxt+0.15);
+    const a=Math.min(fin,fout);if(a>0.001)act.push({i,a,html:c.html})});
+  const caps=[];
+  [['capA',act[0]],['capB',act[1]]].forEach(([id,c])=>{const el=document.getElementById(id);
+    if(!c){el.style.opacity=0;return}
+    const d=el.firstChild;if(d.dataset.i!=c.i){d.innerHTML=c.html;d.dataset.i=c.i}
+    el.style.opacity=c.a.toFixed(3);const b=d.getBoundingClientRect();
+    const lines=Math.round((b.height-36)/67.2);caps.push({i:c.i,a:+c.a.toFixed(3),x:b.x,y:b.y,w:b.width,h:b.height,lines,txt:c.html.replace(/<[^>]+>/g,'')})});
+  await document.fonts.ready;
+  return {z,rects,caps};
+}
+window.init=init;window.frame=frame;
+</script>

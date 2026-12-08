@@ -1,6 +1,6 @@
 /* Reel 1 – katman sahnesi (deterministik: window.frame(t)). Kayıt videosu ffmpeg'de bu katmanın ALTINA, ekran deliğine yerleşir.
    window.TIMING render.mjs tarafından timing.json'dan enjekte edilir. */
-const SX = 119, SY = 100, SW = 842, SH = 1316, SR = 56;          // ekran deliği
+const SX = 0, SY = 220, SW = 960, SH = 1260, SR = 0;          // v3: arayüz bandı
 const GOLD = '#c9a84c', GOLD_L = '#e8c978', GREEN = '#0d2b22';
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 const ss = (a, b, x) => { const u = clamp((x - a) / (b - a), 0, 1); return u * u * (3 - 2 * u); };
@@ -8,7 +8,8 @@ const eo = u => 1 - Math.pow(1 - clamp(u, 0, 1), 3);
 function rr(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
 
 /* ---------- arka plan + delik (statik) ---------- */
-function drawBg() {
+function drawBg() { return;
+  /* v2 telefon çerçevesi – v3'te kullanılmaz */
   const c = document.getElementById('bg').getContext('2d');
   let g = c.createRadialGradient(540, 760, 80, 540, 900, 1250); g.addColorStop(0, '#1a4a3a'); g.addColorStop(.45, '#0f3428'); g.addColorStop(1, '#04130d');
   c.fillStyle = g; c.fillRect(0, 0, 1080, 1920);
@@ -79,34 +80,37 @@ function scene1(t) {
 }
 /* ---------- altyazı ---------- */
 let CAPS = null;
-function buildCaps() {
-  const T = window.TIMING, out = []; let wi = 0;
-  T.phrases.forEach((ph, i) => { const n = ph.split(/\s+/).length; out.push({ a: T.chunks[i][0], b: T.chunks[i][1], words: T.word_list.slice(wi, wi + n) }); wi += n; });
-  out.forEach((c, i) => { c.show = c.a - 0.12; c.hide = i + 1 < out.length ? Math.min(out[i + 1].a - 0.12, c.b + 0.9) : T.video_duration; });
-  return out;
-}
-let curCap = -1;
+function buildCaps() { return window.TIMING.caps; }
+let curCap = -1, curSeg = -1;
 function caption(t) {
-  const el = document.getElementById('capin'); const k = CAPS.findIndex(c => t >= c.show && t < c.hide);
-  if (k !== curCap) { curCap = k; el.innerHTML = k < 0 ? '' : CAPS[k].words.map(w => `<span>${w.w}</span>`).join(' '); fit(el); }
+  const el = document.getElementById('capin'), box = document.getElementById('cap'); const k = CAPS.findIndex(c => t >= c.show && t < c.hide);
+  if (k !== curSeg) {
+    const same = k >= 0 && curSeg >= 0 && CAPS[k].words === CAPS[curSeg].words;
+    curSeg = k; el.parentElement.style.display = k < 0 ? 'none' : 'flex';
+    if (k >= 0) { box.style.top = CAPS[k].y + 'px'; if (!same || !el.children.length) { el.innerHTML = CAPS[k].words.map(w => `<span>${w.w}</span>`).join(' '); const ln = Math.round(el.getBoundingClientRect().height / (56 * 1.2)); if (ln > 2) console.error('CAP_LINES', ln, CAPS[k].words.map(w => w.w).join(' ')); } }
+    else el.innerHTML = '';
+  }
   if (k < 0) return; const sp = el.children;
-  CAPS[k].words.forEach((w, i) => { sp[i].className = t >= w.b ? 'p' : (t >= w.a - 0.04 ? 'on' : ''); });
+  CAPS[k].words.forEach((w, i) => { if (sp[i]) sp[i].className = t >= w.b ? 'p' : (t >= w.a - 0.04 ? 'on' : ''); });
 }
-function fit(el) { let fs = 44; el.style.fontSize = fs + 'px'; while (el.getBoundingClientRect().height > 2 * fs * 1.22 + 4 && fs > 34) { fs -= 2; el.style.fontSize = fs + 'px'; } }
+function ringsAt(t) {
+  const host = document.getElementById('rings'); const R = window.TIMING.rings || []; host.innerHTML = '';
+  for (const r of R) { const u = (t - r.t) / 0.35; if (u < 0 || u >= 1) continue; const e = 1 - Math.pow(1 - u, 2); const d = 64 + 56 * e; const i = document.createElement('i');
+    i.style.cssText = `left:${r.x - d / 2}px;top:${r.y - d / 2}px;width:${d}px;height:${d}px;opacity:${0.6 * (u < 0.7 ? 1 : 1 - (u - 0.7) / 0.3)}`; host.appendChild(i); }
+}
 /* ---------- kare ---------- */
 window.frame = function (t) {
   const T = window.TIMING, B = T.bounds;
   scene1(t);
-  caption(t);
+  caption(t); ringsAt(t);
   { const g = T.tag; document.getElementById('tag').style.opacity = g && t >= g.on && t < g.off ? 1 : 0; }   // sohbet açıkken görünür, kapanınca aynı karede kalkar
   const endA = T.words.qrmenu - 0.4; document.getElementById('end').style.opacity = ss(endA, endA + .45, t);
-  const ph = document.getElementById('phone'); ph.style.opacity = 1;
   const intro = eo(t / .5); document.body.style.setProperty('--i', intro);
   return true;
 };
 (async () => {
   while (!window.TIMING) await new Promise(r => setTimeout(r, 20));
-  await document.fonts.load('800 44px Manrope'); await document.fonts.load('500 20px Manrope'); await document.fonts.load('700 20px Manrope');
+  await document.fonts.load('800 56px Manrope'); await document.fonts.load('500 20px Manrope'); await document.fonts.load('700 20px Manrope');
   await document.fonts.load('800 20px Manrope', 'ğşİı'); await new Promise(r => { const im = document.querySelector('#end img'); im.complete ? r() : im.onload = r; });
   drawBg(); CAPS = buildCaps(); window.ready = true;
 })();
