@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Telifsiz, döngüye uygun (seamless) 1080x1920 arka plan videoları üretir.
 Kullanım: python3 scripts/arkaplan_uret.py [sis|marka|hepsi] [--sure 30]
-Çıktı: arkaplan/sis.mp4, arkaplan/marka.mp4 (sessiz, H.264, 30fps)."""
+Çıktı: arkaplan/sis.mp4, arkaplan/sis_mor.mp4, arkaplan/marka.mp4 (sessiz, H.264, 30fps)."""
 import argparse, math, subprocess, tempfile
 from pathlib import Path
 import numpy as np
@@ -35,7 +35,7 @@ def cikis(sure):
             "-crf", "20", "-pix_fmt", "yuv420p", "-movflags", "+faststart"]
 
 
-def sis(sure, tmp):
+def sis(sure, tmp, mor=False):
     tw = W * 2  # doku genişliği = bir döngüde kat edilen mesafe
     katmanlar = []
     for i, (beta, seed) in enumerate([(1.6, 7), (1.9, 21)]):
@@ -48,12 +48,14 @@ def sis(sure, tmp):
         Image.fromarray(np.tile(np.asarray(im), (1, 2, 1))).save(p)  # 2x yan yana -> crop taşmaz
         katmanlar.append(p)
     hiz = tw / sure
-    fc = (f"[0]format=gbrp,crop={W}:{H}:x='mod(t*{hiz},{tw})':y=0[a];"
-          f"[1]format=gbrp,crop={W}:{H}:x='{tw}-mod(t*{hiz},{tw})':y=0[b];"
+    # mor: blend'i YUV düzleminde yapar -> petrol mavisi mora/eflatuna kayar (bilinçli efekt)
+    fmt = "" if mor else "format=gbrp,"
+    fc = (f"[0]{fmt}crop={W}:{H}:x='mod(t*{hiz},{tw})':y=0[a];"
+          f"[1]{fmt}crop={W}:{H}:x='{tw}-mod(t*{hiz},{tw})':y=0[b];"
           "[a][b]blend=all_mode=screen:all_opacity=0.55,vignette=PI/4.5,format=yuv420p")
     ffmpeg("-loop", "1", "-framerate", str(FPS), "-i", str(katmanlar[0]),
            "-loop", "1", "-framerate", str(FPS), "-i", str(katmanlar[1]),
-           "-filter_complex", fc, *cikis(sure), str(KOK / "arkaplan/sis.mp4"))
+           "-filter_complex", fc, *cikis(sure), str(KOK / f"arkaplan/{'sis_mor' if mor else 'sis'}.mp4"))
 
 
 def yildiz(d, cx, cy, R, r, renk, kalinlik):
@@ -87,10 +89,11 @@ def marka(sure, tmp):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("tur", nargs="?", default="hepsi", choices=["sis", "marka", "hepsi"])
+    ap.add_argument("tur", nargs="?", default="hepsi", choices=["sis", "mor", "marka", "hepsi"])
     ap.add_argument("--sure", type=int, default=30, help="döngü süresi (sn)")
     a = ap.parse_args()
     (KOK / "arkaplan").mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
         if a.tur in ("sis", "hepsi"): sis(a.sure, tmp)
+        if a.tur in ("mor", "hepsi"): sis(a.sure, tmp, mor=True)
         if a.tur in ("marka", "hepsi"): marka(a.sure, tmp)

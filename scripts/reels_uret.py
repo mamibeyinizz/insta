@@ -1,0 +1,128 @@
+#!/usr/bin/env python3
+"""Ayet Reels üretici: 1080x1920, kâri sesi + kelime senkronlu Arapça + Türkçe meal.
+Kullanım: python3 scripts/reels_uret.py 1 1-7 [--arkaplan arkaplan/sis_mor.mp4] [--karart 0]
+Gerekli: metin/<sss>.json, ffmpeg (libass). Ses yoksa ses_indir.sh ile iner."""
+import argparse, json, subprocess, tempfile, urllib.request
+from pathlib import Path
+
+KOK = Path(__file__).resolve().parent.parent
+KARI_QURANCOM = {"Alafasy_128kbps": 7}  # everyayah klasörü -> quran.com recitation id
+ARA, ON, SON = 0.35, 0.4, 1.8            # ayet arası, baş ve son boşluk (sn)
+ALTIN, BEYAZ = "&H4FA9D4&", "&HFFFFFF&"   # ASS renkleri BGR
+
+
+def ts(t):
+    cs = round(t * 100); return f"{cs//360000}:{cs//6000%60:02d}:{cs//100%60:02d}.{cs%100:02d}"
+
+
+def sure_s(p):
+    return float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                                          "-of", "csv=p=0", str(p)]))
+
+
+def segmentler(sure, kari):
+    onbellek = KOK / f"metin/zaman/{sure:03d}_{kari}.json"
+    if not onbellek.exists():
+        rid = KARI_QURANCOM[kari]
+        url = f"https://api.quran.com/api/v4/recitations/{rid}/by_chapter/{sure}?per_page=50&fields=segments"
+        istek = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 reels-uretici"})
+        veri = json.load(urllib.request.urlopen(istek, timeout=30))
+        onbellek.parent.mkdir(parents=True, exist_ok=True)
+        onbellek.write_text(json.dumps({a["verse_key"]: a["segments"] for a in veri["audio_files"]}))
+    return json.loads(onbellek.read_text())
+
+
+def ass_kacis(s):
+    return s.replace("\\", "\\\\").replace("{", "(").replace("}", ")")
+
+
+def ass_uret(ayetler, kullanici, baslik, toplam):
+    b = ["[Script Info]", "ScriptType: v4.00+", "PlayResX: 1080", "PlayResY: 1920", "WrapStyle: 0",
+         "ScaledBorderAndShadow: yes", "", "[V4+ Styles]",
+         "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, "
+         "Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
+         "Style: Tr,Inter SemiBold,50,&H00FFFFFF,&H00FFFFFF,&H78000000,&H96000000,0,0,0,0,100,100,0,0,1,2,2,8,110,110,0,1",
+         "Style: Ust,Inter Medium,38,&H00D4E9F6,&H00FFFFFF,&H78000000,&H96000000,0,0,0,0,100,100,3,0,1,1,1,8,60,60,0,1",
+         "Style: Kul,Inter SemiBold,40,&H004FA9D4,&H00FFFFFF,&H78000000,&H96000000,0,0,0,0,100,100,1,0,1,1,2,2,60,60,0,1",
+         "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
+    ev = lambda l, a, z, st, tx: b.append(f"Dialogue: {l},{ts(a)},{ts(z)},{st},,0,0,0,,{tx}")
+    ev(0, 0, toplam, "Ust", "{\\pos(540,290)\\fad(600,600)}" + ass_kacis(baslik))
+    ev(0, 0.2, toplam, "Kul", "{\\pos(540,1590)\\fad(800,600)}@" + ass_kacis(kullanici))
+    for a in ayetler:
+        bas, bit = a["bas"], a["bit"]
+        meal = ass_kacis(a["meal"])
+        ev(1, bas + 0.25, bit, "Tr", "{\\move(540,1220,540,1180,0,450)\\fad(450,250)}" + meal)
+    return "\n".join(b) + "\n"
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("sure", type=int); ap.add_argument("aralik")
+    ap.add_argument("--kari", default="Alafasy_128kbps")
+    ap.add_argument("--arkaplan", default=str(KOK / "arkaplan/sis_mor.mp4"))
+    ap.add_argument("--karart", type=float, default=0.0, help="0-1 arası karartma")
+    ap.add_argument("--kullanici", default="hergun1ayetogreniyorum")
+    ap.add_argument("--cikti")
+    a = ap.parse_args()
+    i0, _, i1 = a.aralik.partition("-"); i0, i1 = int(i0), int(i1 or i0)
+    s = f"{a.sure:03d}"
+    metin = json.loads((KOK / f"metin/{s}.json").read_text(encoding="utf-8"))
+    sesler = [KOK / f"sesler/{s}/{s}{n:03d}.mp3" for n in range(i0, i1 + 1)]
+    if not all(p.exists() for p in sesler):
+        subprocess.run([str(KOK / "scripts/ses_indir.sh"), str(a.sure), f"{i0}-{i1}", a.kari], check=True)
+    seg = segmentler(a.sure, a.kari)
+
+    ayetler, t = [], ON
+    for n, p in zip(range(i0, i1 + 1), sesler):
+        v = next(x for x in metin["ayetler"] if x["ayet"] == n)
+        sg = seg[f"{a.sure}:{n}"]
+        if len(sg) != len(v["arapca"].split()):
+            raise SystemExit(f"{a.sure}:{n} kelime sayısı segmentle uyuşmuyor ({len(sg)} / {len(v['arapca'].split())})")
+        d = sure_s(p)
+        ayetler.append({**v, "seg": sg, "bas": t, "bit": t + d + ARA})
+        t += d + ARA
+    toplam = t + SON
+    ayetler[-1]["bit"] = toplam - 0.6
+
+    ara = f" {i0}-{i1}" if i1 > i0 else f" {i0}"
+    baslik = f"{metin['sure_adi']} Suresi ·{ara}. ayet" + ("ler" if i1 > i0 else "")
+    cikti = Path(a.cikti or KOK / f"cikti/{s}_{i0:03d}-{i1:03d}.mp4")
+    ass = cikti.with_suffix(".ass"); cikti.parent.mkdir(exist_ok=True)
+    ass.write_text(ass_uret(ayetler, a.kullanici, baslik, toplam), encoding="utf-8")
+
+    tmp = Path(tempfile.mkdtemp(prefix="reels_"))
+    (tmp / "ar.json").write_text(json.dumps([{"id": x["ayet"], "kelimeler": x["arapca"].split()} for x in ayetler],
+                                            ensure_ascii=False), encoding="utf-8")
+    subprocess.run(["node", str(KOK / "scripts/arapca_render.js"), str(tmp / "ar.json"), str(tmp),
+                    str(KOK / "fontlar/Amiri-Regular.ttf")], check=True)
+    # Arapça katmanlar: (png, başlangıç, bitiş, fade süresi)
+    katman = []
+    for x in ayetler:
+        katman.append((tmp / f"{x['ayet']}_taban.png", x["bas"], x["bit"], 0.3))
+        for i, (_, _, s0, _) in enumerate(x["seg"]):
+            g1 = x["bas"] + (x["seg"][i + 1][2] if i + 1 < len(x["seg"]) else x["seg"][i][3]) / 1000
+            katman.append((tmp / f"{x['ayet']}_k{i}.png", x["bas"] + s0 / 1000, min(g1, x["bit"]), 0.1))
+    n = len(sesler)
+    af = "".join(f"[{k+1}:a]aformat=sample_rates=44100:channel_layouts=stereo,apad=pad_dur={ARA}[a{k}];" for k in range(n))
+    af += "".join(f"[a{k}]" for k in range(n)) + f"concat=n={n}:v=0:a=1,adelay={int(ON*1000)}:all=1,apad=pad_dur={SON},afade=t=out:st={toplam-0.8:.2f}:d=0.8[a];"
+    kar = f",colorchannelmixer=rr={1-a.karart}:gg={1-a.karart}:bb={1-a.karart}" if a.karart > 0 else ""
+    vf = (f"[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1{kar},"
+          f"subtitles='{ass}':fontsdir='{KOK / 'fontlar'}'[v0];")
+    ilk = 1 + n
+    for k, (png, t0, t1, fd) in enumerate(katman):
+        d = t1 - t0
+        vf += (f"[{ilk+k}:v]format=rgba,fade=t=in:d={fd}:alpha=1,fade=t=out:st={max(d-fd,0):.3f}:d={fd}:alpha=1,"
+               f"setpts=PTS+{t0:.3f}/TB[l{k}];[v{k}][l{k}]overlay=x=0:y=410:eof_action=pass[v{k+1}];")
+    vf += f"[v{len(katman)}]fade=t=in:d=0.5,fade=t=out:st={toplam-0.8:.2f}:d=0.8[v]"
+    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-stream_loop", "-1", "-i", a.arkaplan]
+    for p in sesler: cmd += ["-i", str(p)]
+    for png, t0, t1, _ in katman: cmd += ["-loop", "1", "-framerate", "30", "-t", f"{t1-t0:.3f}", "-i", str(png)]
+    cmd += ["-filter_complex", af + vf, "-map", "[v]", "-map", "[a]", "-t", f"{toplam:.2f}", "-r", "30",
+            "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
+            "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(cikti)]
+    subprocess.run(cmd, check=True)
+    print(cikti)
+
+
+if __name__ == "__main__":
+    main()
