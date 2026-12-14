@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" width="1080" height="1080">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="70%">
+      <stop offset="0" stop-color="#14574f"/><stop offset="1" stop-color="#05211e"/>
+    </radialGradient>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6e2a4"/><stop offset=".5" stop-color="#d4a94f"/><stop offset="1" stop-color="#a87a2a"/>
+    </linearGradient>
+  </defs>
+  <rect width="1080" height="1080" fill="url(#bg)"/>
+  <g transform="translate(540 540)" fill="none" stroke="url(#g)">
+    <!-- ince dış süsleme halkası -->
+    <circle r="430" stroke-width="3" opacity=".35"/>
+    <g opacity=".35" stroke-width="3">
+      <rect x="-300" y="-300" width="600" height="600" transform="rotate(22.5)"/>
+      <rect x="-300" y="-300" width="600" height="600" transform="rotate(67.5)"/>
+    </g>
+    <!-- sekiz köşeli yıldız (Rub el-Hizb) -->
+    <polygon points="0.0,-354.0 103.6,-250.0 250.3,-250.3 250.0,-103.6 354.0,-0.0 250.0,103.6 250.3,250.3 103.6,250.0 0.0,354.0 -103.6,250.0 -250.3,250.3 -250.0,103.6 -354.0,0.0 -250.0,-103.6 -250.3,-250.3 -103.6,-250.0" stroke-width="16" stroke-linejoin="round" fill="#0b3a34"/>
+    <circle r="205" stroke-width="10"/>
+    <circle r="180" stroke-width="4" opacity=".7"/>
+  </g>
+  <!-- Arapça rakam ١ (bir) -->
+  <path d="M520 410 C 536 404, 552 404, 562 412 L 572 660 C 560 670, 540 672, 528 664 Z" fill="url(#g)"/>
+</svg>
