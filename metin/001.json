@@ -1,0 +1,53 @@
+{
+  "sure": 1,
+  "sure_adi": "Fâtiha",
+  "kaynaklar": {
+    "arapca": "Tanzil Project, Uthmani metin, v1.1 (https://tanzil.net) — metin değiştirilmeden kullanılmıştır; Tanzil lisansı gereği kaynak ve tanzil.net bağlantısı gösterilmelidir.",
+    "meal": "Elmalılı Muhammed Hamdi Yazır meali (alquran.cloud API, edition: tr.yazir — https://api.alquran.cloud/v1/surah/1/tr.yazir)",
+    "okunus": "Hoca kontrolünde elle doldurulacak"
+  },
+  "ayetler": [
+    {
+      "ayet": 1,
+      "arapca": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+      "okunus": "",
+      "meal": "Rahmân ve Rahîm olan Allah'ın ismiyle."
+    },
+    {
+      "ayet": 2,
+      "arapca": "ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ",
+      "okunus": "",
+      "meal": "Hamd o âlemlerin Rabbi,"
+    },
+    {
+      "ayet": 3,
+      "arapca": "ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+      "okunus": "",
+      "meal": "O Rahmân ve Rahim,"
+    },
+    {
+      "ayet": 4,
+      "arapca": "مَٰلِكِ يَوْمِ ٱلدِّينِ",
+      "okunus": "",
+      "meal": "O, din gününün maliki Allah'ın."
+    },
+    {
+      "ayet": 5,
+      "arapca": "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ",
+      "okunus": "",
+      "meal": "Ancak sana ederiz kulluğu, ibadeti ve ancak senden dileriz yardımı, inayeti. (Ya Rab!)."
+    },
+    {
+      "ayet": 6,
+      "arapca": "ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ",
+      "okunus": "",
+      "meal": "Hidayet eyle bizi doğru yola,"
+    },
+    {
+      "ayet": 7,
+      "arapca": "صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ",
+      "okunus": "",
+      "meal": "O kendilerine nimet verdiğin mutlu kimselerin yoluna; o gazaba uğramışların ve o sapmışların yoluna değil."
+    }
+  ]
+}
