@@ -48,8 +48,8 @@ def sis(sure, tmp):
         Image.fromarray(np.tile(np.asarray(im), (1, 2, 1))).save(p)  # 2x yan yana -> crop taşmaz
         katmanlar.append(p)
     hiz = tw / sure
-    fc = (f"[0]crop={W}:{H}:x='mod(t*{hiz},{tw})':y=0[a];"
-          f"[1]crop={W}:{H}:x='{tw}-mod(t*{hiz},{tw})':y=0[b];"
+    fc = (f"[0]format=gbrp,crop={W}:{H}:x='mod(t*{hiz},{tw})':y=0[a];"
+          f"[1]format=gbrp,crop={W}:{H}:x='{tw}-mod(t*{hiz},{tw})':y=0[b];"
           "[a][b]blend=all_mode=screen:all_opacity=0.55,vignette=PI/4.5,format=yuv420p")
     ffmpeg("-loop", "1", "-framerate", str(FPS), "-i", str(katmanlar[0]),
            "-loop", "1", "-framerate", str(FPS), "-i", str(katmanlar[1]),
