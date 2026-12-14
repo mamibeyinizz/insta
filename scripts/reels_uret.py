@@ -36,6 +36,20 @@ def ass_kacis(s):
     return s.replace("\\", "\\\\").replace("{", "(").replace("}", ")")
 
 
+def meal_vurgu(a, ofs_ms):
+    """Etkin kelime altın, öncesi/sonrası beyaz; zamanlar olay başlangıcına (ofs_ms) göre ms."""
+    kel = a["meal"].split()
+    s0, s1 = a["seg"][0][2], a["seg"][-1][3]
+    agirlik = [len(w) + 2 for w in kel]; top = sum(agirlik)
+    out, t = [], s0
+    for w, g in zip(kel, agirlik):
+        d = (s1 - s0) * g / top
+        b0, b1 = int(t - ofs_ms), int(t + d - ofs_ms); t += d
+        out.append(f"{{\\1c{BEYAZ}\\3c&H000000&\\t({b0},{b0+90},\\1c{ALTIN}\\3c&H1E3A5A&)"
+                   f"\\t({b1},{b1+90},\\1c{BEYAZ}\\3c&H000000&)}}{ass_kacis(w)}")
+    return " ".join(out)
+
+
 def ass_uret(ayetler, kullanici, baslik, toplam):
     b = ["[Script Info]", "ScriptType: v4.00+", "PlayResX: 1080", "PlayResY: 1920", "WrapStyle: 0",
          "ScaledBorderAndShadow: yes", "", "[V4+ Styles]",
@@ -50,8 +64,8 @@ def ass_uret(ayetler, kullanici, baslik, toplam):
     ev(0, 0.2, toplam, "Kul", "{\\pos(540,1590)\\fad(800,600)}@" + ass_kacis(kullanici))
     for a in ayetler:
         bas, bit = a["bas"], a["bit"]
-        meal = ass_kacis(a["meal"])
-        ev(1, bas + 0.25, bit, "Tr", "{\\move(540,1220,540,1180,0,450)\\fad(450,250)}" + meal)
+        # Türkçe kelime zamanı yok: sesli bölüm (ilk-son segment) kelime uzunluğuna göre orantılı bölünür
+        ev(1, bas + 0.25, bit, "Tr", "{\\move(540,1220,540,1180,0,450)\\fad(450,250)}" + meal_vurgu(a, 250))
     return "\n".join(b) + "\n"
 
 
