@@ -8,7 +8,7 @@ from pathlib import Path
 KOK = Path(__file__).resolve().parent.parent
 KARI_QURANCOM = {"Alafasy_128kbps": 7}  # everyayah klasörü -> quran.com recitation id
 ARA, ON, SON = 0.35, 0.4, 1.8            # ayet arası, baş ve son boşluk (sn)
-ALTIN, BEYAZ = "&H4FA9D4&", "&HFFFFFF&"   # ASS renkleri BGR
+ALTIN, BEYAZ, LEYLAK = "&H4FA9D4&", "&HFFFFFF&", "&HFFDCEB&"   # ASS renkleri BGR
 
 
 def ts(t):
@@ -36,17 +36,32 @@ def ass_kacis(s):
     return s.replace("\\", "\\\\").replace("{", "(").replace("}", ")")
 
 
+def kelime_vurgu(kel, zamanlar, ofs_ms, renk=None):
+    """Etkin kelime altın, öncesi/sonrası temel renk. zamanlar: [(baş_ms, bitiş_ms)], olay başına göre ofs_ms düşülür."""
+    renk = renk or BEYAZ
+    out = []
+    for w, (t0, t1) in zip(kel, zamanlar):
+        b0, b1 = int(t0 - ofs_ms), int(t1 - ofs_ms)
+        out.append(f"{{\\1c{renk}\\3c&H000000&\\t({b0},{b0+90},\\1c{ALTIN}\\3c&H1E3A5A&)"
+                   f"\\t({b1},{b1+90},\\1c{renk}\\3c&H000000&)}}{ass_kacis(w)}")
+    return " ".join(out)
+
+
 def meal_vurgu(meal, s0, s1, ofs_ms):
-    """Etkin kelime altın, öncesi/sonrası beyaz. s0-s1: sesli bölüm (ms, olay grubunun başına göre)."""
+    """Meal için kelime zamanı yok: s0-s1 sesli bölüm kelime uzunluğuna göre orantılı bölünür."""
     kel = meal.split()
     agirlik = [len(w) + 2 for w in kel]; top = sum(agirlik)
-    out, t = [], s0
-    for w, g in zip(kel, agirlik):
-        d = (s1 - s0) * g / top
-        b0, b1 = int(t - ofs_ms), int(t + d - ofs_ms); t += d
-        out.append(f"{{\\1c{BEYAZ}\\3c&H000000&\\t({b0},{b0+90},\\1c{ALTIN}\\3c&H1E3A5A&)"
-                   f"\\t({b1},{b1+90},\\1c{BEYAZ}\\3c&H000000&)}}{ass_kacis(w)}")
-    return " ".join(out)
+    zaman, t = [], s0
+    for g in agirlik:
+        d = (s1 - s0) * g / top; zaman.append((t, t + d)); t += d
+    return kelime_vurgu(kel, zaman, ofs_ms)
+
+
+def okunus_vurgu(a, ofs_ms):
+    """Okunuş kelimeleri Arapça kelimelerle birebir: kâri segment zamanları aynen kullanılır."""
+    sg = a["seg"]
+    zaman = [(x[2], sg[i + 1][2] if i + 1 < len(sg) else x[3]) for i, x in enumerate(sg)]
+    return kelime_vurgu(a["okunus"].split(), zaman, ofs_ms, LEYLAK)
 
 
 def ass_uret(ayetler, kullanici, baslik, toplam):
@@ -55,12 +70,16 @@ def ass_uret(ayetler, kullanici, baslik, toplam):
          "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, "
          "Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
          "Style: Tr,Inter SemiBold,50,&H00FFFFFF,&H00FFFFFF,&H78000000,&H96000000,0,0,0,0,100,100,0,0,1,2,2,8,110,110,0,1",
+         "Style: Ok,Inter Medium,44,&H00FFDCEB,&H00FFFFFF,&H78000000,&H96000000,0,1,0,0,100,100,0,0,1,2,2,5,110,110,0,1",
          "Style: Ust,Inter Medium,38,&H00D4E9F6,&H00FFFFFF,&H78000000,&H96000000,0,0,0,0,100,100,3,0,1,1,1,8,60,60,0,1",
          "Style: Kul,Inter SemiBold,40,&H004FA9D4,&H00FFFFFF,&H78000000,&H96000000,0,0,0,0,100,100,1,0,1,1,2,2,60,60,0,1",
          "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
     ev = lambda l, a, z, st, tx: b.append(f"Dialogue: {l},{ts(a)},{ts(z)},{st},,0,0,0,,{tx}")
     ev(0, 0, toplam, "Ust", "{\\pos(540,290)\\fad(600,600)}" + ass_kacis(baslik))
     ev(0, 0.2, toplam, "Kul", "{\\pos(540,1590)\\fad(800,600)}@" + ass_kacis(kullanici))
+    for a in ayetler:
+        if a.get("okunus"):
+            ev(1, a["bas"] + 0.25, a["bit"], "Ok", "{\\pos(540,1085)\\fad(400,250)}" + okunus_vurgu(a, 250))
     # Meal birden çok ayeti tek cümlede veriyorsa (aynı metin tekrar ediyorsa) tek blok olarak gösterilir
     gruplar = []
     for a in ayetler:
@@ -71,7 +90,7 @@ def ass_uret(ayetler, kullanici, baslik, toplam):
         s0 = g[0]["seg"][0][2]
         s1 = (g[-1]["bas"] - bas) * 1000 + g[-1]["seg"][-1][3]
         # Türkçe kelime zamanı yok: sesli bölüm kelime uzunluğuna göre orantılı bölünür
-        ev(1, bas + 0.25, bit, "Tr", "{\\move(540,1220,540,1180,0,450)\\fad(450,250)}" + meal_vurgu(g[0]["meal"], s0, s1, 250))
+        ev(1, bas + 0.25, bit, "Tr", "{\\move(540,1240,540,1200,0,450)\\fad(450,250)}" + meal_vurgu(g[0]["meal"], s0, s1, 250))
     return "\n".join(b) + "\n"
 
 
@@ -106,6 +125,9 @@ def main():
     for n, p, v, sg in parcalar:
         if len(sg) != len(v["arapca"].split()):
             raise SystemExit(f"{n}. kayıt kelime sayısı segmentle uyuşmuyor ({len(sg)} / {len(v['arapca'].split())})")
+        if v.get("okunus") and len(v["okunus"].split()) != len(sg):
+            raise SystemExit(f"{n}. kayıt okunuş kelime sayısı Arapçayla uyuşmuyor "
+                             f"({len(v['okunus'].split())} / {len(sg)}): {v['okunus']}")
         d = sure_s(p)
         ayetler.append({**v, "ayet": n, "seg": sg, "bas": t, "bit": t + d + ARA})
         t += d + ARA
