@@ -3,7 +3,7 @@
   "sure_adi": "Fâtiha",
   "kaynaklar": {
     "arapca": "Tanzil Project, Uthmani metin, v1.1 (https://tanzil.net) — metin değiştirilmeden kullanılmıştır; Tanzil lisansı gereği kaynak ve tanzil.net bağlantısı gösterilmelidir.",
-    "meal": "Elmalılı Muhammed Hamdi Yazır meali (alquran.cloud API, edition: tr.yazir — https://api.alquran.cloud/v1/surah/1/tr.yazir)",
+    "meal": "Diyanet İşleri Başkanlığı meali (Quran.com API, translation id 77 — https://api.quran.com/api/v4/quran/translations/77?chapter_number=1); hoca kontrolü bekliyor",
     "okunus": "Hoca kontrolünde elle doldurulacak"
   },
   "ayetler": [
@@ -11,43 +11,43 @@
       "ayet": 1,
       "arapca": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
       "okunus": "",
-      "meal": "Rahmân ve Rahîm olan Allah'ın ismiyle."
+      "meal": "Rahman ve Rahim olan Allah'ın adıyla:"
     },
     {
       "ayet": 2,
       "arapca": "ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ",
       "okunus": "",
-      "meal": "Hamd o âlemlerin Rabbi,"
+      "meal": "Hamd, Alemlerin Rabbi Allah'a mahsustur."
     },
     {
       "ayet": 3,
       "arapca": "ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
       "okunus": "",
-      "meal": "O Rahmân ve Rahim,"
+      "meal": "O Rahman ve Rahim'dir,"
     },
     {
       "ayet": 4,
       "arapca": "مَٰلِكِ يَوْمِ ٱلدِّينِ",
       "okunus": "",
-      "meal": "O, din gününün maliki Allah'ın."
+      "meal": "Din Gününün sahibidir."
     },
     {
       "ayet": 5,
       "arapca": "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ",
       "okunus": "",
-      "meal": "Ancak sana ederiz kulluğu, ibadeti ve ancak senden dileriz yardımı, inayeti. (Ya Rab!)."
+      "meal": "Ancak Sana kulluk eder ve yalnız Senden yardım dileriz."
     },
     {
       "ayet": 6,
       "arapca": "ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ",
       "okunus": "",
-      "meal": "Hidayet eyle bizi doğru yola,"
+      "meal": "Bizi doğru yola eriştir."
     },
     {
       "ayet": 7,
       "arapca": "صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ",
       "okunus": "",
-      "meal": "O kendilerine nimet verdiğin mutlu kimselerin yoluna; o gazaba uğramışların ve o sapmışların yoluna değil."
+      "meal": "Nimete erdirdiğin kimselerin yoluna; gazaba uğrayanların, ya da sapıtanların yoluna değil."
     }
   ]
 }
