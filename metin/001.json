@@ -4,49 +4,49 @@
   "kaynaklar": {
     "arapca": "Tanzil Project, Uthmani metin, v1.1 (https://tanzil.net) — metin değiştirilmeden kullanılmıştır; Tanzil lisansı gereği kaynak ve tanzil.net bağlantısı gösterilmelidir.",
     "meal": "Diyanet İşleri Başkanlığı meali (Quran.com API, translation id 77 — https://api.quran.com/api/v4/quran/translations/77?chapter_number=1); hoca kontrolü bekliyor",
-    "okunus": "Hoca kontrolünde elle doldurulacak"
+    "okunus": "Açık Kuran Türkçe okunuşu (https://acikkuran.com/1); hoca kontrolü bekliyor"
   },
   "ayetler": [
     {
       "ayet": 1,
       "arapca": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
-      "okunus": "",
+      "okunus": "Bismillahir rahmanir rahim",
       "meal": "Rahman ve Rahim olan Allah'ın adıyla:"
     },
     {
       "ayet": 2,
       "arapca": "ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ",
-      "okunus": "",
+      "okunus": "El hamdu lillahi rabbil alemin",
       "meal": "Hamd, Alemlerin Rabbi Allah'a mahsustur."
     },
     {
       "ayet": 3,
       "arapca": "ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
-      "okunus": "",
+      "okunus": "Er rahmanir rahim",
       "meal": "O Rahman ve Rahim'dir,"
     },
     {
       "ayet": 4,
       "arapca": "مَٰلِكِ يَوْمِ ٱلدِّينِ",
-      "okunus": "",
+      "okunus": "Maliki yevmid din",
       "meal": "Din Gününün sahibidir."
     },
     {
       "ayet": 5,
       "arapca": "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ",
-      "okunus": "",
+      "okunus": "İyyake na'budu ve iyyake nestain",
       "meal": "Ancak Sana kulluk eder ve yalnız Senden yardım dileriz."
     },
     {
       "ayet": 6,
       "arapca": "ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ",
-      "okunus": "",
+      "okunus": "İhdinas sıratel mustakim",
       "meal": "Bizi doğru yola eriştir."
     },
     {
       "ayet": 7,
       "arapca": "صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ",
-      "okunus": "",
+      "okunus": "Sıratallezine en'amte aleyhim gayril magdubi aleyhim ve lad dallin",
       "meal": "Nimete erdirdiğin kimselerin yoluna; gazaba uğrayanların, ya da sapıtanların yoluna değil."
     }
   ]

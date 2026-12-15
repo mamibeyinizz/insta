@@ -47,21 +47,49 @@ def kelime_vurgu(kel, zamanlar, ofs_ms, renk=None):
     return " ".join(out)
 
 
-def meal_vurgu(meal, s0, s1, ofs_ms):
-    """Meal için kelime zamanı yok: s0-s1 sesli bölüm kelime uzunluğuna göre orantılı bölünür."""
-    kel = meal.split()
+def orantili(kel, s0, s1):
+    """Kelime zamanı olmayan metin: s0-s1 sesli bölümü kelime uzunluğuna göre orantılı böler."""
     agirlik = [len(w) + 2 for w in kel]; top = sum(agirlik)
     zaman, t = [], s0
     for g in agirlik:
         d = (s1 - s0) * g / top; zaman.append((t, t + d)); t += d
-    return kelime_vurgu(kel, zaman, ofs_ms)
+    return zaman
+
+
+def meal_vurgu(meal, s0, s1, ofs_ms):
+    kel = meal.split()
+    return kelime_vurgu(kel, orantili(kel, s0, s1), ofs_ms)
+
+
+def _harf(w):
+    """Arapça kelimede harf sayısı (hareke ve işaretler hariç) / Latin kelimede harf sayısı."""
+    return max(1, sum(1 for c in w if c.isalpha() and not ("\u064b" <= c <= "\u065f" or "\u06d6" <= c <= "\u06ed")))
 
 
 def okunus_vurgu(a, ofs_ms):
-    """Okunuş kelimeleri Arapça kelimelerle birebir: kâri segment zamanları aynen kullanılır."""
-    sg = a["seg"]
-    zaman = [(x[2], sg[i + 1][2] if i + 1 < len(sg) else x[3]) for i, x in enumerate(sg)]
-    return kelime_vurgu(a["okunus"].split(), zaman, ofs_ms, LEYLAK)
+    """Okunuş kelimeleri Arapça kelimelerle birebir örtüşmüyor (ulamalar: "Bismillahir" = 2 kelime).
+    Okunuştaki konum (harf oranı) Arapça metindeki aynı orana eşlenir; o oran kâri segmentleri üzerinden
+    parça parça doğrusal olarak zamana çevrilir. Böylece uzun medli son kelime gibi durumlar korunur."""
+    ar = a["arapca"].split(); sg = a["seg"]
+    toplam_ar = sum(map(_harf, ar))
+    xs, ts_, c = [], [], 0
+    for w, x in zip(ar, sg):
+        # kelime başına bir zaman çapası; medli uzatma (kelime sonundaki uzun ses) harf hızıyla sınırlanır
+        h = _harf(w); xs.append(c / toplam_ar); ts_.append(x[2])
+        c += h; xs.append(c / toplam_ar); ts_.append(x[2] + min(x[3] - x[2], 230 * h))
+    def zaman(f):
+        if f <= xs[0]: return ts_[0]
+        for i in range(1, len(xs)):
+            if f <= xs[i]:
+                r = (f - xs[i - 1]) / ((xs[i] - xs[i - 1]) or 1)
+                return ts_[i - 1] + r * (ts_[i] - ts_[i - 1])
+        return ts_[-1]
+    kel = a["okunus"].split()
+    toplam_ok = sum(map(_harf, kel)); z, c = [], 0
+    for w in kel:
+        f0 = c / toplam_ok; c += _harf(w); f1 = c / toplam_ok
+        z.append((zaman(f0), zaman(f1)))
+    return kelime_vurgu(kel, z, ofs_ms, LEYLAK)
 
 
 def ass_uret(ayetler, kullanici, baslik, toplam):
@@ -125,9 +153,6 @@ def main():
     for n, p, v, sg in parcalar:
         if len(sg) != len(v["arapca"].split()):
             raise SystemExit(f"{n}. kayıt kelime sayısı segmentle uyuşmuyor ({len(sg)} / {len(v['arapca'].split())})")
-        if v.get("okunus") and len(v["okunus"].split()) != len(sg):
-            raise SystemExit(f"{n}. kayıt okunuş kelime sayısı Arapçayla uyuşmuyor "
-                             f"({len(v['okunus'].split())} / {len(sg)}): {v['okunus']}")
         d = sure_s(p)
         ayetler.append({**v, "ayet": n, "seg": sg, "bas": t, "bit": t + d + ARA})
         t += d + ARA

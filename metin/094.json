@@ -5,55 +5,55 @@
   "kaynaklar": {
     "arapca": "Tanzil Project, Uthmani metin, v1.1 (https://tanzil.net) — metin değiştirilmeden kullanılmıştır (yalnız 1. ayetin başındaki besmele ayrı tutulmuştur); Tanzil lisansı gereği kaynak ve tanzil.net bağlantısı gösterilmelidir.",
     "meal": "Diyanet İşleri Başkanlığı meali (Quran.com API, translation id 77 — https://api.quran.com/api/v4/quran/translations/77?chapter_number=94); hoca kontrolü bekliyor",
-    "okunus": "Hoca kontrolünde elle doldurulacak"
+    "okunus": "Açık Kuran Türkçe okunuşu (https://acikkuran.com/94); hoca kontrolü bekliyor"
   },
   "ayetler": [
     {
       "ayet": 1,
       "arapca": "أَلَمْ نَشْرَحْ لَكَ صَدْرَكَ",
-      "okunus": "",
+      "okunus": "E lem neşrah leke sadrek",
       "meal": "Senin gönlünü açmadık mı?"
     },
     {
       "ayet": 2,
       "arapca": "وَوَضَعْنَا عَنكَ وِزْرَكَ",
-      "okunus": "",
+      "okunus": "Ve vedagna anke vizrek",
       "meal": "Belini büken yükünü üzerinden almadık mı?"
     },
     {
       "ayet": 3,
       "arapca": "ٱلَّذِىٓ أَنقَضَ ظَهْرَكَ",
-      "okunus": "",
+      "okunus": "Ellezi enkada zahrek",
       "meal": "Belini büken yükünü üzerinden almadık mı?"
     },
     {
       "ayet": 4,
       "arapca": "وَرَفَعْنَا لَكَ ذِكْرَكَ",
-      "okunus": "",
+      "okunus": "Ve refa'na leke zikrek",
       "meal": "Senin şanını yükseltmedik mi?"
     },
     {
       "ayet": 5,
       "arapca": "فَإِنَّ مَعَ ٱلْعُسْرِ يُسْرًا",
-      "okunus": "",
+      "okunus": "Fe inne maal usri yusra",
       "meal": "Elbette güçlükle beraber şüphesiz bir kolaylık vardır."
     },
     {
       "ayet": 6,
       "arapca": "إِنَّ مَعَ ٱلْعُسْرِ يُسْرًا",
-      "okunus": "",
+      "okunus": "İnne maal usri yusra",
       "meal": "Gerçekten, güçlükle beraber bir kolaylık vardır."
     },
     {
       "ayet": 7,
       "arapca": "فَإِذَا فَرَغْتَ فَٱنصَبْ",
-      "okunus": "",
+      "okunus": "Fe iza feragte fensab",
       "meal": "Öyleyse, bir işi bitirince diğerine giriş;"
     },
     {
       "ayet": 8,
       "arapca": "وَإِلَىٰ رَبِّكَ فَٱرْغَب",
-      "okunus": "",
+      "okunus": "Ve ila rabbike fergab",
       "meal": "Ve ümit edeceğini yalnız Rabbinden iste."
     }
   ]
