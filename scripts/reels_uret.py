@@ -36,10 +36,9 @@ def ass_kacis(s):
     return s.replace("\\", "\\\\").replace("{", "(").replace("}", ")")
 
 
-def meal_vurgu(a, ofs_ms):
-    """Etkin kelime altın, öncesi/sonrası beyaz; zamanlar olay başlangıcına (ofs_ms) göre ms."""
-    kel = a["meal"].split()
-    s0, s1 = a["seg"][0][2], a["seg"][-1][3]
+def meal_vurgu(meal, s0, s1, ofs_ms):
+    """Etkin kelime altın, öncesi/sonrası beyaz. s0-s1: sesli bölüm (ms, olay grubunun başına göre)."""
+    kel = meal.split()
     agirlik = [len(w) + 2 for w in kel]; top = sum(agirlik)
     out, t = [], s0
     for w, g in zip(kel, agirlik):
@@ -62,10 +61,17 @@ def ass_uret(ayetler, kullanici, baslik, toplam):
     ev = lambda l, a, z, st, tx: b.append(f"Dialogue: {l},{ts(a)},{ts(z)},{st},,0,0,0,,{tx}")
     ev(0, 0, toplam, "Ust", "{\\pos(540,290)\\fad(600,600)}" + ass_kacis(baslik))
     ev(0, 0.2, toplam, "Kul", "{\\pos(540,1590)\\fad(800,600)}@" + ass_kacis(kullanici))
+    # Meal birden çok ayeti tek cümlede veriyorsa (aynı metin tekrar ediyorsa) tek blok olarak gösterilir
+    gruplar = []
     for a in ayetler:
-        bas, bit = a["bas"], a["bit"]
-        # Türkçe kelime zamanı yok: sesli bölüm (ilk-son segment) kelime uzunluğuna göre orantılı bölünür
-        ev(1, bas + 0.25, bit, "Tr", "{\\move(540,1220,540,1180,0,450)\\fad(450,250)}" + meal_vurgu(a, 250))
+        if gruplar and gruplar[-1][-1]["meal"] == a["meal"]: gruplar[-1].append(a)
+        else: gruplar.append([a])
+    for g in gruplar:
+        bas, bit = g[0]["bas"], g[-1]["bit"]
+        s0 = g[0]["seg"][0][2]
+        s1 = (g[-1]["bas"] - bas) * 1000 + g[-1]["seg"][-1][3]
+        # Türkçe kelime zamanı yok: sesli bölüm kelime uzunluğuna göre orantılı bölünür
+        ev(1, bas + 0.25, bit, "Tr", "{\\move(540,1220,540,1180,0,450)\\fad(450,250)}" + meal_vurgu(g[0]["meal"], s0, s1, 250))
     return "\n".join(b) + "\n"
 
 
@@ -86,14 +92,22 @@ def main():
         subprocess.run([str(KOK / "scripts/ses_indir.sh"), str(a.sure), f"{i0}-{i1}", a.kari], check=True)
     seg = segmentler(a.sure, a.kari)
 
+    # (kimlik, ses, metin, segment) listesi; sure besmeleyle başlıyorsa Fâtiha 1:1 kaydı girişe eklenir
+    parcalar = [(n, p, next(x for x in metin["ayetler"] if x["ayet"] == n), seg[f"{a.sure}:{n}"])
+                for n, p in zip(range(i0, i1 + 1), sesler)]
+    if metin.get("besmele") and i0 == 1:
+        bp = KOK / "sesler/001/001001.mp3"
+        if not bp.exists():
+            subprocess.run([str(KOK / "scripts/ses_indir.sh"), "1", "1", a.kari], check=True)
+        bv = json.loads((KOK / "metin/001.json").read_text(encoding="utf-8"))["ayetler"][0]
+        parcalar.insert(0, ("b", bp, bv, segmentler(1, a.kari)["1:1"]))
+        sesler = [bp] + sesler
     ayetler, t = [], ON
-    for n, p in zip(range(i0, i1 + 1), sesler):
-        v = next(x for x in metin["ayetler"] if x["ayet"] == n)
-        sg = seg[f"{a.sure}:{n}"]
+    for n, p, v, sg in parcalar:
         if len(sg) != len(v["arapca"].split()):
-            raise SystemExit(f"{a.sure}:{n} kelime sayısı segmentle uyuşmuyor ({len(sg)} / {len(v['arapca'].split())})")
+            raise SystemExit(f"{n}. kayıt kelime sayısı segmentle uyuşmuyor ({len(sg)} / {len(v['arapca'].split())})")
         d = sure_s(p)
-        ayetler.append({**v, "seg": sg, "bas": t, "bit": t + d + ARA})
+        ayetler.append({**v, "ayet": n, "seg": sg, "bas": t, "bit": t + d + ARA})
         t += d + ARA
     toplam = t + SON
     ayetler[-1]["bit"] = toplam - 0.6
