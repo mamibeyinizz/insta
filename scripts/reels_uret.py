@@ -147,6 +147,8 @@ def main():
         if not bp.exists():
             subprocess.run([str(KOK / "scripts/ses_indir.sh"), "1", "1", a.kari], check=True)
         bv = json.loads((KOK / "metin/001.json").read_text(encoding="utf-8"))["ayetler"][0]
+        if metin.get("besmele_okunus"):  # surenin kendi besmele okunuşu Fâtiha'dakini ezer
+            bv = {**bv, "okunus": metin["besmele_okunus"]}
         parcalar.insert(0, ("b", bp, bv, segmentler(1, a.kari)["1:1"]))
         sesler = [bp] + sesler
     ayetler, t = [], ON
