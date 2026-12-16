@@ -17,9 +17,14 @@ sure, ad = int(sys.argv[1]), sys.argv[2]
 satirlar = al("https://tanzil.net/pub/download/index.php?quranType=uthmani&outType=txt-2&agree=true").splitlines()
 BESMELE = next(l for l in satirlar if l.startswith("1|1|")).split("|", 2)[2].strip()
 ar = {int(l.split("|")[1]): l.split("|", 2)[2].strip() for l in satirlar if l.startswith(f"{sure}|")}
-besmele = sure not in (1, 9) and ar[1].startswith(BESMELE + " ")
+def harf(w):  # harekesiz, yazım varyantlarına dayanıklı karşılaştırma (ٱ = ا)
+    return "".join("ا" if c == "\u0671" else c for c in w if "\u0621" <= c <= "\u064a" or c == "\u0671")
+
+
+# Tanzil her surenin 1. ayetinde besmeleyi aynı yazımla vermez (ör. 95: "بِّسْمِ"); ilk 4 kelime besmele mi, ona bakılır
+besmele = sure not in (1, 9) and len(ar[1].split()) > 4 and harf(ar[1].split()[3]).endswith("الرحيم")
 if besmele:
-    ar[1] = ar[1][len(BESMELE) + 1:]
+    ar[1] = " ".join(ar[1].split()[4:])
 meal = [re.sub(r"<[^>]+>", "", t["text"]).strip() for t in json.loads(
     al(f"https://api.quran.com/api/v4/quran/translations/77?chapter_number={sure}"))["translations"]]
 assert len(meal) == len(ar), (len(meal), len(ar))

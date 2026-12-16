@@ -1,0 +1,61 @@
+{
+  "sure": 95,
+  "sure_adi": "Tin",
+  "besmele": true,
+  "kaynaklar": {
+    "arapca": "Tanzil Project, Uthmani metin, v1.1 (https://tanzil.net) — metin değiştirilmeden kullanılmıştır (yalnız 1. ayetin başındaki besmele ayrı tutulmuştur); Tanzil lisansı gereği kaynak ve tanzil.net bağlantısı gösterilmelidir.",
+    "meal": "Diyanet İşleri Başkanlığı meali (Quran.com API, translation id 77 — https://api.quran.com/api/v4/quran/translations/77?chapter_number=95); hoca kontrolü bekliyor",
+    "okunus": "Proje sahibinin verdiği referans okunuş (16.12.2026)"
+  },
+  "ayetler": [
+    {
+      "ayet": 1,
+      "arapca": "وَٱلتِّينِ وَٱلزَّيْتُونِ",
+      "okunus": "Vettiyni vezzeytuni",
+      "meal": "İncir ve zeytine and olsun,"
+    },
+    {
+      "ayet": 2,
+      "arapca": "وَطُورِ سِينِينَ",
+      "okunus": "Ve turi siyniyne",
+      "meal": "And olsun Sina dağına,"
+    },
+    {
+      "ayet": 3,
+      "arapca": "وَهَٰذَا ٱلْبَلَدِ ٱلْأَمِينِ",
+      "okunus": "Ve hazelbeledil'emiyni",
+      "meal": "And olsun bu güvenli Mekke şehrine ki:"
+    },
+    {
+      "ayet": 4,
+      "arapca": "لَقَدْ خَلَقْنَا ٱلْإِنسَٰنَ فِىٓ أَحْسَنِ تَقْوِيمٍ",
+      "okunus": "Lekad halaknel'insane fiy ahseni takviymin",
+      "meal": "Biz insanı en güzel şekilde yarattık,"
+    },
+    {
+      "ayet": 5,
+      "arapca": "ثُمَّ رَدَدْنَٰهُ أَسْفَلَ سَٰفِلِينَ",
+      "okunus": "Sümme redednahü esfele safiliyne",
+      "meal": "Sonra onu aşağıların en aşağısı kıldık."
+    },
+    {
+      "ayet": 6,
+      "arapca": "إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ فَلَهُمْ أَجْرٌ غَيْرُ مَمْنُونٍ",
+      "okunus": "İllelleziyne amenu ve amilussalihati felehum ecrun gayru memnuun",
+      "meal": "Yalnız, inanıp yararlı iş işleyenler bunun dışındadır. Onlara kesintisiz ecir vardır."
+    },
+    {
+      "ayet": 7,
+      "arapca": "فَمَا يُكَذِّبُكَ بَعْدُ بِٱلدِّينِ",
+      "okunus": "Fema yukezzibuke ba'du biddiin",
+      "meal": "Öyleyken, sana dini yalan saydırtan nedir?"
+    },
+    {
+      "ayet": 8,
+      "arapca": "أَلَيْسَ ٱللَّهُ بِأَحْكَمِ ٱلْحَٰكِمِينَ",
+      "okunus": "Eleysallahu bi ahkemil hakimiyn",
+      "meal": "Allah, hükmedenlerin en iyi hükmedeni değil midir?"
+    }
+  ],
+  "besmele_okunus": "Bismillahirrahmânirrahîm"
+}
