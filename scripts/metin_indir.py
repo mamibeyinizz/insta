@@ -2,7 +2,7 @@
 """metin/<sss>.json üretir: Arapça (Tanzil Uthmani) + Diyanet meali (Quran.com, id 77), okunuş boş.
 Kullanım: python3 scripts/metin_indir.py <sure> "<Türkçe sure adı>"
 Not: Tanzil 1. ayetin başına besmele ekler (Fâtiha ve Tevbe hariç); burada ayrılır, "besmele": true olarak işaretlenir."""
-import json, re, sys, urllib.request
+import html, json, re, sys, urllib.request
 from pathlib import Path
 
 KOK = Path(__file__).resolve().parent.parent
@@ -25,7 +25,7 @@ def harf(w):  # harekesiz, yazım varyantlarına dayanıklı karşılaştırma (
 besmele = sure not in (1, 9) and len(ar[1].split()) > 4 and harf(ar[1].split()[3]).endswith("الرحيم")
 if besmele:
     ar[1] = " ".join(ar[1].split()[4:])
-meal = [re.sub(r"<[^>]+>", "", t["text"]).strip() for t in json.loads(
+meal = [html.unescape(re.sub(r"<[^>]+>", "", t["text"])).strip() for t in json.loads(
     al(f"https://api.quran.com/api/v4/quran/translations/77?chapter_number={sure}"))["translations"]]
 assert len(meal) == len(ar), (len(meal), len(ar))
 out = {"sure": sure, "sure_adi": ad, "besmele": besmele,
