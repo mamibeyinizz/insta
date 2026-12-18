@@ -1,0 +1,42 @@
+{
+  "sure": 113,
+  "sure_adi": "Felak",
+  "besmele": true,
+  "kaynaklar": {
+    "arapca": "Tanzil Project, Uthmani metin, v1.1 (https://tanzil.net) — metin değiştirilmeden kullanılmıştır (yalnız 1. ayetin başındaki besmele ayrı tutulmuştur); Tanzil lisansı gereği kaynak ve tanzil.net bağlantısı gösterilmelidir.",
+    "meal": "Diyanet İşleri Başkanlığı meali (Quran.com API, translation id 77 — https://api.quran.com/api/v4/quran/translations/77?chapter_number=113); hoca kontrolü bekliyor",
+    "okunus": "Açık Kuran Türkçe okunuşu (https://acikkuran.com/113); hoca kontrolü bekliyor"
+  },
+  "ayetler": [
+    {
+      "ayet": 1,
+      "arapca": "قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ",
+      "okunus": "Kul euzu bi rabbil felak",
+      "meal": "De ki: &quot;Yaratıkların şerrinden, bastırdığı zaman karanlığın şerrinden, düğümlere nefes eden büyücülerin şerrinden, hased ettiği zaman hasedcilerin şerrinden, tan yerini ağartan Rabbe sığınırım.&quot;"
+    },
+    {
+      "ayet": 2,
+      "arapca": "مِن شَرِّ مَا خَلَقَ",
+      "okunus": "Min şerri ma halak",
+      "meal": "De ki: &quot;Yaratıkların şerrinden, bastırdığı zaman karanlığın şerrinden, düğümlere nefes eden büyücülerin şerrinden, hased ettiği zaman hasedcilerin şerrinden, tan yerini ağartan Rabbe sığınırım.&quot;"
+    },
+    {
+      "ayet": 3,
+      "arapca": "وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ",
+      "okunus": "Ve min şerri gasikın iza vekab",
+      "meal": "De ki: &quot;Yaratıkların şerrinden, bastırdığı zaman karanlığın şerrinden, düğümlere nefes eden büyücülerin şerrinden, hased ettiği zaman hasedcilerin şerrinden, tan yerini ağartan Rabbe sığınırım.&quot;"
+    },
+    {
+      "ayet": 4,
+      "arapca": "وَمِن شَرِّ ٱلنَّفَّٰثَٰتِ فِى ٱلْعُقَدِ",
+      "okunus": "Ve min şerrin neffasati fil ukad",
+      "meal": "De ki: &quot;Yaratıkların şerrinden, bastırdığı zaman karanlığın şerrinden, düğümlere nefes eden büyücülerin şerrinden, hased ettiği zaman hasedcilerin şerrinden, tan yerini ağartan Rabbe sığınırım.&quot;"
+    },
+    {
+      "ayet": 5,
+      "arapca": "وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ",
+      "okunus": "Ve min şerri hasidin iza hased",
+      "meal": "De ki: &quot;Yaratıkların şerrinden, bastırdığı zaman karanlığın şerrinden, düğümlere nefes eden büyücülerin şerrinden, hased ettiği zaman hasedcilerin şerrinden, tan yerini ağartan Rabbe sığınırım.&quot;"
+    }
+  ]
+}

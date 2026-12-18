@@ -1,0 +1,30 @@
+{
+  "sure": 108,
+  "sure_adi": "Kevser",
+  "besmele": true,
+  "kaynaklar": {
+    "arapca": "Tanzil Project, Uthmani metin, v1.1 (https://tanzil.net) — metin değiştirilmeden kullanılmıştır (yalnız 1. ayetin başındaki besmele ayrı tutulmuştur); Tanzil lisansı gereği kaynak ve tanzil.net bağlantısı gösterilmelidir.",
+    "meal": "Diyanet İşleri Başkanlığı meali (Quran.com API, translation id 77 — https://api.quran.com/api/v4/quran/translations/77?chapter_number=108); hoca kontrolü bekliyor",
+    "okunus": "Açık Kuran Türkçe okunuşu (https://acikkuran.com/108); hoca kontrolü bekliyor"
+  },
+  "ayetler": [
+    {
+      "ayet": 1,
+      "arapca": "إِنَّآ أَعْطَيْنَٰكَ ٱلْكَوْثَرَ",
+      "okunus": "İnna a'taynakel kevser",
+      "meal": "Doğrusu sana pek çok nimet vermişizdir."
+    },
+    {
+      "ayet": 2,
+      "arapca": "فَصَلِّ لِرَبِّكَ وَٱنْحَرْ",
+      "okunus": "Fe salli li rabbike venhar",
+      "meal": "Öyleyse Rabbin için namaz kıl, kurban kes."
+    },
+    {
+      "ayet": 3,
+      "arapca": "إِنَّ شَانِئَكَ هُوَ ٱلْأَبْتَرُ",
+      "okunus": "İnne şanieke huvel ebter",
+      "meal": "Doğrusu adı sanı ortadan kalkacak olan, sana kin tutan kimsedir."
+    }
+  ]
+}

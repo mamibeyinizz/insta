@@ -1,0 +1,36 @@
+{
+  "sure": 112,
+  "sure_adi": "İhlas",
+  "besmele": true,
+  "kaynaklar": {
+    "arapca": "Tanzil Project, Uthmani metin, v1.1 (https://tanzil.net) — metin değiştirilmeden kullanılmıştır (yalnız 1. ayetin başındaki besmele ayrı tutulmuştur); Tanzil lisansı gereği kaynak ve tanzil.net bağlantısı gösterilmelidir.",
+    "meal": "Diyanet İşleri Başkanlığı meali (Quran.com API, translation id 77 — https://api.quran.com/api/v4/quran/translations/77?chapter_number=112); hoca kontrolü bekliyor",
+    "okunus": "Açık Kuran Türkçe okunuşu (https://acikkuran.com/112); hoca kontrolü bekliyor"
+  },
+  "ayetler": [
+    {
+      "ayet": 1,
+      "arapca": "قُلْ هُوَ ٱللَّهُ أَحَدٌ",
+      "okunus": "Kul huvallahu ehad",
+      "meal": "De ki: O Allah bir tektir."
+    },
+    {
+      "ayet": 2,
+      "arapca": "ٱللَّهُ ٱلصَّمَدُ",
+      "okunus": "Allahus samed",
+      "meal": "Allah her şeyden müstağni ve her şey O'na muhtaçtır."
+    },
+    {
+      "ayet": 3,
+      "arapca": "لَمْ يَلِدْ وَلَمْ يُولَدْ",
+      "okunus": "Lem yelid ve lem yuled",
+      "meal": "O doğurmamış ve doğmamıştır."
+    },
+    {
+      "ayet": 4,
+      "arapca": "وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ",
+      "okunus": "Ve lem yekun lehu kufuven ehad",
+      "meal": "Hiçbir şey O'na denk değildir."
+    }
+  ]
+}
