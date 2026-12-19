@@ -35,14 +35,14 @@ def cikis(sure):
             "-crf", "20", "-pix_fmt", "yuv420p", "-movflags", "+faststart"]
 
 
-def sis(sure, tmp, mor=False):
+def sis(sure, tmp, mor=False, palet=None, cikti=None):
     tw = W * 2  # doku genişliği = bir döngüde kat edilen mesafe
     katmanlar = []
     for i, (beta, seed) in enumerate([(1.6, 7), (1.9, 21)]):
         n = periyodik_gurultu(tw // 2, H // 2, beta, seed) ** 1.6
         # dikeyde üstten alta hafif aydınlık (ufuk hissi)
         n = n * (0.55 + 0.45 * np.linspace(1, 0.35, H // 2)[:, None])
-        img = renklendir(n, [(4, 16, 22), (14, 48, 56), (52, 92, 96), (150, 170, 165)])
+        img = renklendir(n, palet or [(4, 16, 22), (14, 48, 56), (52, 92, 96), (150, 170, 165)])
         im = Image.fromarray(img.astype(np.uint8)).resize((tw, H), Image.BICUBIC)
         p = Path(tmp, f"sis{i}.png")
         Image.fromarray(np.tile(np.asarray(im), (1, 2, 1))).save(p)  # 2x yan yana -> crop taşmaz
@@ -55,7 +55,7 @@ def sis(sure, tmp, mor=False):
           "[a][b]blend=all_mode=screen:all_opacity=0.55,vignette=PI/4.5,format=yuv420p")
     ffmpeg("-loop", "1", "-framerate", str(FPS), "-i", str(katmanlar[0]),
            "-loop", "1", "-framerate", str(FPS), "-i", str(katmanlar[1]),
-           "-filter_complex", fc, *cikis(sure), str(KOK / f"arkaplan/{'sis_mor' if mor else 'sis'}.mp4"))
+           "-filter_complex", fc, *cikis(sure), str(KOK / (cikti or f"arkaplan/{'sis_mor' if mor else 'sis'}.mp4")))
 
 
 def yildiz(d, cx, cy, R, r, renk, kalinlik):
@@ -89,11 +89,14 @@ def marka(sure, tmp):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("tur", nargs="?", default="hepsi", choices=["sis", "mor", "marka", "hepsi"])
+    ap.add_argument("tur", nargs="?", default="hepsi", choices=["sis", "mor", "gece", "marka", "hepsi"])
     ap.add_argument("--sure", type=int, default=30, help="döngü süresi (sn)")
     a = ap.parse_args()
     (KOK / "arkaplan").mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
         if a.tur in ("sis", "hepsi"): sis(a.sure, tmp)
         if a.tur in ("mor", "hepsi"): sis(a.sure, tmp, mor=True)
+        if a.tur == "gece":
+            # gece mavisi + altın: mor paletten tamamen farklı
+            sis(a.sure, tmp, palet=[(3, 6, 18), (10, 18, 48), (26, 40, 84), (110, 96, 58)], cikti="arkaplan/gece.mp4")
         if a.tur in ("marka", "hepsi"): marka(a.sure, tmp)

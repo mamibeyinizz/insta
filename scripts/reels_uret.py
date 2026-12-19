@@ -6,7 +6,7 @@ import argparse, json, subprocess, tempfile, urllib.request
 from pathlib import Path
 
 KOK = Path(__file__).resolve().parent.parent
-KARI_QURANCOM = {"Alafasy_128kbps": 7}  # everyayah klasörü -> quran.com recitation id
+KARI_QURANCOM = {"Alafasy_128kbps": 7, "Husary_128kbps": 6}  # everyayah klasörü -> quran.com recitation id
 ARA, ON, SON = 0.35, 0.4, 1.8            # ayet arası, baş ve son boşluk (sn)
 ALTIN, BEYAZ, LEYLAK = "&H4FA9D4&", "&HFFFFFF&", "&HFFDCEB&"   # ASS renkleri BGR
 
@@ -134,7 +134,7 @@ def main():
     i0, _, i1 = a.aralik.partition("-"); i0, i1 = int(i0), int(i1 or i0)
     s = f"{a.sure:03d}"
     metin = json.loads((KOK / f"metin/{s}.json").read_text(encoding="utf-8"))
-    sesler = [KOK / f"sesler/{s}/{s}{n:03d}.mp3" for n in range(i0, i1 + 1)]
+    sesler = [KOK / f"sesler/{a.kari}/{s}/{s}{n:03d}.mp3" for n in range(i0, i1 + 1)]
     if not all(p.exists() for p in sesler):
         subprocess.run([str(KOK / "scripts/ses_indir.sh"), str(a.sure), f"{i0}-{i1}", a.kari], check=True)
     seg = segmentler(a.sure, a.kari)
@@ -143,7 +143,7 @@ def main():
     parcalar = [(n, p, next(x for x in metin["ayetler"] if x["ayet"] == n), seg[f"{a.sure}:{n}"])
                 for n, p in zip(range(i0, i1 + 1), sesler)]
     if metin.get("besmele") and i0 == 1:
-        bp = KOK / "sesler/001/001001.mp3"
+        bp = KOK / f"sesler/{a.kari}/001/001001.mp3"
         if not bp.exists():
             subprocess.run([str(KOK / "scripts/ses_indir.sh"), "1", "1", a.kari], check=True)
         bv = json.loads((KOK / "metin/001.json").read_text(encoding="utf-8"))["ayetler"][0]

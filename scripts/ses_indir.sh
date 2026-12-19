@@ -10,7 +10,7 @@ sure=$1; aralik=$2; kari=${3:-Alafasy_128kbps}
 bas=${BASH_REMATCH[1]}; son=${BASH_REMATCH[3]:-$bas}
 [[ $kari =~ ^[A-Za-z0-9_.-]+$ ]] || { echo "Geçersiz kari: $kari" >&2; exit 1; }
 kok="$(cd "$(dirname "$0")/.." && pwd)"
-s=$(printf '%03d' "$sure"); hedef="$kok/sesler/$s"; mkdir -p "$hedef"
+s=$(printf '%03d' "$sure"); hedef="$kok/sesler/$kari/$s"; mkdir -p "$hedef"
 for ((a=bas; a<=son; a++)); do
   ad="${s}$(printf '%03d' "$a").mp3"
   [[ -s $hedef/$ad ]] && { echo "var: $ad"; continue; }
