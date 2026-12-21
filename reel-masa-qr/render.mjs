@@ -1,5 +1,5 @@
-// Kullanım: node render.mjs            → out/reel-v3.mp4 + out/kapak-v2.png
-//           node render.mjs --reklam   → out/reel-v3-reklam.mp4 ("Aşağıdan inceleyin")
+// Kullanım: node render.mjs            → out/reel-v4.mp4 + out/kapak-v2.png
+//           node render.mjs --reklam   → out/reel-v4-reklam.mp4 ("Aşağıdan inceleyin")
 import { createRequire } from 'node:module';
 import { spawn, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, renameSync, rmSync } from 'node:fs';
@@ -62,7 +62,7 @@ const args = ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', String(FPS)
 if (existsSync(audio)) args.push('-i', wav, '-map', '0:v', '-map', '1:a', '-c:a', 'aac', '-b:a', '192k');
 args.push('-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-c:v', 'libx264', '-preset', 'slow', '-crf', '18', '-maxrate', '10M', '-bufsize', '20M',
 	'-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-r', String(FPS), '-t', String(DURATION),
-	'-movflags', '+faststart', out(AD ? 'reel-v3-reklam.mp4' : 'reel-v3.mp4'));
+	'-movflags', '+faststart', out(AD ? 'reel-v4-reklam.mp4' : 'reel-v4.mp4'));
 
 const ff = spawn('ffmpeg', args, { stdio: ['pipe', 'inherit', 'inherit'] });
 const closed = once(ff, 'close');

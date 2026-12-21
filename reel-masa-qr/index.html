@@ -173,11 +173,10 @@ t=>{T1.forEach((e,i)=>{const hit=Math.max(0,1-Math.abs(t-i*.2-.1)/.1);
       set(e,[80,130,180][i]+Math.sin(t*2.6+i*2)*5,[505,845,1185][i]+hit*12,1-hit*.02,[-1.6,1.2,-.8][i]+Math.sin(t*3+i)*.4);
       const k=((t-i*.3)%.9+.9)%.9, s=k<.35?Math.sin(k/.35*Math.PI):0;
       e.querySelector('.q').style.transform=`scale(${1+s*.45})`;});},
-t=>{const k1=io(p(t,.04,.3)),k2=io(p(t,.42,.3));
-      /* orta → Masa 3 → Masa 5 */
-      const x=mix(mix(375,145,k1),605,k2), lift=(Math.sin(k1*Math.PI)+Math.sin(k2*Math.PI))*40;
-      set(slip,x,580-lift,1,(Math.sin(k2*Math.PI)-Math.sin(k1*Math.PI))*9);
-      const q=p(t,.72,.14);set(cross,620,450,q?back(q):0,0,q);},
+t=>{const k=io(p(t,.04,.28));
+      /* ilk karede Masa 3'te → beklemeden Masa 5 */
+      set(slip,mix(145,605,k),580-Math.sin(k*Math.PI)*40,1,Math.sin(k*Math.PI)*9);
+      const q=p(t,.32,.1);set(cross,620,450,q?back(q):0,0,q);},
 t=>{const z=io(p(t,1.45,.45));
     stands.forEach((e,i)=>{const k=p(t,.05+i*.13,.3);
       set(e,POS[i][0],POS[i][1]-(1-out(k))*90,i===6?1+z*.09:1,0,k*(i===6?1:1-.5*z));});
