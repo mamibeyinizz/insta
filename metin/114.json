@@ -4,45 +4,46 @@
   "besmele": true,
   "kaynaklar": {
     "arapca": "Tanzil Project, Uthmani metin, v1.1 (https://tanzil.net) — metin değiştirilmeden kullanılmıştır (yalnız 1. ayetin başındaki besmele ayrı tutulmuştur); Tanzil lisansı gereği kaynak ve tanzil.net bağlantısı gösterilmelidir.",
-    "meal": "Diyanet İşleri Başkanlığı meali (Quran.com API, translation id 77 — https://api.quran.com/api/v4/quran/translations/77?chapter_number=114); hoca kontrolü bekliyor",
-    "okunus": "Açık Kuran Türkçe okunuşu (https://acikkuran.com/114); hoca kontrolü bekliyor"
+    "meal": "Diyanet İşleri Başkanlığı Nâs Suresi meali (kullanıcının verdiği resmi metin)",
+    "okunus": "Diyanet İşleri Başkanlığı Nâs Suresi okunuşu (kullanıcının verdiği resmi metin)"
   },
   "ayetler": [
     {
       "ayet": 1,
       "arapca": "قُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ",
-      "okunus": "Kul euzu bi rabbin nas",
-      "meal": "De ki: \"İnsanlardan ve cinlerden ve insanların gönüllerine vesvese veren o sinsi vesvesecinin şerrinden, insanların Tanrısı, insanların Hükümranı ve insanların Rabbi olan Allah'a sığınırım.\""
+      "okunus": "Kul eûzü bi rabbin nâs.",
+      "meal": "De ki: İnsanların Rabbine sığınırım."
     },
     {
       "ayet": 2,
       "arapca": "مَلِكِ ٱلنَّاسِ",
-      "okunus": "Melikin nas",
-      "meal": "De ki: \"İnsanlardan ve cinlerden ve insanların gönüllerine vesvese veren o sinsi vesvesecinin şerrinden, insanların Tanrısı, insanların Hükümranı ve insanların Rabbi olan Allah'a sığınırım.\""
+      "okunus": "Melikin nâs.",
+      "meal": "İnsanların hükümdarına."
     },
     {
       "ayet": 3,
       "arapca": "إِلَٰهِ ٱلنَّاسِ",
-      "okunus": "İlahin nas",
-      "meal": "De ki: \"İnsanlardan ve cinlerden ve insanların gönüllerine vesvese veren o sinsi vesvesecinin şerrinden, insanların Tanrısı, insanların Hükümranı ve insanların Rabbi olan Allah'a sığınırım.\""
+      "okunus": "İlâhin nâs.",
+      "meal": "İnsanların ilâhına."
     },
     {
       "ayet": 4,
       "arapca": "مِن شَرِّ ٱلْوَسْوَاسِ ٱلْخَنَّاسِ",
-      "okunus": "Min şerril vesvasil hannas",
-      "meal": "De ki: \"İnsanlardan ve cinlerden ve insanların gönüllerine vesvese veren o sinsi vesvesecinin şerrinden, insanların Tanrısı, insanların Hükümranı ve insanların Rabbi olan Allah'a sığınırım.\""
+      "okunus": "Min şerril vesvâsil hannâs.",
+      "meal": "Sinsi vesvese verenin şerrinden."
     },
     {
       "ayet": 5,
       "arapca": "ٱلَّذِى يُوَسْوِسُ فِى صُدُورِ ٱلنَّاسِ",
-      "okunus": "Ellezi yuvesvisu fi sudurin nas",
-      "meal": "De ki: \"İnsanlardan ve cinlerden ve insanların gönüllerine vesvese veren o sinsi vesvesecinin şerrinden, insanların Tanrısı, insanların Hükümranı ve insanların Rabbi olan Allah'a sığınırım.\""
+      "okunus": "Ellezî yüvesvisü fî sudûrin nâs.",
+      "meal": "O ki insanların kalplerine vesvese verir."
     },
     {
       "ayet": 6,
       "arapca": "مِنَ ٱلْجِنَّةِ وَٱلنَّاسِ",
-      "okunus": "Minel cinneti ven nas",
-      "meal": "De ki: \"İnsanlardan ve cinlerden ve insanların gönüllerine vesvese veren o sinsi vesvesecinin şerrinden, insanların Tanrısı, insanların Hükümranı ve insanların Rabbi olan Allah'a sığınırım.\""
+      "okunus": "Minel cinneti ven nâs.",
+      "meal": "Gerek cinlerden, gerek insanlardan."
     }
-  ]
+  ],
+  "besmele_okunus": "Bismillâhirrahmânirrahîm"
 }
