@@ -1,4 +1,4 @@
-// Kullanım: node render.mjs → out/reel-v3.mp4 + out/kapak-v2.png
+// Kullanım: node render.mjs → out/reel-v4.mp4 + out/kapak-v4.png
 import { createRequire } from 'node:module';
 import { spawn, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, renameSync, rmSync } from 'node:fs';
@@ -21,7 +21,7 @@ await page.waitForFunction(() => window.ready);
 const { VOICE, DURATION, ONSET, SFX } = await page.evaluate(() => ({ VOICE, DURATION, ONSET, SFX }));
 const shot = async (t, opts) => { await page.evaluate((t) => window.seek(t), t); return page.screenshot(opts); };
 
-await shot(COVER_AT, { path: out('kapak-v2.png') });
+await shot(COVER_AT, { path: out('kapak-v4.png') });
 
 // Ses: boşlukları kırpılmış konuşma → -14 LUFS (iki geçiş), üstüne sentezlenmiş kısık efektler (tepe ≤ -26 dBFS).
 const audio = path.join(dir, 'ses.mp3');
@@ -40,7 +40,11 @@ if (existsSync(audio)) {
 		VOICE.map((_, i) => `[d${i}]`).join('') + `amix=inputs=${n}:normalize=0,aresample=48000,apad,atrim=0:${DURATION}`;
 	const norm = 'loudnorm=I=-14:TP=-2:LRA=11';
 	const m = JSON.parse(ffm(['-i', audio, '-filter_complex', `${voice},${norm}:print_format=json`, '-f', 'null', '-']).match(/\{[^{}]*"input_i"[^{}]*\}/)[0]);
+	// Çıngırak: melodisiz, uyumsuz tiz kısmi sesler; BELL_GAIN ile 0–1.5 sn ortalaması -26 dBFS (RMS).
+	const BELL_GAIN = 0.119;
+	const shake = 'mod(t,0.19)';
 	const fx = {
+		bells: [`${BELL_GAIN}*(0.7+0.3*sin(2*PI*2.63*t))*exp(-8*${shake})*(1-exp(-900*${shake}))*(sin(2*PI*3730*t)+0.8*sin(2*PI*4610*t)+0.7*sin(2*PI*5870*t)+0.5*sin(2*PI*7190*t))*min(1,t/0.03)*min(1,(1.5-t)/0.25)`, 1.5],
 		drop: ['(random(0)*2-1)*0.03*exp(-t*40)+0.02*sin(2*PI*130*t)*exp(-t*25)', 0.18],
 		scan: ['0.045*sin(2*PI*1760*t)*(lt(t,0.07)+between(t,0.11,0.18))', 0.2],
 		notify: ['0.045*sin(2*PI*if(lt(t,0.13),880,1320)*t)*exp(-6*if(lt(t,0.13),t,t-0.13))', 0.45],
@@ -60,7 +64,7 @@ const args = ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', String(FPS)
 if (existsSync(audio)) args.push('-i', wav, '-map', '0:v', '-map', '1:a', '-c:a', 'aac', '-b:a', '192k');
 args.push('-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-c:v', 'libx264', '-preset', 'slow', '-crf', '18', '-maxrate', '10M', '-bufsize', '20M',
 	'-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-r', String(FPS), '-t', String(DURATION),
-	'-movflags', '+faststart', out('reel-v3.mp4'));
+	'-movflags', '+faststart', out('reel-v4.mp4'));
 
 const ff = spawn('ffmpeg', args, { stdio: ['pipe', 'inherit', 'inherit'] });
 const closed = once(ff, 'close');
