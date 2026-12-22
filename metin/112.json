@@ -4,33 +4,33 @@
   "besmele": true,
   "kaynaklar": {
     "arapca": "Tanzil Project, Uthmani metin, v1.1 (https://tanzil.net) — metin değiştirilmeden kullanılmıştır (yalnız 1. ayetin başındaki besmele ayrı tutulmuştur); Tanzil lisansı gereği kaynak ve tanzil.net bağlantısı gösterilmelidir.",
-    "meal": "Diyanet İşleri Başkanlığı meali (Quran.com API, translation id 77 — https://api.quran.com/api/v4/quran/translations/77?chapter_number=112); hoca kontrolü bekliyor",
-    "okunus": "Açık Kuran Türkçe okunuşu (https://acikkuran.com/112); hoca kontrolü bekliyor"
+    "meal": "Diyanet İşleri Başkanlığı İhlâs Suresi meali (kullanıcının verdiği resmi metin)",
+    "okunus": "Diyanet İşleri Başkanlığı İhlâs Suresi okunuşu (kullanıcının verdiği resmi metin)"
   },
   "ayetler": [
     {
       "ayet": 1,
       "arapca": "قُلْ هُوَ ٱللَّهُ أَحَدٌ",
-      "okunus": "Kul huvallahu ehad",
-      "meal": "De ki: O Allah bir tektir."
+      "okunus": "Kul hüvallâhü ehad.",
+      "meal": "De ki: O Allah birdir."
     },
     {
       "ayet": 2,
       "arapca": "ٱللَّهُ ٱلصَّمَدُ",
-      "okunus": "Allahus samed",
-      "meal": "Allah her şeyden müstağni ve her şey O'na muhtaçtır."
+      "okunus": "Allahüs samed.",
+      "meal": "Allah Samed'dir. (Her şey O'na muhtaçtır, O hiçbir şeye muhtaç değildir.)"
     },
     {
       "ayet": 3,
       "arapca": "لَمْ يَلِدْ وَلَمْ يُولَدْ",
-      "okunus": "Lem yelid ve lem yuled",
+      "okunus": "Lem yelid ve lem yûled.",
       "meal": "O doğurmamış ve doğmamıştır."
     },
     {
       "ayet": 4,
       "arapca": "وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ",
-      "okunus": "Ve lem yekun lehu kufuven ehad",
-      "meal": "Hiçbir şey O'na denk değildir."
+      "okunus": "Ve lem yekün lehû küfüven ehad.",
+      "meal": "Hiçbir şey O'na denk ve benzer değildir."
     }
   ]
 }
