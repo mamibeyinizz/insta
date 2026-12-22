@@ -89,13 +89,16 @@ def marka(sure, tmp):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("tur", nargs="?", default="hepsi", choices=["sis", "mor", "gece", "sabah", "gumus", "marka", "hepsi"])
+    ap.add_argument("tur", nargs="?", default="hepsi", choices=["sis", "mor", "gece", "sabah", "gumus", "bordo", "marka", "hepsi"])
     ap.add_argument("--sure", type=int, default=30, help="döngü süresi (sn)")
     a = ap.parse_args()
     (KOK / "arkaplan").mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
         if a.tur in ("sis", "hepsi"): sis(a.sure, tmp)
         if a.tur in ("mor", "hepsi"): sis(a.sure, tmp, mor=True)
+        if a.tur == "bordo":
+            # bordo-gül: Kevser (bolluk, Havz-ı Kevser); önceki paletlerden farklı sıcak-koyu ton
+            sis(a.sure, tmp, palet=[(30, 6, 8), (92, 18, 22), (172, 52, 52), (236, 132, 118)], cikti="arkaplan/bordo.mp4")
         if a.tur == "gumus":
             # gümüş-gri sis: Nâs (sakin, koruyucu ton); diğer sürümlerden farklı nötr palet
             sis(a.sure, tmp, palet=[(20, 26, 34), (66, 78, 94), (142, 156, 170), (236, 240, 244)], cikti="arkaplan/gumus.mp4")
