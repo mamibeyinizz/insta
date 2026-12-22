@@ -4,39 +4,40 @@
   "besmele": true,
   "kaynaklar": {
     "arapca": "Tanzil Project, Uthmani metin, v1.1 (https://tanzil.net) — metin değiştirilmeden kullanılmıştır (yalnız 1. ayetin başındaki besmele ayrı tutulmuştur); Tanzil lisansı gereği kaynak ve tanzil.net bağlantısı gösterilmelidir.",
-    "meal": "Diyanet İşleri Başkanlığı meali (Quran.com API, translation id 77 — https://api.quran.com/api/v4/quran/translations/77?chapter_number=113); hoca kontrolü bekliyor",
-    "okunus": "Açık Kuran Türkçe okunuşu (https://acikkuran.com/113); hoca kontrolü bekliyor"
+    "meal": "Diyanet İşleri Başkanlığı Felak Suresi meali (kullanıcının verdiği resmi metin)",
+    "okunus": "Diyanet İşleri Başkanlığı Felak Suresi okunuşu (kullanıcının verdiği resmi metin)"
   },
   "ayetler": [
     {
       "ayet": 1,
       "arapca": "قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ",
-      "okunus": "Kul euzu bi rabbil felak",
-      "meal": "De ki: \"Yaratıkların şerrinden, bastırdığı zaman karanlığın şerrinden, düğümlere nefes eden büyücülerin şerrinden, hased ettiği zaman hasedcilerin şerrinden, tan yerini ağartan Rabbe sığınırım.\""
+      "okunus": "Kul eûzü bi rabbil felak.",
+      "meal": "De ki: Yarattığı şeylerin şerrinden, sabahın Rabbine sığınırım."
     },
     {
       "ayet": 2,
       "arapca": "مِن شَرِّ مَا خَلَقَ",
-      "okunus": "Min şerri ma halak",
-      "meal": "De ki: \"Yaratıkların şerrinden, bastırdığı zaman karanlığın şerrinden, düğümlere nefes eden büyücülerin şerrinden, hased ettiği zaman hasedcilerin şerrinden, tan yerini ağartan Rabbe sığınırım.\""
+      "okunus": "Min şerri mâ halak.",
+      "meal": "Yarattığı şeylerin şerrinden."
     },
     {
       "ayet": 3,
       "arapca": "وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ",
-      "okunus": "Ve min şerri gasikın iza vekab",
-      "meal": "De ki: \"Yaratıkların şerrinden, bastırdığı zaman karanlığın şerrinden, düğümlere nefes eden büyücülerin şerrinden, hased ettiği zaman hasedcilerin şerrinden, tan yerini ağartan Rabbe sığınırım.\""
+      "okunus": "Ve min şerri gâsikın izâ vekab.",
+      "meal": "Karanlığı çöktüğü zaman gecenin şerrinden."
     },
     {
       "ayet": 4,
       "arapca": "وَمِن شَرِّ ٱلنَّفَّٰثَٰتِ فِى ٱلْعُقَدِ",
-      "okunus": "Ve min şerrin neffasati fil ukad",
-      "meal": "De ki: \"Yaratıkların şerrinden, bastırdığı zaman karanlığın şerrinden, düğümlere nefes eden büyücülerin şerrinden, hased ettiği zaman hasedcilerin şerrinden, tan yerini ağartan Rabbe sığınırım.\""
+      "okunus": "Ve min şerrin neffâsâti fil ukad.",
+      "meal": "Düğümlere üfleyenlerin (büyü yapanların) şerrinden."
     },
     {
       "ayet": 5,
       "arapca": "وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ",
-      "okunus": "Ve min şerri hasidin iza hased",
-      "meal": "De ki: \"Yaratıkların şerrinden, bastırdığı zaman karanlığın şerrinden, düğümlere nefes eden büyücülerin şerrinden, hased ettiği zaman hasedcilerin şerrinden, tan yerini ağartan Rabbe sığınırım.\""
+      "okunus": "Ve min şerri hâsidin izâ hased.",
+      "meal": "Haset ettiği zaman kıskanç kişinin şerrinden."
     }
-  ]
+  ],
+  "besmele_okunus": "Bismillâhirrahmânirrahîm"
 }
