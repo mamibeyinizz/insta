@@ -58,3 +58,4 @@ svg.i{display:block;fill:currentColor;flex:none}
 .ms .sn{position:absolute;border-radius:8px}
 .vb{position:absolute;inset:0;background:#F6EED8;border-left:12px solid var(--altin);transform-origin:0 50%;opacity:0}
 .st>span{position:relative}.st .sy{display:inline-block;transform-origin:100% 50%}
+.donem{position:absolute;right:140px;top:374px;height:66px;line-height:66px;padding:0 26px;border-radius:99px;background:#f8f4e9;color:#84691d;font-size:36px;font-weight:700;letter-spacing:1.8px;white-space:nowrap}

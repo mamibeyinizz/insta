@@ -248,6 +248,10 @@ const ALT=61.08, M101=62.5;
     const l=[61.5,64.0,66.2,68.4].map(q=>cl((t-q)/.8)).find(q=>q>0&&q<1)||0;pr.style.cssText=`position:absolute;top:-40%;height:180%;width:120px;left:${mx(-30,120,l)}%;background:linear-gradient(90deg,#fff0,#ffffff80,#fff0);transform:rotate(18deg);opacity:${l?1:0}`;});
   hl.forEach((h,i)=>nesne(66.9,69.6,h,t=>{const q=cl((t-67.0-i*.5)/1.0);B(h,r2,{s:1+.16*q});G(h,q>0&&q<1?.7*(1-q):0);}));})();
 
+/* ── "Bu ay" rozeti: 2–4 ve 6. sahne, başlığın sağ altında (x≤940, y 382–440). İçeriğin ARKASINDA: uçan kart sayıyı değil rozeti örter. ── */
+(()=>{const k=el(document.getElementById('stage'),'','<span class="donem">Bu ay</span>');document.getElementById('stage').insertBefore(k,dunya);
+  an.push(t=>G(k,Math.max(ara(t,15.6,32.7,.25,.25),ara(t,37.4,42.1,.25,.25))));})();
+
 /* ── kamera: hafif salınım, geçişlerde zemin paralaksı ── */
 const SURE=69.4, GEC=[M01,M12,M23,M34,M45,M56,M67,M78,M89,M90,M101];
 window.GEC=GEC;window.SURE=SURE;window.seek=t=>{const kx=620*p(t,KAY,.95,io),ky=GEC.reduce((s,g)=>s+230*p(t,g,.9,io),0);motif(t,kx,ky);document.getElementById('isik').style.transform=`translate(${Math.sin(t*.3)*90}px,${Math.cos(t*.24)*60}px)`;
