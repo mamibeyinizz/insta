@@ -10,19 +10,16 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:Man
 #zemin{background:radial-gradient(900px 1000px at 540px 860px,#23493a 0,#173226 46%,#0D2B22 100%)}
 #motif{position:absolute;inset:0}
 #isik{position:absolute;left:-200px;top:-300px;width:1480px;height:1100px;background:radial-gradient(closest-side,#f4f1e81c,#f4f1e800)}
-#dunya{transform-style:preserve-3d}
-.g{position:absolute;left:0;top:0;transform-style:preserve-3d}
-.k{position:absolute;transform-origin:50% 50%;backface-visibility:hidden}
+.k{position:absolute;left:0;top:0;transform-origin:50% 50%;backface-visibility:hidden}
 svg.i{display:block;fill:currentColor;flex:none}
-/* başlık */
-.b{position:absolute;left:140px;width:800px;top:232px;height:176px;display:flex;align-items:center;justify-content:center;gap:34px;visibility:hidden}
-.b b{font-size:214px;line-height:176px;font-weight:800;letter-spacing:-10px;color:var(--altin);font-variant-numeric:lining-nums}
-.b p{font-size:78px;line-height:86px;font-weight:800;letter-spacing:-2.6px;color:var(--krem);white-space:nowrap}
-.b.orta p{text-align:center;font-size:92px;line-height:98px}.b em{font-style:normal;color:var(--altin)}
-.b span{display:block;overflow:hidden;padding:0 6px 4px;margin:0 -6px -4px}.b span u{display:block}
+/* başlık: garson reel'inin düzeni */
+.b{position:absolute;left:140px;width:800px;top:256px;height:160px;display:flex;align-items:center;gap:26px}
+.b b{font-size:154px;line-height:160px;height:160px;overflow:hidden;font-weight:800;letter-spacing:-4px;color:var(--altin);margin-left:1px;padding-right:4px}
+.b p{font-size:62px;line-height:70px;font-weight:800;letter-spacing:-1.7px;color:var(--krem);white-space:nowrap}
+.b u{display:block}.b span{display:block;overflow:hidden;padding:4px 6px 10px 0;margin:-4px 0 -10px}
 /* panel kartı: beyaz, 1px çizgi, alt kenar renkli, 10px köşe → 2,6× ölçek */
 .kart{background:#fff;border:2px solid var(--line);border-radius:28px;color:var(--ink);box-shadow:0 46px 90px #04140e70,0 10px 24px #04140e4d}
-.kpi{border-bottom:9px solid var(--altin);padding:30px 38px}
+.kpi{border-bottom:9px solid var(--altin);padding:28px 36px}
 .et{font-size:36.5px;line-height:42px;font-weight:700;letter-spacing:.2px;color:var(--muted)}
 .dg{font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink);letter-spacing:-.03em}
 .ar{display:inline-block;border-radius:99px;font-weight:700;background:#e2f4e9;color:var(--yesil);font-variant-numeric:tabular-nums}
@@ -44,13 +41,20 @@ svg.i{display:block;fill:currentColor;flex:none}
 .st .cu i{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#C9A84C,#f0d084);transform-origin:0 50%}
 .st .sy{width:104px;text-align:right;font-size:56px;font-weight:800;letter-spacing:-1.5px;font-variant-numeric:tabular-nums}
 /* matris */
-.mk{border-top:9px solid var(--c);padding:24px 34px}
+.mk{border-top:9px solid var(--c);padding:22px 32px;color:var(--ink)}.mk>*{position:relative}
+.mk .kb{position:absolute;left:0;right:0;top:0;height:168px;transform-origin:50% 0;transform:scaleY(0)}
+.mk .kr{position:absolute;left:0;right:0;top:-9px;bottom:0;border:9px solid;border-radius:28px;opacity:0}
 .mk h4{display:flex;align-items:center;gap:12px;font-size:37px;line-height:46px;font-weight:800;letter-spacing:-1.1px;white-space:nowrap}
 .mk h4 svg{color:var(--c)}
-.mk .an{font-size:36px;line-height:42px;font-weight:600;color:var(--soft);letter-spacing:-1px;margin-top:6px}
-.ur{position:absolute;display:flex;align-items:center;gap:18px;background:#fff;border-radius:22px;color:var(--ink)}
+.mk .an{font-size:35.5px;line-height:41px;font-weight:600;color:var(--soft);letter-spacing:-1px;margin-top:6px}
+.ur{position:absolute;left:0;top:0;display:flex;align-items:center;gap:16px;border-radius:22px;color:var(--ink)}
 .ur img{width:106px;height:106px;border-radius:20px;object-fit:cover;display:block;flex:none}
-.ur.tek{gap:16px}.ur.tek img{width:140px;height:140px;border-radius:24px}
-.ur p{font-size:35px;line-height:42px;font-weight:700;letter-spacing:-1px;white-space:nowrap}
-.ur q{quotes:none;display:block;font-size:44px;line-height:54px;font-weight:800;letter-spacing:-1.2px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.acik{position:absolute;left:140px;width:800px;text-align:center;font-size:34px;line-height:44px;font-weight:700;color:#f4f1e8d9}
+.ur.tek img{width:140px;height:140px;border-radius:24px}
+.ur p{font-size:35.5px;line-height:40px;font-weight:700;letter-spacing:-1px;white-space:nowrap}
+.ur q{quotes:none;display:block;font-size:40px;line-height:44px;font-weight:800;letter-spacing:-1px;font-variant-numeric:tabular-nums}
+.ur q.mj{font-size:36px;line-height:40px;font-weight:700;color:var(--govde)}
+/* masa */
+.ms{display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:800;letter-spacing:-1px;white-space:nowrap}
+.ms .sn{position:absolute;border-radius:8px}
+.vb{position:absolute;inset:0;background:#F6EED8;border-left:12px solid var(--altin);transform-origin:0 50%;opacity:0}
+.st>span{position:relative}.st .sy{display:inline-block;transform-origin:100% 50%}

@@ -1,0 +1,9 @@
+// node arac/render.mjs <klasör> [ilkKare] [sonKare]  → 2× kareler; hızlı hareket olan karelerde 180° örtücü için 2–4 alt kare (birlestir.py ortalar)
+import { createRequire } from 'node:module'; import { mkdirSync } from 'node:fs'; import path from 'node:path'; import { fileURLToPath, pathToFileURL } from 'node:url';
+const { chromium } = createRequire(import.meta.url)('playwright'), kok = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), FPS = 30, [d, a = 0, b = 2081] = process.argv.slice(2); mkdirSync(d, { recursive: true });
+const br = await chromium.launch(); let i = +a; await Promise.all([0, 1, 2, 3].map(async () => { const p = await br.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 2 });
+  await p.goto(pathToFileURL(path.join(kok, 'index.html')).href + '?render'); await p.waitForFunction(() => window.ready);
+  while (i <= +b) { const k = i++, t = k / FPS;
+    const n = await p.evaluate(([t, dt]) => { const ol = () => new Map([...document.querySelectorAll('#dunya .k,#dunya .ms,#dunya .ur,.b u')].filter(e => e.offsetParent !== null && getComputedStyle(e).visibility === 'visible').map(e => { const r = e.getBoundingClientRect(); return [e, [r.left, r.top, r.right, r.bottom]]; }));
+      seek(t); const x = ol(); seek(t + dt); const y = ol(); let m = 0; x.forEach((r, e) => { const q = y.get(e); if (q) m = Math.max(m, ...r.map((v, j) => Math.abs(v - q[j]))); }); return m > 9 ? 4 : m > 3.5 ? 2 : 1; }, [t, .5 / FPS]);
+    for (let s = 0; s < n; s++) { await p.evaluate(t => seek(t), t + s / n * .5 / FPS); await p.screenshot({ path: `${d}/${String(k).padStart(5, '0')}_${s}.jpg`, type: 'jpeg', quality: 95 }); } } })); await br.close();
