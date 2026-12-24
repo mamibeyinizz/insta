@@ -7,7 +7,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from scipy.signal import sosfilt, bilinear, tf2sos
 
-HERE = Path(__file__).resolve().parent; OUT = HERE.parent.parent / "out/reel-asistan"; MP4 = str(OUT / "reel-asistan.mp4")
+HERE = Path(__file__).resolve().parent; OUT = HERE.parent.parent / "out/reel-asistan"; MP4 = str(OUT / "reel-asistan-v2.mp4")
 W, H, FPS = 270, 480, 30
 raw = subprocess.run(["ffmpeg", "-v", "error", "-i", MP4, "-vf", f"scale={W}:{H}", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True).stdout
 F = np.frombuffer(raw, np.uint8).reshape(-1, H, W, 3)
@@ -22,9 +22,10 @@ def sheet(name, idx, cols):
         x, y = n % cols * (W + 6), n // cols * (H + 6); im.paste(Image.fromarray(F[f]), (x, y)); d.text((x + 6, y + 4), f"{f / FPS:.2f}", "white", font)
     im.save(OUT / name, quality=88)
 six = list(range(0, len(F), 5)); per = 36
-jobs = [(f"kontak-6fps-{i // per + 1}.jpg", six[i:i + per], 9) for i in range(0, len(six), per)]
+jobs = [(f"v2-kontak-6fps-{i // per + 1}.jpg", six[i:i + per], 9) for i in range(0, len(six), per)]
 tr = [[f for f in range(int((c - .5) * FPS), int((c + .5) * FPS) + 1, 3) if 0 <= f < len(F)][:10] for c in CUTS]
-jobs.append(("kontak-gecisler-10fps.jpg", sum(tr, []), 10))
+jobs.append(("v2-kontak-gecisler-10fps.jpg", sum(tr, []), 10))
+jobs.append(("v2-kontak-13-19.5sn-10fps.jpg", list(range(13 * FPS, int(19.5 * FPS) + 1, 3)), 11))
 with ThreadPoolExecutor(4) as ex: list(ex.map(lambda j: sheet(*j), jobs))
 print("kare:", len(F), "sayfa:", [j[0] for j in jobs])
 

@@ -18,10 +18,11 @@ console.log(JSON.stringify(await p.evaluate(() => {
 			const a = box('#phone'); R.telefonAlt = Math.max(R.telefonAlt, a.bottom); R.telefonUst = Math.min(R.telefonUst, a.top); R.sohbetAlt = Math.max(R.sohbetAlt, box('#chat').bottom); R.sagMax = Math.max(R.sagMax, a.right);
 			document.querySelectorAll('.msg,.prod p,.sum p span,#phead,#ok p,.btn').forEach((e) => { if (e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline') R.tasan.add(e.textContent); });
 		}
-		if (vis(q('#wait'))) R.sagMax = Math.max(R.sagMax, box('#wait').right);
+		for (const e of [...document.querySelectorAll('.q')].filter(vis)) for (const c of e.querySelectorAll('text,.chk')) { const x = c.getBoundingClientRect(); if (vis(c) && x.left < 1000 && (f / FPS < 2.32 || f / FPS > 2.72 && f / FPS < 8.4 || f / FPS > 8.8)) R.isaretSag = Math.max(R.isaretSag || 0, x.right); }
+		for (const s of ['#bubble span', '#wait b', '#wait circle']) if (vis(q(s))) { const g = document.createRange(); g.selectNodeContents(q(s)); const w = s.endsWith('circle') ? box(s) : g.getBoundingClientRect(); R.sagMax = Math.max(R.sagMax, w.right); }
 		if (vis(q('#cta'))) R.sagMax = Math.max(R.sagMax, box('#url').right);
 	}
-	for (const s of ['.sum', '.btn', '#ok p', '#url', '#nt', '#lg']) { seek(s === '.sum' || s === '.btn' ? 17.7 : s === '#ok p' ? 19 : 27); const r = box(s); log.push(`${s}: y ${Math.round(r.top)}–${Math.round(r.bottom)}, x ${Math.round(r.left)}–${Math.round(r.right)}`); }
+	for (const s of ['.sum', '.btn', '#ok p', '#url', '#nt', '#lg img', '#phone', 'h1']) { seek(s === '.sum' || s === '.btn' ? 17.7 : s === '#ok p' || s === '#phone' ? 19 : 27); const r = box(s); log.push(`${s}: y ${Math.round(r.top)}–${Math.round(r.bottom)}, x ${Math.round(r.left)}–${Math.round(r.right)} (orta ${((r.left + r.right) / 2).toFixed(1)})`); }
 	const pr = (s) => [...document.querySelectorAll(s)].map((e) => parseInt(e.textContent.match(/(\d+) ₺/)?.[1])); const n = pr('.sum p');
 	return { ...R, fontlar: [...R.fontlar], tasan: [...R.tasan], olculer: log, toplam: `${n[0]}+${n[1]}=${n[0] + n[1]} (ekranda ${n[2]})` };
 }), null, 1)); await b.close();
