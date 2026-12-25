@@ -1,0 +1,5 @@
+// node arac/durum.mjs → aynı kareyi ileri ve rastgele sırayla hesaplayıp karşılaştırır (gizli durum/NaN yakalar)
+import { createRequire } from 'node:module'; import path from 'node:path'; import { fileURLToPath, pathToFileURL } from 'node:url';
+const { chromium } = createRequire(import.meta.url)('playwright'), kok = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
+await p.goto(pathToFileURL(path.join(kok, 'index.html')).href + '?render'); await p.waitForFunction(() => window.ready);
+console.log(await p.evaluate(() => { const al = () => [...document.querySelectorAll('#dunya>*,#basliklar>*')].filter(e => e.style.display !== 'none').map(e => e.outerHTML).join('|'), N = 1230, A = []; for (let i = 0; i < N; i++) { seek(i / 30); A.push(al()); } const f = []; for (let i = 0; i < N; i++) { const k = i * 787 % N; seek(k / 30); if (al() !== A[k]) f.push((k / 30).toFixed(2)); } return f.length ? 'SIRAYA BAĞLI: ' + f.sort((a, b) => a - b).join(' ') : N + ' kare sıradan bağımsız'; })); await b.close();
