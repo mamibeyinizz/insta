@@ -1,0 +1,16 @@
+/* Çalışma klasöründen çalıştırılır (onbellek/, site/, gercek/, font/ orada oluşur). Site erişimi: GET'ler diske önbelleklenir ve kopan bağlantı yeniden denenir; analitik ve form istekleri siteye hiç gitmez */
+import { createRequire } from 'node:module'; import { execFile } from 'node:child_process'; import { createHash } from 'node:crypto'; import { existsSync, mkdirSync, readFileSync, writeFileSync, statSync } from 'node:fs'; import { promisify } from 'node:util';
+export const { chromium } = createRequire('/opt/node22/lib/node_modules/')('playwright');
+const X = promisify(execFile), KOK = 'onbellek'; mkdirSync(KOK, { recursive: true });
+let n = 0; const kuyruk = []; const al = () => n < 3 ? (n++, Promise.resolve()) : new Promise(r => kuyruk.push(r)), birak = () => { const r = kuyruk.shift(); r ? r() : n--; };
+export async function getir(url, post) { const k = `${KOK}/${createHash('md5').update(url + (post || '').replace(/&?(sid|security)=[^&]*/g, '')).digest('hex')}`;
+  if (existsSync(k + '.j')) return { ...JSON.parse(readFileSync(k + '.j')), body: readFileSync(k + '.b') };
+  await al(); try { for (let i = 0; i < 7; i++) { try {
+    const { stdout } = await X('curl', ['-sL', '--compressed', '-m', '16', '-o', k + '.t', '-w', '%{http_code}\t%{content_type}', '-A', 'Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/130 Mobile Safari/537.36', ...(post ? ['-X', 'POST', '-H', 'X-Requested-With: XMLHttpRequest', '-H', 'Content-Type: application/x-www-form-urlencoded; charset=UTF-8', '--data-raw', post] : []), url]);
+    const [s, c] = stdout.split('\t'); if (+s >= 500 || !+s) throw 0; const body = readFileSync(k + '.t'); writeFileSync(k + '.b', body); writeFileSync(k + '.j', JSON.stringify({ status: +s, contentType: c, url })); return { status: +s, contentType: c, body }; } catch (e) { await new Promise(r => setTimeout(r, 400 * (i + 1))); } } } finally { birak(); }
+  console.log('OLMADI', url.slice(0, 140)); return null; }
+export async function sayfa(br, dil = '', o = {}) { const c = await br.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: 'tr-TR', ...o }), p = await c.newPage();
+  await c.route('**/*', async r => { const q = r.request(), u = q.url(); if (!u.startsWith('http')) return r.continue(); if (dil && q.isNavigationRequest() && /lang=tr/.test(u)) return r.fulfill({ status: 204, body: '' });
+    if (q.method() !== 'GET') { const d = q.postData() || ''; if (!/action=qmo_taze_anahtar/.test(d) && !/action=(rma_|rm_)[a-z_]*(menu|urun|kategori|load|get|filter|page|modal|detail|content)/i.test(d)) { console.log('ENGEL', q.method(), u.slice(0, 90), d.slice(0, 120)); return r.fulfill({ status: 200, contentType: 'application/json', body: '{"success":false}' }); } console.log('POST', d.slice(0, 60)); const a = await getir(u, d); return a ? r.fulfill(a) : r.abort(); }
+    const a = await getir(u); return a ? r.fulfill({ status: a.status, contentType: a.contentType, body: a.body, headers: { 'access-control-allow-origin': '*' } }) : r.abort(); });
+  await p.goto('https://test.qrmenuofficial.com/' + (dil ? '?lang=' + dil : ''), { waitUntil: 'domcontentloaded', timeout: 60000 }); return p; }

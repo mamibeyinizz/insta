@@ -1,0 +1,33 @@
+:root{--orman:#0D2B22;--orman2:#173226;--altin:#C9A84C;--krem:#F4F1E8;--uyari:#D63B3B}
+*{margin:0;padding:0;box-sizing:border-box;text-decoration:none}
+html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:Manrope}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;background:var(--orman);color:var(--krem)}
+#stage>*{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#zemin{background:radial-gradient(900px 1000px at 540px 860px,#23493a 0,#173226 46%,#0D2B22 100%)}
+#motif{position:absolute;inset:0}#kare{pointer-events:none}
+#isik{position:absolute;left:-200px;top:-300px;width:1480px;height:1100px;background:radial-gradient(closest-side,#f4f1e81c,#f4f1e800)}
+.k{position:absolute;left:0;top:0;transform-origin:50% 50%;backface-visibility:hidden}
+.a{position:absolute}
+.m{position:absolute;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+img{display:block;width:100%;height:100%}
+/* başlık */
+.b{position:absolute;left:140px;width:800px;top:232px}
+.b p{font-size:76px;line-height:84px;font-weight:800;letter-spacing:-2.4px;color:var(--krem);white-space:nowrap}
+.b u{display:block}.b span{display:block;overflow:hidden;padding:4px 6px 14px 0;margin:-4px 0 -14px}
+/* telefon */
+.tl{border-radius:var(--r);position:absolute;left:0;top:0;width:100%;height:100%}
+.ekran{position:absolute;overflow:hidden;background:#0a0a0a}
+/* ürün kartı: sitenin renkleri */
+.pl{position:absolute;inset:0;background:#111}
+.ft{position:absolute;overflow:hidden;background:#111}.ft img{object-fit:cover}
+.hf{position:absolute;left:0;top:0}
+.hf i{position:absolute;left:0;top:0;font-style:normal;white-space:pre;font-family:"Plus Jakarta Sans";will-change:auto;transform-origin:50% 50%}
+/* adisyon */
+.kagit{position:absolute;inset:0;border-radius:26px 26px 0 0}
+.dis{position:absolute;left:0;right:0;height:20px;background:linear-gradient(135deg,var(--krem) 50%,#0000 50%) 0 0/20px 20px repeat-x,linear-gradient(225deg,var(--krem) 50%,#0000 50%) 0 0/20px 20px repeat-x}
+.kes{position:absolute;border:4px dashed #0D2B2259;border-width:0 0 4px}
+.kesk{position:absolute;border:4px dashed #0D2B2259;border-radius:14px}
+.kir{position:absolute;border:7px solid var(--uyari);border-radius:20px;background:#D63B3B14}
+.rk{font-variant-numeric:tabular-nums}
+/* dil ızgarası */
+.dl{position:absolute;width:200px;height:98px;line-height:98px;text-align:center;font-size:35px;font-weight:600;letter-spacing:-.6px;white-space:nowrap}
