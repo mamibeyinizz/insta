@@ -10,7 +10,7 @@
 node arac/ekran.mjs                       # karekod karelerinin döşediği ekran (telefon/kart görünümü değişince yeniden)
 node arac/denetle.mjs                     # güvenli alan, ≥34 px, üst üste binen yazı
 node arac/render.mjs kare 0 1091          # 2× kareler + alt kare planı
-python3 arac/birlestir.py kare png        # (gözle onaylanan hızlı kareler: 483 492 660 670) önce eksiksizlik denetimi, sonra doğrusal ışıkta bulanıklık
+python3 arac/birlestir.py kare png        # önce eksiksizlik denetimi (gözle onaylanan gerçek hızlı kareler ek argüman), sonra doğrusal ışıkta bulanıklık
 arac/ses.sh miks.wav                      # −14 LUFS; kesme ve hız değişikliği yok
 arac/kodla.sh png miks.wav reel-turist.mp4
 python3 arac/video-denetim.py reel-turist.mp4
@@ -22,7 +22,10 @@ Gerekenler: Playwright + Chromium, ffmpeg, numpy, Pillow, scipy; karekod testi i
 ## Kaynaklar
 
 - **Site** (`arac/yakala/`): test menüsünden yalnız okuma. 390 px genişlik, 6–8× çözünürlük, şeffaf katman. Sipariş, garson, yorum ve form istekleri tarayıcıda engellenir. Alt bilgi alanı hiçbir katmanda yoktur.
-- **Ürün çevirileri:** sitede Adana Kebap yalnız sekiz dilde çevrili (tr, en, de, fr, es, it, ru, ar). Diğer dillerin yalnız adı gösterilir.
+- **Ürün fotoğrafları:** sitedeki özgün dosyalar (`site/tam-{ad}.webp`, 1254–2048 px); küçük resim büyütülmez. Fotoğrafsız ürün kullanılmaz.
+- **Ürün çevirileri:** Fıstıklı Künefe sitede sekiz dilde çevrili. Kart yedisinde döner; Arapça ad sitede yazım hatalı olduğu için kullanılmaz (bkz. aşağı). Diğer dillerin yalnız adı gösterilir.
+- **Kısaltma:** adisyon satırında Almanca börek adlarının parantez öncesi gösterilir.
+- **Açık iş:** sitede Künefe'nin Arapça adı `بالفسق` yazıyor; doğrusu `بالفستق` olmalı. Sitede düzeltilince `veri.py` dil listesine ve `KD` sırasına `ar` eklenebilir.
 - **Ses zamanları:** `arac/kelime.json` ([kelime, başlangıç, bitiş, güven]), `arac/yakala/hizala.py` ile ölçüldü.
 - **Fontlar:** Manrope, Plus Jakarta Sans (sitenin fontu; yalnız harfler yer değiştirirken) ve Noto Sans alt kümeleri. SIL OFL 1.1.
 - **Karekod:** `https://qrmenuofficial.com`.
