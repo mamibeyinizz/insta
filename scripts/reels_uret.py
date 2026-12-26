@@ -6,7 +6,7 @@ import argparse, json, subprocess, tempfile, urllib.request
 from pathlib import Path
 
 KOK = Path(__file__).resolve().parent.parent
-KARI_QURANCOM = {"Alafasy_128kbps": 7, "Husary_128kbps": 6}  # everyayah klasörü -> quran.com recitation id
+KARI_QURANCOM = {"Alafasy_128kbps": 7, "Husary_128kbps": 6, "Minshawy_Murattal_128kbps": 9}  # everyayah klasörü -> quran.com recitation id
 ARA, ON, SON = 0.35, 0.4, 1.8            # ayet arası, baş ve son boşluk (sn)
 ALTIN, BEYAZ, LEYLAK = "&H4FA9D4&", "&HFFFFFF&", "&HFFDCEB&"   # ASS renkleri BGR
 
@@ -92,7 +92,7 @@ def okunus_vurgu(a, ofs_ms):
     return kelime_vurgu(kel, z, ofs_ms, LEYLAK)
 
 
-def ass_uret(ayetler, kullanici, baslik, toplam):
+def ass_uret(ayetler, kullanici, baslik, toplam, kanca="", kapanis=""):
     b = ["[Script Info]", "ScriptType: v4.00+", "PlayResX: 1080", "PlayResY: 1920", "WrapStyle: 0",
          "ScaledBorderAndShadow: yes", "", "[V4+ Styles]",
          "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, "
@@ -108,6 +108,11 @@ def ass_uret(ayetler, kullanici, baslik, toplam):
     for a in ayetler:
         if a.get("okunus"):
             ev(1, a["bas"] + 0.25, a["bit"], "Ok", "{\\pos(540,1085)\\fad(400,250)}" + okunus_vurgu(a, 250))
+    buyuk = "{\\an5\\pos(540,860)\\fs82\\fad(150,250)\\fscx90\\fscy90\\t(0,300,\\fscx100\\fscy100)}"
+    if kanca:
+        ev(3, 0, ayetler[0]["bas"] - 0.1, "Tr", buyuk + ass_kacis(kanca).replace("|", "\\N"))
+    if kapanis:
+        ev(3, ayetler[-1]["bit"] + 0.1, toplam, "Tr", buyuk + ass_kacis(kapanis).replace("|", "\\N"))
     # Meal birden çok ayeti tek cümlede veriyorsa (aynı metin tekrar ediyorsa) tek blok olarak gösterilir
     gruplar = []
     for a in ayetler:
@@ -130,6 +135,8 @@ def main():
     ap.add_argument("--karart", type=float, default=0.0, help="0-1 arası karartma")
     ap.add_argument("--kullanici", default="hergun1ayetogreniyorum")
     ap.add_argument("--cikti")
+    ap.add_argument("--kanca", default="", help="açılış yazısı, | satır sonu")
+    ap.add_argument("--kapanis", default="", help="kapanış sorusu, | satır sonu")
     a = ap.parse_args()
     i0, _, i1 = a.aralik.partition("-"); i0, i1 = int(i0), int(i1 or i0)
     s = f"{a.sure:03d}"
@@ -151,21 +158,24 @@ def main():
             bv = {**bv, "okunus": metin["besmele_okunus"]}
         parcalar.insert(0, ("b", bp, bv, segmentler(1, a.kari)["1:1"]))
         sesler = [bp] + sesler
-    ayetler, t = [], ON
+    on = 2.4 if a.kanca else ON
+    son = 3.2 if a.kapanis else SON
+    ayetler, t = [], on
     for n, p, v, sg in parcalar:
         if len(sg) != len(v["arapca"].split()):
             raise SystemExit(f"{n}. kayıt kelime sayısı segmentle uyuşmuyor ({len(sg)} / {len(v['arapca'].split())})")
         d = sure_s(p)
         ayetler.append({**v, "ayet": n, "seg": sg, "bas": t, "bit": t + d + ARA})
         t += d + ARA
-    toplam = t + SON
-    ayetler[-1]["bit"] = toplam - 0.6
+    toplam = t + son
+    if not a.kapanis:
+        ayetler[-1]["bit"] = toplam - 0.6
 
     ara = f" {i0}-{i1}" if i1 > i0 else f" {i0}"
     baslik = f"{metin['sure_adi']} Suresi ·{ara}. ayet" + ("ler" if i1 > i0 else "")
     cikti = Path(a.cikti or KOK / f"cikti/{s}_{i0:03d}-{i1:03d}.mp4")
     ass = cikti.with_suffix(".ass"); cikti.parent.mkdir(exist_ok=True)
-    ass.write_text(ass_uret(ayetler, a.kullanici, baslik, toplam), encoding="utf-8")
+    ass.write_text(ass_uret(ayetler, a.kullanici, baslik, toplam, a.kanca, a.kapanis), encoding="utf-8")
 
     tmp = Path(tempfile.mkdtemp(prefix="reels_"))
     (tmp / "ar.json").write_text(json.dumps([{"id": x["ayet"], "kelimeler": x["arapca"].split()} for x in ayetler],
@@ -181,7 +191,7 @@ def main():
             katman.append((tmp / f"{x['ayet']}_k{i}.png", x["bas"] + s0 / 1000, min(g1, x["bit"]), 0.1))
     n = len(sesler)
     af = "".join(f"[{k+1}:a]aformat=sample_rates=44100:channel_layouts=stereo,apad=pad_dur={ARA}[a{k}];" for k in range(n))
-    af += "".join(f"[a{k}]" for k in range(n)) + f"concat=n={n}:v=0:a=1,adelay={int(ON*1000)}:all=1,apad=pad_dur={SON},afade=t=out:st={toplam-0.8:.2f}:d=0.8[a];"
+    af += "".join(f"[a{k}]" for k in range(n)) + f"concat=n={n}:v=0:a=1,adelay={int(on*1000)}:all=1,apad=pad_dur={son},afade=t=out:st={toplam-0.8:.2f}:d=0.8[a];"
     kar = f",colorchannelmixer=rr={1-a.karart}:gg={1-a.karart}:bb={1-a.karart}" if a.karart > 0 else ""
     vf = (f"[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1{kar},"
           f"subtitles='{ass}':fontsdir='{KOK / 'fontlar'}'[v0];")
@@ -190,7 +200,7 @@ def main():
         d = t1 - t0
         vf += (f"[{ilk+k}:v]format=rgba,fade=t=in:d={fd}:alpha=1,fade=t=out:st={max(d-fd,0):.3f}:d={fd}:alpha=1,"
                f"setpts=PTS+{t0:.3f}/TB[l{k}];[v{k}][l{k}]overlay=x=0:y=410:eof_action=pass[v{k+1}];")
-    vf += f"[v{len(katman)}]fade=t=in:d=0.5,fade=t=out:st={toplam-0.8:.2f}:d=0.8[v]"
+    vf += f"[v{len(katman)}]fade=t=in:d={0.01 if a.kanca else 0.5},fade=t=out:st={toplam-0.8:.2f}:d=0.8[v]"
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-stream_loop", "-1", "-i", a.arkaplan]
     for p in sesler: cmd += ["-i", str(p)]
     for png, t0, t1, _ in katman: cmd += ["-loop", "1", "-framerate", "30", "-t", f"{t1-t0:.3f}", "-i", str(png)]

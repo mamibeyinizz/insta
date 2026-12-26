@@ -5,7 +5,7 @@ Kullanım: python3 scripts/arkaplan_uret.py [sis|marka|hepsi] [--sure 30]
 import argparse, math, subprocess, tempfile
 from pathlib import Path
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 KOK = Path(__file__).resolve().parent.parent
 W, H, FPS = 1080, 1920, 30
@@ -87,15 +87,44 @@ def marka(sure, tmp):
            "-filter_complex", fc, *cikis(sure), str(KOK / "arkaplan/marka.mp4"))
 
 
+def nur(sure, tmp):
+    """Koyu turkuaz zeminde yükselen altın ışık taneleri (kesintisiz döngü, sure = döngü)."""
+    rng = np.random.default_rng(5)
+    yy = np.linspace(0, 1, H)[:, None, None]
+    zemin = Image.fromarray((np.array([2, 14, 24]) * (1 - yy) + np.array([8, 62, 74]) * yy
+                             + np.zeros((H, W, 3))).astype(np.uint8))
+    taneler = [(rng.uniform(0, W), rng.uniform(0, H), rng.uniform(3, 11), int(rng.integers(1, 3)),
+                rng.uniform(0, 6.28)) for _ in range(110)]
+    p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
+                          "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", *cikis(sure),
+                          str(KOK / "arkaplan/nur.mp4")], stdin=subprocess.PIPE)
+    for k in range(sure * FPS):
+        f = k / (sure * FPS)
+        isik = Image.new("RGB", (W // 2, H // 2))
+        d = ImageDraw.Draw(isik)
+        for x, y, r, tur, faz in taneler:
+            cy = (y - f * H * tur) % H
+            cx = x + 30 * math.sin(2 * math.pi * f * tur + faz)
+            a = 0.45 + 0.35 * math.sin(2 * math.pi * f * 3 + faz)
+            d.ellipse([(cx - r) / 2, (cy - r) / 2, (cx + r) / 2, (cy + r) / 2],
+                      fill=(int(230 * a), int(190 * a), int(100 * a)))
+        isik = isik.filter(ImageFilter.GaussianBlur(3)).resize((W, H), Image.BILINEAR)
+        p.stdin.write(ImageChops.screen(zemin, isik).tobytes())
+    p.stdin.close()
+    if p.wait():
+        raise SystemExit("ffmpeg hatası")
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("tur", nargs="?", default="hepsi", choices=["sis", "mor", "gece", "sabah", "gumus", "bordo", "marka", "hepsi"])
+    ap.add_argument("tur", nargs="?", default="hepsi", choices=["sis", "mor", "gece", "sabah", "gumus", "bordo", "nur", "marka", "hepsi"])
     ap.add_argument("--sure", type=int, default=30, help="döngü süresi (sn)")
     a = ap.parse_args()
     (KOK / "arkaplan").mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
         if a.tur in ("sis", "hepsi"): sis(a.sure, tmp)
         if a.tur in ("mor", "hepsi"): sis(a.sure, tmp, mor=True)
+        if a.tur == "nur": nur(12, tmp)
         if a.tur == "bordo":
             # bordo-gül: Kevser (bolluk, Havz-ı Kevser); önceki paletlerden farklı sıcak-koyu ton
             sis(a.sure, tmp, palet=[(30, 6, 8), (92, 18, 22), (172, 52, 52), (236, 132, 118)], cikti="arkaplan/bordo.mp4")
