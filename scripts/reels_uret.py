@@ -2,7 +2,7 @@
 """Ayet Reels üretici: 1080x1920, kâri sesi + kelime senkronlu Arapça + Türkçe meal.
 Kullanım: python3 scripts/reels_uret.py 1 1-7 [--arkaplan arkaplan/sis_mor.mp4] [--karart 0]
 Gerekli: metin/<sss>.json, ffmpeg (libass). Ses yoksa ses_indir.sh ile iner."""
-import argparse, json, subprocess, tempfile, urllib.request
+import argparse, json, re, subprocess, tempfile, urllib.request
 from pathlib import Path
 
 KOK = Path(__file__).resolve().parent.parent
@@ -18,6 +18,20 @@ def ts(t):
 def sure_s(p):
     return float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration",
                                           "-of", "csv=p=0", str(p)]))
+
+
+def sessizlik_kirp(p, pay=0.08):
+    """(baş, bitiş) sn: dosyanın baş/son sessizliği (-40 dB) atılmış aralığı; iki uçta pay kadar boşluk kalır."""
+    d = sure_s(p)
+    log = subprocess.run(["ffmpeg", "-i", str(p), "-af", "silencedetect=n=-40dB:d=0.1", "-f", "null", "-"],
+                         capture_output=True, text=True).stderr
+    bas = [float(x) for x in re.findall(r"silence_start: (-?[\d.]+)", log)]
+    bit = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", log)]
+    t0 = max(bit[0] - pay, 0) if bas and bit and bas[0] <= 0.05 else 0
+    t1 = d
+    if bas and (len(bit) < len(bas) or bit[-1] >= d - 0.05):
+        t1 = min(bas[-1] + pay, d)
+    return t0, t1
 
 
 def segmentler(sure, kari):
@@ -135,6 +149,7 @@ def main():
     ap.add_argument("--karart", type=float, default=0.0, help="0-1 arası karartma")
     ap.add_argument("--kullanici", default="hergun1ayetogreniyorum")
     ap.add_argument("--cikti")
+    ap.add_argument("--ara", type=float, help="verilirse ses sessizlikleri kırpılır, ayet arası bu kadar (sn)")
     ap.add_argument("--kanca", default="", help="açılış yazısı, | satır sonu")
     ap.add_argument("--kapanis", default="", help="kapanış sorusu, | satır sonu")
     a = ap.parse_args()
@@ -160,13 +175,20 @@ def main():
         sesler = [bp] + sesler
     on = 2.4 if a.kanca else ON
     son = 3.2 if a.kapanis else SON
-    ayetler, t = [], on
+    ayetler, kirplar, t = [], [], on
     for n, p, v, sg in parcalar:
         if len(sg) != len(v["arapca"].split()):
             raise SystemExit(f"{n}. kayıt kelime sayısı segmentle uyuşmuyor ({len(sg)} / {len(v['arapca'].split())})")
-        d = sure_s(p)
-        ayetler.append({**v, "ayet": n, "seg": sg, "bas": t, "bit": t + d + ARA})
-        t += d + ARA
+        if a.ara is None:
+            kirp, ara = (0, sure_s(p)), ARA
+        else:
+            kirp, ara = sessizlik_kirp(p), a.ara
+        kirplar.append(kirp)
+        d = kirp[1] - kirp[0]
+        ms = kirp[0] * 1000
+        sg = [[x[0], x[1], max(x[2] - ms, 0), min(max(x[3] - ms, 0), d * 1000)] for x in sg]
+        ayetler.append({**v, "ayet": n, "seg": sg, "bas": t, "bit": t + d + ara})
+        t += d + ara
     toplam = t + son
     if not a.kapanis:
         ayetler[-1]["bit"] = toplam - 0.6
@@ -190,7 +212,9 @@ def main():
             g1 = x["bas"] + (x["seg"][i + 1][2] if i + 1 < len(x["seg"]) else x["seg"][i][3]) / 1000
             katman.append((tmp / f"{x['ayet']}_k{i}.png", x["bas"] + s0 / 1000, min(g1, x["bit"]), 0.1))
     n = len(sesler)
-    af = "".join(f"[{k+1}:a]aformat=sample_rates=44100:channel_layouts=stereo,apad=pad_dur={ARA}[a{k}];" for k in range(n))
+    af = "".join(f"[{k+1}:a]atrim={kirplar[k][0]:.3f}:{kirplar[k][1]:.3f},asetpts=PTS-STARTPTS,"
+                 f"aformat=sample_rates=44100:channel_layouts=stereo,apad=pad_dur={ARA if a.ara is None else a.ara}[a{k}];"
+                 for k in range(n))
     af += "".join(f"[a{k}]" for k in range(n)) + f"concat=n={n}:v=0:a=1,adelay={int(on*1000)}:all=1,apad=pad_dur={son},afade=t=out:st={toplam-0.8:.2f}:d=0.8[a];"
     kar = f",colorchannelmixer=rr={1-a.karart}:gg={1-a.karart}:bb={1-a.karart}" if a.karart > 0 else ""
     vf = (f"[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1{kar},"
