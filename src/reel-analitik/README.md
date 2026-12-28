@@ -5,7 +5,7 @@
 - `index.html` + `sahne.js`: karenin tamamı `seek(t)` ile zamandan hesaplanır. Dosyayı tarayıcıda açmak canlı önizleme verir (sessiz).
 - `veri.js`: ekrandaki sayılar ve `ses.mp3`'teki kelimelere göre sahne zamanları. Müzik/efekt zamanları da buradan okunur.
 - 4.280 / 1.146 seslendirmeden gelir (ilk brief 681 / 126 idi).
-- Hangi masaların sessiz olduğu temsilîdir; yalnız Bahçe 6 = 335 ve Masa 2 = 101 verilidir, diğer okutulan dört masaya sayı yazılmaz.
+- Sessiz masalar Bahçe 3, Masa 9, Masa 4. Yalnız Bahçe 6 = 642 ve Masa 2 = 518 sayılıdır, diğer okutulan 11 masaya sayı yazılmaz.
 - `varlik/ses-ham.mp3`: özgün kayıt. `varlik/ses.mp3`: `arac/ses.py` çıktısı.
 - Fotoğraflar test menüsünün herkese açık sayfasından.
 

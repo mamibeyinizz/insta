@@ -7,9 +7,9 @@ const Z={M12:3.6,M23:9.7,M34:15.8,M45:21.4,M56:27.2,SURE:34.5,
  yaz:22.95,yazs:23.7,bul:24.1,kay:24.7,
  tahmin:28.25,veri:29.7,mesaj:31.25};
 const SAYAC=[4280,1146];
-const URUN=[['Kayseri Mantısı',45,'kayseri-mantisi'],['Adana Kebap',28,'adana-kebap'],['Serpme Kahvaltı|1 Kişilik',17,'serpme-kahvalti']];
-/* 16 masa: 0 = bu ay okutulmadı (10 masa), 1 = okutuldu (brief'te sayısı yok, sayı yazılmaz), >1 = okutma sayısı */
-const MASA=[['Bahçe 1',0],['Masa 1',1],['Bahçe 6',335],['Masa 7',0],['Masa 2',101],['Bahçe 3',0],['Masa 9',0],['Masa 5',1],['Masa 6',0],['Bahçe 4',0],['Masa 8',1],['Bahçe 2',0],['Bahçe 5',0],['Masa 3',1],['Masa 10',0],['Masa 4',0]];
-const ARAMA=[['vegan burger',9],['glütensiz makarna',2],['mercimek çorbası',1]];
+const URUN=[['Kayseri Mantısı',312,'kayseri-mantisi'],['Adana Kebap',268,'adana-kebap'],['Serpme Kahvaltı|1 Kişilik',195,'serpme-kahvalti']];
+/* 16 masa: 0 = bu ay okutulmadı (3 masa), 1 = okutuldu (sayısı verilmedi, yazılmaz), >1 = okutma sayısı */
+const MASA=[['Bahçe 1',1],['Masa 1',1],['Bahçe 6',642],['Masa 7',1],['Masa 2',518],['Bahçe 3',0],['Masa 9',0],['Masa 5',1],['Masa 6',1],['Bahçe 4',1],['Masa 8',1],['Bahçe 2',1],['Bahçe 5',1],['Masa 3',1],['Masa 10',1],['Masa 4',0]];
+const ARAMA=[['vegan burger',47],['glütensiz makarna',31],['mercimek çorbası',18]];
 /* WordPress dashicons glifleri (GPL) */
 const IK={"visibility": "M18.3 9.5Q16.7 7.2 14.2 6.1Q11.6 5 8.9 5.3Q6.2 5.5 3.9 7.2Q2.2 8.5 0.9 10.6Q1.1 11 1.7 11.8Q3.3 14.1 5.8 15.2Q8.2 16.2 10.9 16Q13.6 15.8 15.9 14.2Q17.5 13 18.3 11.8Q18.4 11.6 18.7 11.2Q18.9 10.8 19.1 10.6L18.8 10.2Q18.5 9.7 18.3 9.5ZM10.1 7.2Q10.5 6.8 11 6.8Q11.5 6.8 11.9 7.2Q12.3 7.6 12.3 8.1Q12.3 8.6 11.9 9Q11.5 9.4 11 9.4Q10.5 9.4 10.1 9Q9.7 8.6 9.7 8.1Q9.7 7.6 10.1 7.2ZM10 14.9Q7.7 14.9 5.6 13.8Q3.6 12.7 2.3 10.7Q4.1 8.1 7 7.2Q6 8.4 6 9.9Q6 11 6.5 11.9Q7 12.9 7.9 13.4Q8.9 14 10 14Q11.1 14 12 13.5Q13 13 13.5 12.1Q14.1 11.1 14.1 10V9.9Q14.1 9.1 13.8 8.4Q13.5 7.7 13 7.2Q15.9 8.1 17.7 10.7Q16.4 12.7 14.4 13.8Q12.3 14.9 10 14.9Z", "search": "M12.1 4.2Q13.5 5.6 13.7 7.5Q13.9 9.5 12.9 11.1L13.2 11.4Q13.6 11.6 14 12L14.7 12.4Q15.3 12.9 15.6 13.2Q16.1 13.7 16.5 14.2Q16.8 14.7 17.1 15.3Q17.3 15.8 17.2 16.3Q17.2 16.8 16.9 17.1Q16.6 17.4 16.1 17.4Q15.6 17.5 15.1 17.2Q14.6 17 14 16.7Q13.5 16.3 13 15.8Q12.7 15.5 12.3 14.9L11.2 13.4Q11 13.1 10.8 12.9Q9.2 13.8 7.4 13.5Q5.7 13.2 4.4 12Q3.3 10.9 2.9 9.5Q2.6 8 2.9 6.6Q3.3 5.2 4.4 4.2Q5.4 3.1 6.8 2.8Q8.2 2.4 9.7 2.8Q11.1 3.1 12.1 4.2ZM10.7 10.5Q11.8 9.5 11.8 8.1Q11.8 6.6 10.7 5.6Q9.7 4.6 8.2 4.6Q6.8 4.6 5.8 5.6Q4.8 6.6 4.8 8.1Q4.8 9.5 5.8 10.5Q6.8 11.6 8.2 11.6Q9.7 11.6 10.7 10.5Z"};
