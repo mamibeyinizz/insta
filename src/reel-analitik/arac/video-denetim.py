@@ -18,5 +18,5 @@ print(f"en uzun donuk an: {en / 30:.2f} sn (t={ba / 30:.2f})")
 dolu = np.array([(np.abs(k[60:] - np.median(k[60:])) > 45).mean() for k in ic])      # zeminden ayrışan piksel oranı
 son = int(27.2 * 30); i = dolu[:son].argmin(); print(f"en boş kare (0-27,2): %{dolu[i] * 100:.1f} dolu, t={i / 30:.2f}"); i = son + dolu[son:].argmin(); print(f"en boş kare (27,2-son): %{dolu[i] * 100:.1f} dolu, t={i / 30:.2f}")
 SR = 8000; a, b = (np.frombuffer(sh("ffmpeg", "-v", "error", "-i", f, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"), "f4") for f in (mp4, ses))
-for t in (0, 11, 27):
+for t in (1, 11, 22):
     q = b[t * SR:(t + 5) * SR]; p = a[t * SR - 800:(t + 5) * SR + 800]; print(f"ses kayması t={t}: {(correlate(p, q, 'valid').argmax() - 800) / SR * 1000:.1f} ms")
