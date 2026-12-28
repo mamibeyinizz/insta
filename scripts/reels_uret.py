@@ -150,6 +150,7 @@ def main():
     ap.add_argument("--kullanici", default="hergun1ayetogreniyorum")
     ap.add_argument("--cikti")
     ap.add_argument("--ara", type=float, help="verilirse ses sessizlikleri kırpılır, ayet arası bu kadar (sn)")
+    ap.add_argument("--kanca-sn", type=float, default=2.4); ap.add_argument("--kapanis-sn", type=float, default=3.2)
     ap.add_argument("--kanca", default="", help="açılış yazısı, | satır sonu")
     ap.add_argument("--kapanis", default="", help="kapanış sorusu, | satır sonu")
     a = ap.parse_args()
@@ -173,8 +174,8 @@ def main():
             bv = {**bv, "okunus": metin["besmele_okunus"]}
         parcalar.insert(0, ("b", bp, bv, segmentler(1, a.kari)["1:1"]))
         sesler = [bp] + sesler
-    on = 2.4 if a.kanca else ON
-    son = 3.2 if a.kapanis else SON
+    on = a.kanca_sn if a.kanca else ON
+    son = a.kapanis_sn if a.kapanis else SON
     ayetler, kirplar, aralar, girdiler, t = [], [], [], [], on
     for n, p, v, sg in parcalar:
         if len(sg) != len(v["arapca"].split()):
