@@ -175,7 +175,7 @@ def main():
         sesler = [bp] + sesler
     on = 2.4 if a.kanca else ON
     son = 3.2 if a.kapanis else SON
-    ayetler, kirplar, t = [], [], on
+    ayetler, kirplar, aralar, girdiler, t = [], [], [], [], on
     for n, p, v, sg in parcalar:
         if len(sg) != len(v["arapca"].split()):
             raise SystemExit(f"{n}. kayıt kelime sayısı segmentle uyuşmuyor ({len(sg)} / {len(v['arapca'].split())})")
@@ -183,12 +183,22 @@ def main():
             kirp, ara = (0, sure_s(p)), ARA
         else:
             kirp, ara = sessizlik_kirp(p), a.ara
-        kirplar.append(kirp)
-        d = kirp[1] - kirp[0]
-        ms = kirp[0] * 1000
-        sg = [[x[0], x[1], max(x[2] - ms, 0), min(max(x[3] - ms, 0), d * 1000)] for x in sg]
-        ayetler.append({**v, "ayet": n, "seg": sg, "bas": t, "bit": t + d + ara})
-        t += d + ara
+        # "parcalar" varsa uzun ayet cümle cümle gösterilir; ses kelime sınırlarından bölünür
+        bolum = v.get("parcalar") or [{"kelime": len(sg)}]
+        if sum(b["kelime"] for b in bolum) != len(sg):
+            raise SystemExit(f"{n}. ayet: parçaların kelime toplamı {len(sg)} değil")
+        kel, i = v["arapca"].split(), 0
+        for j, b in enumerate(bolum):
+            k = b["kelime"]; son_parca = i + k == len(sg)
+            t0 = kirp[0] if i == 0 else sg[i][2] / 1000
+            t1 = kirp[1] if son_parca else sg[i + k][2] / 1000
+            d, ms, bosluk = t1 - t0, t0 * 1000, ara if son_parca else 0
+            alt = [[x[0], x[1], max(x[2] - ms, 0), min(max(x[3] - ms, 0), d * 1000)] for x in sg[i:i + k]]
+            ayetler.append({**v, **b, "ayet": f"{n}_{j}", "arapca": " ".join(kel[i:i + k]), "seg": alt,
+                            "bas": t, "bit": t + d + bosluk})
+            kirplar.append((t0, t1)); aralar.append(bosluk); girdiler.append(p)
+            t += d + bosluk; i += k
+    sesler = girdiler
     toplam = t + son
     if not a.kapanis:
         ayetler[-1]["bit"] = toplam - 0.6
@@ -213,7 +223,7 @@ def main():
             katman.append((tmp / f"{x['ayet']}_k{i}.png", x["bas"] + s0 / 1000, min(g1, x["bit"]), 0.1))
     n = len(sesler)
     af = "".join(f"[{k+1}:a]atrim={kirplar[k][0]:.3f}:{kirplar[k][1]:.3f},asetpts=PTS-STARTPTS,"
-                 f"aformat=sample_rates=44100:channel_layouts=stereo,apad=pad_dur={ARA if a.ara is None else a.ara}[a{k}];"
+                 f"aformat=sample_rates=44100:channel_layouts=stereo,apad=pad_dur={aralar[k]:.3f}[a{k}];"
                  for k in range(n))
     af += "".join(f"[a{k}]" for k in range(n)) + f"concat=n={n}:v=0:a=1,adelay={int(on*1000)}:all=1,apad=pad_dur={son},afade=t=out:st={toplam-0.8:.2f}:d=0.8[a];"
     kar = f",colorchannelmixer=rr={1-a.karart}:gg={1-a.karart}:bb={1-a.karart}" if a.karart > 0 else ""

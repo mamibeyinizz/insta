@@ -114,7 +114,29 @@
       "ayet": 18,
       "arapca": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱتَّقُوا۟ ٱللَّهَ وَلْتَنظُرْ نَفْسٌ مَّا قَدَّمَتْ لِغَدٍ وَٱتَّقُوا۟ ٱللَّهَ إِنَّ ٱللَّهَ خَبِيرٌۢ بِمَا تَعْمَلُونَ",
       "okunus": "Ya eyyuhellezine amenuttekullahe vel tenzur nefsun ma kaddemet li gad, vettekullah, innallahe habirun bi ma ta'melun",
-      "meal": "Ey inananlar! Allah'tan sakının; herkes yarına ne hazırladığına baksın; Allah'tan sakının, çünkü Allah işlediklerinizden haberdardır."
+      "meal": "Ey inananlar! Allah'tan sakının; herkes yarına ne hazırladığına baksın; Allah'tan sakının, çünkü Allah işlediklerinizden haberdardır.",
+      "parcalar": [
+        {
+          "kelime": 5,
+          "okunus": "Ya eyyuhellezine amenuttekullahe",
+          "meal": "Ey inananlar! Allah'tan sakının;"
+        },
+        {
+          "kelime": 5,
+          "okunus": "vel tenzur nefsun ma kaddemet li gad,",
+          "meal": "herkes yarına ne hazırladığına baksın;"
+        },
+        {
+          "kelime": 2,
+          "okunus": "vettekullah,",
+          "meal": "Allah'tan sakının,"
+        },
+        {
+          "kelime": 5,
+          "okunus": "innallahe habirun bi ma ta'melun",
+          "meal": "çünkü Allah işlediklerinizden haberdardır."
+        }
+      ]
     },
     {
       "ayet": 19,
