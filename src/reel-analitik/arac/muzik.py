@@ -49,9 +49,9 @@ def tikla(t0, t1, n):                                                           
 tikla(Z["n681"], Z["n681s"], 16); tikla(Z["n126"], Z["n126s"], 12); tik(Z["n681s"], 86, .18, 14); tik(Z["n126s"], 90, .18, 14)
 for i in range(3): pat(Z["M23"] + .42 + i * .16, .32)
 tik(Z["manti"], 81, .16, 14); tik(Z["adana"], 78, .16, 14); tik(Z["masa"] + .3, 86, .16, 14); tik(Z["masa"] + .5, 81, .14, 14)
-for i in range(10): tik(Z["hic"] + i * .045, 64 - i, .1, 26, .3 * (-1) ** i)   # on masa sönerken alçalan tıklar
+for i, d in enumerate((.09, .225, .27)): tik(Z["hic"] + d, 64 - 4 * i, .1, 26, .3 * (-1) ** i)   # üç masa sönerken alçalan tıklar (son ikisi aynı anda söndüğü için 45 ms arayla)
 tikla(Z["yaz"], Z["yazs"], 12); tik(Z["bul"], 57, .3, 7); tik(Z["bul"], 58, .18, 7)
-for i, d in enumerate((.36, .85, 1.25)): pat(Z["kay"] + d, .36); tik(Z["kay"] + d, 81 - 3 * i, .12, 16)
+for i, d in enumerate((.22, .34, .46)): pat(Z["yazs"] + d, .36); tik(Z["yazs"] + d, 81 - 3 * i, .12, 16)
 tik(Z["veri"], 81, .16, 14)
 for d in (.1, .18): tik(Z["mesaj"] + d, 86 if d < .15 else 90, .2, 14)
 fx = yan(fx, .22)
@@ -62,7 +62,7 @@ def lufs(x):
         sf.write(f.name, x.T, SR, subtype="FLOAT"); o = subprocess.run(["ffmpeg", "-hide_banner", "-i", f.name, "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True).stderr.split("Summary:")[1]
     return float(re.search(r"I:\s*(-?[\d.]+)", o)[1]), float(re.search(r"Peak:\s*(-?[\d.]+)", o)[1])
 db = lambda x: 10 ** (x / 20)
-V = np.stack([ses, ses]); V *= db(-14.6 - lufs(V)[0]); fon *= db(-27 - lufs(fon)[0]); fx *= db(-31 - lufs(fx)[0])
+V = np.stack([ses, ses]); V *= db(-14.6 - lufs(V)[0]); fon *= db(-27 - lufs(fon)[0]); fx *= db(-3.9)
 z = np.sqrt(sosfiltfilt(butter(2, 5, fs=SR, output="sos"), V[0] ** 2).clip(0)); kis = 1 - .42 * np.clip(z / db(-24), 0, 1)       # konuşurken fon iner
 dip = sosfiltfilt(butter(1, [900, 3500], "band", fs=SR, output="sos"), fon, axis=1); fon = (fon - .35 * dip) * kis                 # konuşma bandı açık kalır
 def sinir(x, tepe):                                                             # 4× örneklemeli yumuşak tepe sınırlayıcı
