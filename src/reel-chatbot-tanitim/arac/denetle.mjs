@@ -2,7 +2,7 @@
 import { createRequire } from 'node:module'; import path from 'node:path'; import { fileURLToPath, pathToFileURL } from 'node:url';
 const { chromium } = createRequire(import.meta.url)('playwright'), kok = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1080, height: 1920 } }); let kotu = 0;
-await p.goto(pathToFileURL(path.join(kok, 'index.html')).href + '?render'); await p.waitForFunction(() => window.ready);
+await p.goto(pathToFileURL(path.join(kok, 'index.html')).href + '?render'+(process.env.G?'&g':'')); await p.waitForFunction(() => window.ready);
 for (const t of process.argv.slice(2).map(Number)) {
   const r = await p.evaluate(t => { seek(t); const o = [], w = document.createTreeWalker(document.getElementById('stage'), 4);
     while (w.nextNode()) { const n = w.currentNode; if (!n.textContent.trim()) continue; const e = n.parentElement, c = getComputedStyle(e);

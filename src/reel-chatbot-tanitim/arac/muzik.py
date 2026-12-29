@@ -62,6 +62,10 @@ daktilo(32.34, 5, .055); tik(32.95, 84, .18, 16)
 for k, t in enumerate((33.4, 34.08, 34.76)): tik(t, 79 + 4 * k, .18, 14)
 pat(35.95, .4)
 for t in (37.68, 38.92): tik(t, 86, .2, 14); tik(t + .08, 90, .2, 14)
+import os
+if os.environ.get("G"):                                                           # deneme sürümünün ek geçiş sesleri
+    for t, m in ((6.9, 76), (9.5, 84), (11.7, 81), (13.9, 72), (16.95, 90), (17.25, 93), (18.34, 86), (28.2, 74), (31.95, 67), (37.0, 83), (38.75, 91)): tik(t, m, .11, 24)
+    savur(21.95, .6, .2); daktilo(20.64, 8, .07); tik(18.92, 96, .14, 10)
 fx = yan(fx, .22)
 ses = np.zeros(N); raw = subprocess.run(["ffmpeg", "-v", "error", "-i", sys.argv[1], "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout
 v = np.frombuffer(raw, "f4")
