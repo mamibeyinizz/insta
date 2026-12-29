@@ -41,15 +41,17 @@ def savur(t, d=.62, g=.5, yon=1):                                               
 def tik(t, m=84, g=.16, s=30, pan=0): q = T(.3); add(fx, (np.sin(2 * np.pi * hz(m) * q) + .25 * np.sin(4 * np.pi * hz(m) * q)) * np.exp(-q * s) * np.minimum(1, q * 500), t, pan, g)
 def pat(t, g=.4): q = T(.22); add(fx, np.sin(2 * np.pi * (85 * q + 2.5 * (1 - np.exp(-q * 45)))) * np.exp(-q * 20), t, 0, g)
 for k, t in enumerate((5.72, 10.34, 13.38, 16.2, 19.62, 22.28, 24.95, 28.02, 31.68, 35.52)): savur(t, .62, .34, 1 if k % 2 else -1)
-for k, t in enumerate((0., .72, 1.44)): tik(t + .04, 74 + 2 * k, .14, 16)          # ışık masadan masaya
-for k, t in enumerate((3.5, 3.62, 3.78, 3.86, 3.94, 4.02, 4.1, 4.18, 4.26)): tik(t + .3, 72 + (0, 2, 4, 7, 9, 12, 14, 16, 19)[k], .13, 18, (k % 3 - 1) * .5)   # pencereler
+for k, t in enumerate((.04, .18, .32)): tik(t, 76 + 3 * k, .15, 22, k - 1)        # açılış: üç soru
+for k, t in enumerate((.5, .72, .94)): tik(t, 86, .05, 40, k - 1)                   # "Yazıyor..."
+savur(1.98, .5, .22)                                                                # başlık değişimi
+for m, pan in ((74, -.5), (78, 0), (81, .5)): tik(2.32, m, .16, 14, pan)            # üç yanıt aynı anda
 def daktilo(t, n, ad):
     for i in range(n): q = T(.04); add(fx, F(rng.standard_normal(len(q)), [1500, 5000], "band") * np.exp(-q * 140), t + i * ad, .15 * (-1) ** i, .28)
 def gonder(t): tik(t, 79, .16, 24); tik(t + .07, 86, .16, 20)
 for t in (6.02, 8.22, 10.88, 18.42, 20.32, 25.32): tik(t, 79, .15, 30)              # gelen/giden balon
 for t in (6.44, 8.88, 11.74, 13.8, 16.4, 21.22, 25.57, 32.1): tik(t, 74, .16, 26)
 for t in (6.82, 14.2, 14.9): pat(t)                                                  # ürün kartları
-tik(7.7, 88, .16, 16); tik(9.4, 83, .14, 16); tik(17.24, 84, .16, 14)
+tik(9.4, 83, .14, 16); tik(17.24, 84, .16, 14)
 daktilo(17.62, 11, .045); gonder(18.3); tik(18.86, 81, .2, 12); tik(18.94, 88, .2, 12)
 pat(20.58, .7); tik(20.58, 57, .34, 7); tik(20.58, 58, .2, 7)                        # Tükendi
 for t in (22.86, 23.42):                                                             # çağrı zili

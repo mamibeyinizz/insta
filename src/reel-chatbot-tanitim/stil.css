@@ -12,6 +12,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:Man
 svg.i{display:block;width:100%;height:100%;flex:none}
 .b{position:absolute;left:140px;width:800px;top:270px;height:130px;font-size:80px;line-height:104px;font-weight:800;letter-spacing:-2.8px;color:var(--krem);white-space:nowrap}
 .b span{display:inline-block;overflow:hidden;padding:6px 4px 14px 0;margin-right:16px}.b u{display:block}
+.b.iki{line-height:20px}.b.iki u{line-height:90px}
 .kart{background:#fff;color:var(--ink);border-radius:44px;overflow:hidden;box-shadow:0 50px 100px #04140e80,0 10px 24px #04140e4d}
 /* ── sohbet penceresi: chatbot.css'in düzeni, okunur ölçekte ── */
 .pn{--ana:#173226;--ust:#fff;--user:#ccd2cf;position:absolute;left:0;top:0;transform-origin:0 0;background:var(--krem);color:var(--ink);overflow:hidden}
@@ -46,13 +47,11 @@ svg.i{display:block;width:100%;height:100%;flex:none}
 .oz .t{display:flex;justify-content:space-between;border-top:3px solid var(--line);margin-top:10px;padding-top:12px;font-size:64px;line-height:80px;font-weight:800;letter-spacing:-2px}
 .oz .n{font-size:42px;line-height:56px;font-weight:600}
 /* masa */
-.ms .y{position:absolute;inset:0;border-radius:36px;overflow:hidden;box-shadow:0 26px 50px #04140e73;backface-visibility:hidden}
-.ms .on{background:var(--krem);color:var(--ink);display:grid;place-items:center;font-size:54px;font-weight:800;letter-spacing:-1.6px}
-.ms .ar{background:var(--krem)}
-.ms .ar header{height:92px;background:var(--orman2);color:#fff;display:flex;align-items:center;gap:12px;padding:0 18px;font-size:42px;font-weight:800;letter-spacing:-1.2px;white-space:nowrap}
-.ms .ar header i{width:58px;height:58px;color:var(--altin)}
-.ms .m{position:absolute;height:58px;border-radius:26px 26px 26px 8px;background:#fbfaf7;box-shadow:0 3px 8px #0000001f;left:20px;transform-origin:0 100%}
-.ms .m.u{left:auto;right:20px;background:#ccd2cf;border-radius:26px 26px 8px 26px;transform-origin:100% 100%}
+.ms{background:var(--krem);color:var(--ink);border-radius:40px;overflow:hidden}
+.ms header{position:absolute;left:0;right:0;top:0;height:84px;background:var(--orman2);color:#fff;display:flex;align-items:center;gap:14px;padding:0 40px;font-size:44px;font-weight:800;letter-spacing:-1.2px}
+.ms header i{width:54px;height:54px;color:var(--altin)}
+.ms .bl{position:absolute;font-size:46px;line-height:56px;padding:12px 30px 15px;white-space:nowrap;max-width:none}
+.ms .us{right:40px;top:100px}.ms .bot{left:40px;top:200px}.ms .yz{left:44px;top:208px}
 /* bildirim */
 .bd{position:absolute;left:0;top:0;width:870px;height:380px;transform-origin:0 0;background:#fff;color:var(--ink);display:flex;align-items:center;gap:34px;padding:0 40px}
 .bd .z{width:190px;height:190px;border-radius:50%;background:var(--orman2);color:var(--altin);padding:42px;flex:none}
