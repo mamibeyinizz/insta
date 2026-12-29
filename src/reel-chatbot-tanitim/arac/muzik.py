@@ -51,7 +51,7 @@ for t in (6.57, 8.77, 11.52, 13.5, 16.37, 20.67, 25.37, 32.0): tik(t, 74, .16, 2
 for t in (6.77, 13.54): pat(t)                                                      # ürün kartları
 gonder(15.18)                                                                        # sepete ekle
 daktilo(17.0, 11, .045); gonder(17.6); tik(17.98, 81, .2, 12); tik(18.26, 88, .2, 12)  # yazılıyor, gönderildi, iletildi
-pat(20.47, .7); tik(20.47, 57, .34, 7); tik(20.47, 58, .2, 7)                        # Tükendi
+pat(20.61, .7); tik(20.61, 57, .34, 7); tik(20.61, 58, .2, 7)                        # Tükendi
 tik(22.57, 79, .14, 26); tik(23.05, 84, .16, 22); tik(23.32, 74, .16, 26)            # menü, seçim, çağrı kartı
 for d_, n in ((0, 88), (.11, 93)): tik(23.57 + d_, n, .24, 9)                        # zil
 daktilo(25.75, 23, .0174); gonder(26.3); pat(26.38, .4)
