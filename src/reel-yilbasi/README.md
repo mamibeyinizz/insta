@@ -12,4 +12,4 @@ Yılbaşı reklamı reel'i (1080×1920, 30 fps, 27 sn). İki sürüm, ses aynı:
 - Paket etiketleri `qr-menu-suite` deposunda yok. "AI öneri: Plus pakette" brief'ten, "Pro pakette" (masadan sipariş) önceki `reel-masa-qr` metninden alındı; ad `veri.js` içinde `siparisPaketi`.
 - 5. sahne Menü Asistanı'nın çapraz satış önerisini gösterir (`qr-chatbot/includes/ajax-chat.php`). Sepetteki öneri (`ajax-sepet-upsell.php`) kural tabanlıdır, AI değildir.
 - `reel-yilbasi.mp4` 1 Ocak 2027'den sonra eskir; sonrası için `reel-kalici.mp4`.
-- Kalıcı sürümde ses aynı olduğundan havai fişek efekti ve çıngırak fonda duruyor.
+- Kalıcı sürümün sesinde havai fişek, 2027 dönüş tıkırtısı ve çıngırak yok (`muzik.py … kalici`); kalan katmanlar yılbaşı sürümüyle aynı seviyede.

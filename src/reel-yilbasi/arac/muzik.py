@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""muzik.py <ses.mp3> <çıktı.wav> → fon ve efektler sıfırdan sentezlenir (örnek ses yok), konuşmanın altına kısılır, -14 LUFS'e getirilir. ses.mp3 değiştirilmez."""
+"""muzik.py <ses.mp3> <çıktı.wav> [kalici] → kalici: patlama, havai fişek ve çıngırak yok; kalan katmanların kazancı aynı.
+ fon ve efektler sıfırdan sentezlenir (örnek ses yok), konuşmanın altına kısılır, -14 LUFS'e getirilir. ses.mp3 değiştirilmez."""
 import re, subprocess, sys, tempfile
 import numpy as np, soundfile as sf
 from scipy.ndimage import minimum_filter1d, uniform_filter1d
@@ -14,7 +15,8 @@ def add(b, x, t, pan=0., g=1.):
     x = x[:N - i] * g; b[0, i:i + len(x)] += x * np.cos((pan + 1) * np.pi / 4); b[1, i:i + len(x)] += x * np.sin((pan + 1) * np.pi / 4)
 def zarf(n, a, r): e = np.ones(n); a = int(a * SR); r = int(r * SR); e[:a] = np.linspace(0, 1, a) ** 2; e[-r:] *= np.linspace(1, 0, r) ** 1.5; return e
 noise = lambda d: rng.standard_normal(len(T(d)))
-fon, isl, fx = (np.zeros((2, N)) for _ in range(3))
+fon, isl, fx, cing = (np.zeros((2, N)) for _ in range(4))                        # cing: yılbaşı çıngırağı ayrı katmanda
+KALICI = sys.argv[3:] == ["kalici"]
 
 # fon: 0–3 sn gergin uğultu; 3,04'ten sonra 112 bpm şenlikli akorlar
 q = T(3.1); add(fon, sum(np.sin(2 * np.pi * hz(m) * q * (1 + .002 * np.sin(q * 3))) for m in (33, 34, 45)) * zarf(len(q), .05, .5), 0, 0, .22)
@@ -31,7 +33,7 @@ for b in range(20):
         t = t0 + s * B / 2; m = no[(s * 3 + b) % 4] + 12; q = T(.5)
         add(isl, sum(a * np.sin(2 * np.pi * hz(m) * h * q) * np.exp(-q * (7 + 4 * h)) for h, a in ((1, 1), (2.01, .35), (3, .12))) * np.minimum(1, q * 400), t, .5 * (-1) ** s, .17 if s % 2 == 0 else .11)
         if t < 6.7 or t > 21.0:                                                 # çıngırak: yalnız yılbaşı sahneleri
-            q = T(.09); add(isl, F(noise(.09), [6200, 11000], "band") * np.exp(-q * 48) * (.6 + .4 * np.sin(2 * np.pi * 34 * q)), t, -.3, .12 if s % 2 else .07)
+            q = T(.09); add(cing, F(noise(.09), [6200, 11000], "band") * np.exp(-q * 48) * (.6 + .4 * np.sin(2 * np.pi * 34 * q)), t, -.3, .12 if s % 2 else .07)
     for s in range(4):
         q = T(.2); add(fon, np.sin(2 * np.pi * (52 * q + 3 * (1 - np.exp(-q * 40)))) * np.exp(-q * 18), t0 + s * B, 0, .5)
         q = T(.05); add(fon, F(noise(.05), 7500, "high") * np.exp(-q * 90), t0 + (s + .5) * B, .25, .07)
@@ -47,10 +49,12 @@ def savur(t, d=.45, g=.34, yon=1):
 for t in (.0, .87): gum(t, .65, 46); tik(t, 57, .3, 7); tik(t, 58, .22, 7)         # kırmızı ışığın iki vuruşu
 gum(2.08, 1.0, 36, 1.0)                                                          # damga
 for i in range(40): tik(2.86 + i * .022, 88 + rng.integers(0, 16), .05, 45, rng.uniform(-.8, .8))
+ana, fx = fx, np.zeros((2, N))                                                   # 2027 patlamasının sesleri ayrı katmanda
 for i, t in enumerate((3.12, 3.34, 3.58, 3.82, 3.92)):                            # havai fişek: patlama + çıtırtı
     gum(t, .45, 70, .4)
     for _ in range(34): q = T(.018); add(fx, F(noise(.018), 3000, "high") * np.exp(-q * 260), t + .04 + rng.uniform(0, .45) ** 1.3, rng.uniform(-.8, .8), rng.uniform(.06, .2))
-for i in range(5): tik(3.45 + i * .085, 72 + i * 2, .14, 40)
+for i in range(5): tik(3.45 + i * .085, 72 + i * 2, .14, 40)                      # yıl dönerken
+pat, fx = fx, ana
 can(3.9, 81, .2); can(4.32, 86, .24)
 for k, t in enumerate((2.82, 6.46, 11.1, 14.62, 18.14, 19.55, 20.78)): savur(t, .45, .34, 1 if k % 2 else -1)
 for t in (5.15, 5.7, 6.15): tik(t, 79, .12, 22)
@@ -75,16 +79,18 @@ can(24.06, 86, .26); can(24.14, 93, .2)
 
 ir = rng.standard_normal((2, int(1.3 * SR))) * np.exp(-T(1.3) * 5); ir = np.stack([F(c, 4800) for c in ir]); ir /= np.sqrt((ir ** 2).sum(1, keepdims=True))
 yan = lambda b, g: b + g * np.stack([fftconvolve(b[c], ir[c])[:N] for c in (0, 1)])
-fon = fon + yan(isl, .3); fon = np.stack([F(c, 35, "high") for c in fon])
-fon *= np.interp(T(D), [0, .05, 2.0, 2.1, 2.9, 3.1, 4.3, 6.8, 20.8, 21.2, 24.2, D - 1.4, D], [.8, .8, .8, .35, .5, 1.15, 1, .82, .82, 1, 1.1, 1, 0])
-fx = yan(fx, .22)
+fon = fon + yan(isl, .3); fon, cing = (np.stack([F(c, 35, "high") for c in b]) for b in (fon, yan(cing, .3)))
+egri = np.interp(T(D), [0, .05, 2.0, 2.1, 2.9, 3.1, 4.3, 6.8, 20.8, 21.2, 24.2, D - 1.4, D], [.8, .8, .8, .35, .5, 1.15, 1, .82, .82, 1, 1.1, 1, 0]); fon *= egri; cing *= egri
+fx, pat = yan(fx, .22), yan(pat, .22)
 ses = np.zeros(N); v = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", sys.argv[1], "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout, "f4"); ses[:min(N, len(v))] = v[:N]
 def lufs(x):
     with tempfile.NamedTemporaryFile(suffix=".wav") as f:
         sf.write(f.name, x.T, SR, subtype="FLOAT"); o = subprocess.run(["ffmpeg", "-hide_banner", "-i", f.name, "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True).stderr.split("Summary:")[1]
     return float(re.search(r"I:\s*(-?[\d.]+)", o)[1]), float(re.search(r"Peak:\s*(-?[\d.]+)", o)[1])
 db = lambda x: 10 ** (x / 20)
-V = np.stack([ses, ses]); V *= db(-14.6 - lufs(V)[0]); fon *= db(-26 - lufs(fon)[0]); fx *= db(-25 - lufs(fx)[0])
+V = np.stack([ses, ses]); V *= db(-14.6 - lufs(V)[0]); g_fon, g_fx = db(-26 - lufs(fon + cing)[0]), db(-25 - lufs(fx + pat)[0])            # kazanç iki sürümde de tam karışımdan
+if not KALICI: fon, fx = fon + cing, fx + pat
+fon *= g_fon; fx *= g_fx
 z = np.sqrt(sosfiltfilt(butter(2, 5, fs=SR, output="sos"), V[0] ** 2).clip(0)); kis = np.clip(z / db(-24), 0, 1)
 fon = (fon - .35 * sosfiltfilt(butter(1, [900, 3500], "band", fs=SR, output="sos"), fon, axis=1)) * (1 - .42 * kis); fx = fx * (1 - .28 * kis)   # konuşurken fon ve efekt iner
 def sinir(x, tepe):
