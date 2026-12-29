@@ -4,6 +4,8 @@ const S = [0, 3.04, 6.68, 11.32, 14.84, 18.36, 21.0, SURE];                     
 const cl = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), mx = (a, b, x) => a + (b - a) * x;
 const yum = x => x * x * (3 - 2 * x), cik = x => 1 - Math.pow(1 - x, 4), gir = x => x * x * x;
 const ramp = x => x < .5 ? 16 * x ** 5 : 1 - Math.pow(-2 * x + 2, 5) / 2;          // hız rampası: yavaş-çok hızlı-yavaş
+const KALICI = new URLSearchParams(location.search).has('kalici');          // 2. sürüm: yıl ve konfeti yok, yılbaşı başlığı yok
+const B0 = 91 / 30, B1 = B0 + 1;                                                   // patlama: tam 1 sn (30 kare)
 const yay = x => x <= 0 ? 0 : x >= 1 ? 1 : 1 - Math.exp(-6.5 * x) * Math.cos(9 * x);
 const p = (t, a, d, e = cik) => e(cl((t - a) / d));
 const lerpA = (a, b, k) => a.map((v, i) => mx(v, b[i], k));
@@ -37,14 +39,13 @@ const tl = v => '₺' + Math.round(v);
 /* ---------- başlıklar (yakınlaşmaz, bulanmaz) ---------- */
 const bas = (satirlar, a, b) => ({ e: el(YAZI, 'bas', satirlar.map(s => `<span>${s}</span>`).join('')), a, b });
 const BAS = [
-  bas(['Baskı masrafı <b>yok</b>'], 4.55, S[2] - .2),
+  { ...bas(['Yeniden baskı <b>yok</b>'], B0, S[2] - .2), anlik: true },
   bas(['Fiyat panelden.', '<b>QR aynı.</b>'], S[2], S[3] - .2),
   bas(['Masadan <b>sipariş.</b>'], S[3], S[4] - .2),
   bas(['Yanına <b>önerir.</b>'], S[4], S[5] - .2),
   bas(['Ne aradıklarını', '<b>görün.</b>'], S[5], S[6] - .2),
 ];
-const alt2 = el(YAZI, 'alt', 'Menü değişince yeniden basmak yok', 'top:368px');
-const cipPro = el(YAZI, 'cip', 'Pro pakette', 'top:366px'), cipPlus = el(YAZI, 'cip', 'AI öneri: Plus pakette', 'top:366px');
+const cipPro = el(YAZI, 'cip', VERI.siparisPaketi + ' pakette', 'top:366px'), cipPlus = el(YAZI, 'cip', 'AI öneri: Plus pakette', 'top:366px');
 
 /* ---------- 1 · uyarı ---------- */
 const dur = el(YAZI, 'dur', 'DUR!'), durAlt = el(YAZI, 'alt', 'Yeni menü bastırmayın', 'top:584px;font-size:66px;line-height:84px;font-weight:800;letter-spacing:-1.5px');
@@ -121,7 +122,7 @@ const panS = VERI.aramalar.map(([a, n], i) => { const s = el(icPan, '', `<div st
 
 /* ---------- 7 · kapanış ---------- */
 const logo = el(YAZI, 'k', '<img class="logo" src="varlik/logo-white.svg" alt="">');
-const son = el(YAZI, 'son', ['Yeni yıla yeni', 'menüyle değil,', '<b>QR menüyle</b>', '<b>girin</b>'].map(s => `<span>${s}</span>`).join(''));
+const son = el(YAZI, 'son', (KALICI ? ['Menüyü yeniden', 'basmayın,', '<b>QR menüye geçin</b>'] : ['Yeni yıla yeni', 'menüyle değil,', '<b>QR menüyle</b>', '<b>girin</b>']).map(s => `<span>${s}</span>`).join(''), KALICI ? 'top:596px' : '');
 const btn = el(YAZI, 'k dugme', 'DM’den DEMO yazın', 'width:760px;height:138px;font-size:62px;letter-spacing:-1px;box-shadow:0 26px 60px #02100b99');
 const kutuM = el(DUNYA, 'k kart mesaj'), icM = el(kutuM, 'ic', '');
 const mYaz = el(icM, '', '', 'left:54px;top:28px;font-size:66px;font-weight:800;letter-spacing:4px');
@@ -138,25 +139,25 @@ const TOZ = []; for (let gy = 0; gy < 38; gy++) for (let gx = 0; gx < 32; gx++) 
   if (kenar) { if (rnd() < .64) tx = TEL[0] + (rnd() < .5 ? 8 : TEL[2] - 8); else ty = TEL[1] + (rnd() < .5 ? 8 : TEL[3] - 8); }
   TOZ.push({ x, y, tx, ty, vx: (x - 540) * (.5 + rnd()) + (rnd() - .5) * 260, vy: (y - 1060) * (.35 + rnd() * .6) - rnd() * 240, g: rnd() * .12, b: 6 + rnd() * 12, c: ALTIN[rnd() * 4 | 0], f: rnd() * 6.28 }); }
 const KONF = Array.from({ length: 170 }, () => ({ x: 540 + (rnd() - .5) * 200, y: 900, vx: (rnd() - .5) * 1500, vy: -500 - rnd() * 1300, w: 14 + rnd() * 16, h: 8 + rnd() * 10, s: 4 + rnd() * 12, f: rnd() * 6, c: ['#f0d084', '#C9A84C', '#F4F1E8', '#2f8f63', '#63c795'][rnd() * 5 | 0] }));
-const FIS = [[260, 620, 3.12], [830, 520, 3.34], [540, 1180, 3.58], [220, 1330, 3.82], [860, 1150, 3.92]].map(([x, y, a], i) => ({ x, y, a, c: i % 2 ? '#F4F1E8' : '#f0d084', n: Array.from({ length: 46 }, (_, j) => ({ u: j / 46 * 6.283 + rnd() * .1, v: 260 + rnd() * 240 })) }));
+const FIS = [[260, 620, B0 - .06], [830, 520, B0 + .14], [540, 1180, B0 + .32], [220, 1330, B0 + .48], [860, 1150, B0 + .6]].map(([x, y, a], i) => ({ x, y, a, c: i % 2 ? '#F4F1E8' : '#f0d084', n: Array.from({ length: 46 }, (_, j) => ({ u: j / 46 * 6.283 + rnd() * .1, v: 260 + rnd() * 240 })) }));
 const KAR = Array.from({ length: 130 }, () => ({ x: rnd() * W, y: rnd() * H, v: 60 + rnd() * 130, r: 2 + rnd() * 6, f: rnd() * 6.28, o: .25 + rnd() * .55 }));
 
 function parcacik(t) {
   AR.clearRect(0, 0, W, H); TZ.clearRect(0, 0, W, H);
-  if (t > 3.0 && t < 4.6) {
-    const son2 = 1 - p(t, 4.05, .35, yum);
+  if (!KALICI && t >= B0 && t < B1) {
+    const son2 = 1 - p(t, B1 - .18, .18, yum);
     for (const f of FIS) { const u = t - f.a; if (u < 0 || u > .9) continue; const a = (1 - u / .9) * son2;
       for (const n of f.n) { const r = n.v * (1 - Math.exp(-4 * u)) / 2.2, x = f.x + Math.cos(n.u) * r, y = f.y + Math.sin(n.u) * r + 140 * u * u;
         AR.strokeStyle = f.c; AR.globalAlpha = a; AR.lineWidth = 5; AR.beginPath(); AR.moveTo(x, y); AR.lineTo(x - Math.cos(n.u) * 34 * (1 - u), y - Math.sin(n.u) * 34 * (1 - u)); AR.stroke(); } }
-    const u = t - 3.06;
+    const u = t - (B0 - .04);
     if (u > 0) for (const k of KONF) { const d = (1 - Math.exp(-2.2 * u)) / 2.2, x = k.x + k.vx * d, y = k.y + k.vy * d + 620 * u * u;
       AR.save(); AR.globalAlpha = son2; AR.translate(x, y); AR.rotate(k.f + u * k.s); AR.fillStyle = k.c; AR.fillRect(-k.w / 2, -k.h / 2 * Math.abs(Math.cos(u * k.s + k.f)), k.w, k.h * Math.abs(Math.cos(u * k.s + k.f)) + 2); AR.restore(); }
   }
   if (t > 2.86 && t < 4.75) {
     const u = t - 2.86;
-    for (const z of TOZ) { const d = (1 - Math.exp(-3 * u)) / 3, ax = z.x + z.vx * d, ay = z.y + z.vy * d + 90 * u * u;
+    for (const z of TOZ) { const d = (1 - Math.exp(-3 * u)) / 3, sac = KALICI ? 1.9 : 1, ax = z.x + z.vx * d * sac, ay = z.y + z.vy * d * sac + 90 * u * u;   // kalıcı sürümde patlama yalnız bunlar: daha geniş saçılır
       const k = ramp(cl((t - 3.82 - z.g) / .68)), x = mx(ax, z.tx, k) + Math.sin(u * 5 + z.f) * 10 * (1 - k), y = mx(ay, z.ty, k);
-      TZ.globalAlpha = p(t, 2.86, .1) * (1 - p(t, 4.34, .26, yum)) * (1 - .45 * p(t, 3.3, .3) * (1 - k)); TZ.fillStyle = z.c; const b = z.b * (1 - .35 * k); TZ.fillRect(x - b / 2, y - b / 2, b, b); }
+      TZ.globalAlpha = p(t, 2.86, .1) * (1 - p(t, 4.34, .26, yum)) * (1 - (KALICI ? 0 : .45) * p(t, 3.3, .3) * (1 - k)); TZ.fillStyle = z.c; const b = z.b * (1 - .35 * k); TZ.fillRect(x - b / 2, y - b / 2, b, b); }
   }
   if (t > S[6] - .25) {                                                            // kar: giderek yavaşlar
     const u = t - (S[6] - .25), yol = .28 * u + .72 * 1.7 * (1 - Math.exp(-u / 1.7)), a = p(t, S[6] - .25, .5);
@@ -199,8 +200,8 @@ window.seek = function (t) {
   set(damga, p(t, 1.92, .07) * (1 - p(t, 2.84, .16, yum)), 540, 985, mx(1.3, 1, dk), mx(-28, -13, dk));
 
   /* 2 */
-  set(yil, p(t, 3.08, .2) * (1 - p(t, 4.02, .22, yum)), 140, mx(760, 690, p(t, 3.9, .34, yum)), mx(.55, 1, yay((t - 3.08) / .6)));
-  yil.querySelector('u').style.transform = `translateY(${-320 * p(t, 3.45, .42, ramp)}px)`;
+  set(yil, !KALICI && t >= B0 ? 1 - p(t, B1 - .12, .12, yum) : 0, 140, 730, mx(.7, 1, yay((t - B0) / .5)));
+  yil.querySelector('u').style.transform = `translateY(${-320 * p(t, 3.4, .36, ramp)}px)`;
   const telA = p(t, 4.32, .34, yum), telC = gecis(t, 2);
   set(tel, telA * cikan(t, 2), TEL[0], TEL[1] + 700 * telC, mx(.99, 1, telA) + .012 * p(t, 4.7, 1.7, yum), 0, `rotateY(${mx(-16, -4, p(t, 4.32, 1.6))}deg)`);
   const sira = [5.15, 5.7, 6.15];
@@ -284,8 +285,7 @@ window.seek = function (t) {
   panS[0].s.style.filter = t > 20.3 ? 'drop-shadow(0 0 18px #f0d084)' : '';
 
   /* başlıklar */
-  BAS.forEach(b => { const a = p(t, b.a - .08, .2), c = p(t, b.b, .12, yum); set(b.e, a * (1 - c), 0, 46 * (1 - a) - 40 * c); });
-  const al = p(t, 5.7, .25); set(alt2, al * cikan(t, 2), 0, 20 * (1 - al));
+  BAS.forEach(b => { const a = b.anlik ? +(t >= b.a) : p(t, b.a - .08, .2), c = p(t, b.b, .12, yum); set(b.e, a * (1 - c), 0, 46 * (1 - a) - 40 * c, b.anlik ? 1 + .08 * (1 - p(t, b.a, .35)) : 1); });
   for (const [e, a, i] of [[cipPro, 11.5, 4], [cipPlus, 15.1, 5]]) { const y = yay((t - a) / .5); e.style.opacity = cl(p(t, a, .18) * cikan(t, i)); e.style.visibility = +e.style.opacity > .001 ? '' : 'hidden'; e.style.transform = `translateX(-50%) scale(${mx(.7, 1, y)})`; }
 
   /* 7 */

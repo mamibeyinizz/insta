@@ -1,10 +1,11 @@
-// node arac/denetle.mjs [sn…]  → yazıların güvenli alanı (x140–940, y220–1500), ekrandaki boyu (≥40 px), çakışması ve örtülmesi. Argümansız: her 0,1 sn.
+// node arac/denetle.mjs [kalici] [sn…]  → yazıların güvenli alanı (x140–940, y220–1500), ekrandaki boyu (≥40 px), çakışması ve örtülmesi. Argümansız: her 0,1 sn.
 import { createRequire } from 'node:module'; import path from 'node:path'; import { fileURLToPath, pathToFileURL } from 'node:url';
 const { chromium } = createRequire(import.meta.url)('playwright'), kok = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1080, height: 1920 } }); const kotu = new Map(); let enKucuk = 1e9;
 p.on('pageerror', e => { console.error(String(e)); process.exit(1); });
-await p.goto(pathToFileURL(path.join(kok, 'index.html')).href + '?render'); await p.waitForFunction(() => window.ready);
-const z = process.argv.length > 2 ? process.argv.slice(2).map(Number) : Array.from({ length: 270 }, (_, i) => i / 10);
+const arg = process.argv.slice(2), kalici = arg.includes('kalici'), sn = arg.filter(a => a !== 'kalici').map(Number);
+await p.goto(pathToFileURL(path.join(kok, 'index.html')).href + '?render' + (kalici ? '&kalici' : '')); await p.waitForFunction(() => window.ready);
+const z = sn.length ? sn : Array.from({ length: 270 }, (_, i) => i / 10);
 for (const t of z) {
   const r = await p.evaluate(t => {
     seek(t); document.querySelectorAll('canvas').forEach(c => c.style.pointerEvents = 'none');
