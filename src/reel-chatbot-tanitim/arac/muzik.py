@@ -3,7 +3,7 @@
 import re, subprocess, sys, tempfile
 import numpy as np, soundfile as sf
 from scipy.signal import butter, fftconvolve, sosfilt, sosfiltfilt
-SR, D = 48000, 40.5; N = int(D * SR); rng = np.random.default_rng(11)
+SR, D = 48000, 39.5; N = int(D * SR); rng = np.random.default_rng(11)
 hz = lambda m: 440 * 2 ** ((m - 69) / 12)
 F = lambda x, f, k="low", o=2: sosfilt(butter(o, f, k, fs=SR, output="sos"), x)
 def add(b, x, t, pan=0., g=1.):
@@ -25,7 +25,7 @@ for b in range(nb):
         q = T(.42); add(kuru, (np.sin(2 * np.pi * hz(bas) * q) + .35 * np.sin(4 * np.pi * hz(bas) * q)) * np.exp(-q * 5) * np.minimum(1, q * 120), t0 + s * B, 0, .42 * g)
     for s in range(8):                                                           # kırık akor
         m = no[(s * 3 + b) % 4] + 12; q = T(.5); add(isl, sum(a * np.sin(2 * np.pi * hz(m) * h * q) * np.exp(-q * (7 + 4 * h)) for h, a in ((1, 1), (2, .3), (3, .1))) * np.minimum(1, q * 400), t0 + s * B / 2, .5 * (-1) ** s, .20 if s % 2 == 0 else .13)
-    if t0 < D - 2:
+    if t0 < D - 1:
         for s in range(4):
             if not (t0 + s * B < 3.4): q = T(.2); add(vur, np.sin(2 * np.pi * (52 * q + 3 * (1 - np.exp(-q * 40)))) * np.exp(-q * 18), t0 + s * B, 0, .62)
             q = T(.05); add(vur, F(rng.standard_normal(len(q)), 7500, "high") * np.exp(-q * 90), t0 + (s + .5) * B, .25, .07)
@@ -33,7 +33,7 @@ for b in range(nb):
 ir = rng.standard_normal((2, int(1.3 * SR))) * np.exp(-T(1.3) * 5); ir = np.stack([F(c, 4200) for c in ir]); ir /= np.sqrt((ir ** 2).sum(1, keepdims=True))
 yan = lambda b, g: b + g * np.stack([fftconvolve(b[c], ir[c])[:N] for c in (0, 1)])
 fon = kuru + vur + yan(isl, .3); fon = np.stack([F(c, 40, "high") for c in fon])
-g = np.interp(T(D), [0, .15, 2.4, 3.6, 35.5, 35.9, 36.1, D - 1.3, D], [0, .7, .75, 1, 1, .7, 1, 1, 0]); fon *= g
+g = np.interp(T(D), [0, .15, 2.4, 3.6, 35.5, 35.9, 36.1, D - .6, D], [0, .7, .75, 1, 1, .7, 1, 1, 0]); fon *= g
 fx = np.zeros((2, N))
 def savur(t, d=.62, g=.5, yon=1):                                               # geçiş: süzgeci gezen hava sesi
     q = T(d); n = rng.standard_normal(len(q)); u = q / d; z = np.sin(np.pi * u ** .8) ** 2; x = sum(F(n, [f, f * 1.7], "band") * np.exp(-((u - c) / .22) ** 2) for f, c in ((350, .1), (700, .35), (1300, .6), (2300, .85))); x = x * z
@@ -41,20 +41,22 @@ def savur(t, d=.62, g=.5, yon=1):                                               
 def tik(t, m=84, g=.16, s=30, pan=0): q = T(.3); add(fx, (np.sin(2 * np.pi * hz(m) * q) + .25 * np.sin(4 * np.pi * hz(m) * q)) * np.exp(-q * s) * np.minimum(1, q * 500), t, pan, g)
 def pat(t, g=.4): q = T(.22); add(fx, np.sin(2 * np.pi * (85 * q + 2.5 * (1 - np.exp(-q * 45)))) * np.exp(-q * 20), t, 0, g)
 for k, t in enumerate((5.72, 10.34, 13.38, 16.2, 19.62, 22.28, 24.95, 28.02, 31.68, 35.52)): savur(t, .62, .34, 1 if k % 2 else -1)
-for k, t in enumerate((.5, .72, .94)): tik(t, 86, .05, 40, k - 1)                   # "Yazıyor..."
-for m, pan in ((74, -.5), (78, 0), (81, .5)): tik(2.32, m, .16, 14, pan)            # üç yanıt aynı anda
+for k, t in enumerate((.62, 1.27)): tik(t, 86, .1, 30, k)                           # sorular düşer
+for t, n_, pan in ((2.55, 74, -.5), (3.45, 78, 0), (4.35, 81, .5)): tik(t, n_, .16, 14, pan)   # masa masa yanıt
 def daktilo(t, n, ad):
     for i in range(n): q = T(.04); add(fx, F(rng.standard_normal(len(q)), [1500, 5000], "band") * np.exp(-q * 140), t + i * ad, .15 * (-1) ** i, .28)
 def gonder(t): tik(t, 79, .16, 24); tik(t + .07, 86, .16, 20)
-for t in (6.02, 8.47, 10.57, 17.67, 20.07, 25.27): tik(t, 79, .15, 30)             # gelen/giden balon
-for t in (6.72, 8.62, 11.57, 13.77, 16.42, 20.62, 25.42, 32.1): tik(t, 74, .16, 26)
-for t in (6.74, 14.47): pat(t)                                                      # ürün kartları
-daktilo(17.0, 11, .045); gonder(17.6); tik(17.8, 81, .2, 12); tik(18.08, 88, .2, 12)  # yazılıyor, gönderildi, iletildi
-pat(20.63, .7); tik(20.63, 57, .34, 7); tik(20.63, 58, .2, 7)                        # Tükendi
-tik(22.42, 79, .14, 26); tik(23.11, 84, .16, 22); tik(23.32, 74, .16, 26)            # menü, seçim, çağrı kartı
-for d_, n in ((0, 88), (.11, 93)): tik(23.52 + d_, n, .24, 9)                        # zil
-daktilo(25.75, 23, .0174); gonder(26.25); pat(26.34, .4)
-tik(32.77, 84, .18, 16); tik(33.32, 83, .18, 14)                                     # ad/ikon, renk
+for t in (5.92, 8.42, 10.47, 17.68, 20.07, 25.12): tik(t, 79, .15, 30)             # gelen/giden balon
+for t in (6.57, 8.77, 11.52, 13.5, 16.37, 20.67, 25.37, 32.0): tik(t, 74, .16, 26)
+for t in (6.77, 13.54): pat(t)                                                      # ürün kartları
+gonder(15.18)                                                                        # sepete ekle
+daktilo(17.0, 11, .045); gonder(17.6); tik(17.98, 81, .2, 12); tik(18.26, 88, .2, 12)  # yazılıyor, gönderildi, iletildi
+pat(20.47, .7); tik(20.47, 57, .34, 7); tik(20.47, 58, .2, 7)                        # Tükendi
+tik(22.57, 79, .14, 26); tik(23.05, 84, .16, 22); tik(23.32, 74, .16, 26)            # menü, seçim, çağrı kartı
+for d_, n in ((0, 88), (.11, 93)): tik(23.57 + d_, n, .24, 9)                        # zil
+daktilo(25.75, 23, .0174); gonder(26.3); pat(26.38, .4)
+for t in (29.85, 30.75): tik(t, 76, .12, 24)                                         # panel kartı
+tik(32.84, 84, .18, 16); tik(33.42, 83, .18, 14)                                     # ad/ikon, renk
 pat(35.95, .4)
 fx = yan(fx, .22)
 ses = np.zeros(N); raw = subprocess.run(["ffmpeg", "-v", "error", "-i", sys.argv[1], "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout

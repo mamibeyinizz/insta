@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""birlestir.py <klasör> <çıktı klasörü> [ölçek=2] [ilkKare=0] [sonKare=1214] → önce her karenin alt karelerini denetler (eksik, yarım, yanlış boy), sorun varsa durur; sonra doğrusal ışıkta ortalar."""
+"""birlestir.py <klasör> <çıktı klasörü> [ölçek=2] [ilkKare=0] [sonKare=1184] → önce her karenin alt karelerini denetler (eksik, yarım, yanlış boy), sorun varsa durur; sonra doğrusal ışıkta ortalar."""
 import os, sys
 from multiprocessing import Pool
 import numpy as np
 from PIL import Image
-src, dst = sys.argv[1:3]; OL, ILK, SON = map(int, sys.argv[3:6] + ["2", "0", "1214"][len(sys.argv) - 3:]); os.makedirs(dst, exist_ok=True)
+src, dst = sys.argv[1:3]; OL, ILK, SON = map(int, sys.argv[3:6] + ["2", "0", "1184"][len(sys.argv) - 3:]); os.makedirs(dst, exist_ok=True)
 say = {k: int(n) for k, n in (l.split() for l in open(f"{src}/_sayi.txt"))}
 yol = lambda k: [f"{src}/{k}_{s:02d}.jpg" for s in range(say[k])]
 def bak(k):

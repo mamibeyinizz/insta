@@ -10,9 +10,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:Man
 #isik{position:absolute;left:-200px;top:-300px;width:1480px;height:1100px;background:radial-gradient(closest-side,#f4f1e81c,#f4f1e800)}
 .k{position:absolute;left:0;top:0;transform-origin:50% 50%;backface-visibility:hidden}
 svg.i{display:block;width:100%;height:100%;flex:none}
-.b{position:absolute;left:140px;width:800px;top:270px;height:130px;font-size:80px;line-height:104px;font-weight:800;letter-spacing:-2.8px;color:var(--krem);white-space:nowrap}
-.b span{display:inline-block;overflow:hidden;padding:6px 4px 14px 0;margin-right:16px}.b u{display:block}
-.b.iki{line-height:20px}.b.iki u{line-height:90px}
+.b{position:absolute;left:140px;width:800px;top:236px;font-size:80px;line-height:94px;font-weight:800;letter-spacing:-2.8px;color:var(--krem);white-space:nowrap}
 .kart{background:#fff;color:var(--ink);border-radius:44px;overflow:hidden;box-shadow:0 50px 100px #04140e80,0 10px 24px #04140e4d}
 /* ── sohbet penceresi: chatbot.css'in düzeni, okunur ölçekte ── */
 .pn{--ana:#173226;--ust:#fff;--user:#ccd2cf;position:absolute;left:0;top:0;transform-origin:0 0;background:var(--krem);color:var(--ink);overflow:hidden}
@@ -47,18 +45,28 @@ svg.i{display:block;width:100%;height:100%;flex:none}
 .oz .t{display:flex;justify-content:space-between;border-top:3px solid var(--line);margin-top:10px;padding-top:12px;font-size:64px;line-height:80px;font-weight:800;letter-spacing:-2px}
 .oz .n{font-size:42px;line-height:56px;font-weight:600}
 /* masa */
-.ms{background:var(--krem);color:var(--ink);border-radius:40px;overflow:hidden}
-.ms header{position:absolute;left:0;right:0;top:0;height:84px;background:var(--orman2);color:#fff;display:flex;align-items:center;gap:14px;padding:0 40px;font-size:44px;font-weight:800;letter-spacing:-1.2px}
-.ms header i{width:54px;height:54px;color:var(--altin)}
-.ms .bl{position:absolute;font-size:46px;line-height:56px;padding:12px 30px 15px;white-space:nowrap;max-width:none}
-.ms .us{right:40px;top:100px}.ms .bot{left:40px;top:200px}.ms .yz{left:44px;top:208px}
+.ms{background:var(--krem);outline-offset:-8px}
+.ic0{position:absolute;inset:0}
+.ms header{position:absolute;left:0;right:0;top:0;height:94px;background:var(--orman2);color:#fff;display:flex;align-items:center;gap:14px;padding:0 52px 0 40px;font-size:48px;font-weight:800;letter-spacing:-1.2px}
+.ms header i{width:56px;height:56px;color:var(--altin)}
+.ms header em{margin-left:auto;font-style:normal;font-size:40px;color:#ff8f8f;font-variant-numeric:tabular-nums}.ms header em.ok{color:var(--altin)}
+.ms .bl{position:absolute;font-size:56px;line-height:66px;padding:10px 30px 13px;white-space:nowrap;max-width:none}
+.ms .us{right:40px;top:114px}.ms .bot{left:40px;top:218px}
+/* ana kutu */
+.kat{position:absolute;left:0;top:0;width:870px;height:1040px;transform-origin:0 0;overflow:hidden;color:var(--ink)}
+.cta{position:absolute;left:0;top:0;width:870px;height:196px;display:flex;align-items:center;justify-content:center;font-size:74px;font-weight:800;letter-spacing:-2.6px;color:var(--orman);white-space:nowrap}
+.ad0{font-size:88px;line-height:112px;font-weight:800;letter-spacing:-3.4px;color:var(--krem)}
+.alt0{font-size:50px;line-height:66px;font-weight:700;letter-spacing:-1.4px;color:var(--krem)}
+.not span{display:inline-block;border:3px solid var(--altin);color:var(--altin);border-radius:99px;font-size:36px;line-height:46px;font-weight:700;padding:4px 30px 6px}
 /* bildirim */
-.bd{position:absolute;left:0;top:0;width:870px;height:380px;transform-origin:0 0;background:#fff;color:var(--ink);display:flex;align-items:center;gap:34px;padding:0 40px}
-.bd .z{width:190px;height:190px;border-radius:50%;background:var(--orman2);color:var(--altin);padding:42px;flex:none}
-.bd p{font-size:48px;line-height:60px;font-weight:700;color:var(--soft);letter-spacing:-1px}.bd h3{font-size:67px;line-height:84px;font-weight:800;letter-spacing:-2.8px;white-space:nowrap}
+.bd{position:absolute;left:0;top:0;width:870px;height:620px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:var(--ink)}
+.bd .z{width:240px;height:240px;border-radius:50%;background:var(--orman2);color:var(--altin);padding:52px;margin-bottom:26px}
+.bd p{font-size:56px;line-height:68px;font-weight:700;color:var(--soft);letter-spacing:-1px}.bd h3{font-size:80px;line-height:96px;font-weight:800;letter-spacing:-3px;white-space:nowrap}
 /* panel */
 .pl{position:absolute;left:0;top:0;transform-origin:0 0;background:#fff;color:var(--ink)}
 .pl h2{font-size:50px;line-height:64px;font-weight:800;letter-spacing:-1.6px;white-space:nowrap}
 .pl .st{display:flex;align-items:center;gap:20px;border-top:3px solid #eceae2;font-size:42px;line-height:54px;font-weight:600;letter-spacing:-1.1px;white-space:nowrap}
 .pl .st s{margin-left:auto;font-weight:800}
 .vb{position:absolute;left:0;top:0;bottom:0;width:14px;background:var(--altin)}
+.pk{width:870px;height:600px;background:#fff}.pk h2{position:absolute;left:50px;top:42px;font-size:56px}.pk>div{position:absolute;left:50px;right:44px;top:150px}
+.pk .st{height:200px;font-size:52px;line-height:66px}.pk .st.iki{height:150px}

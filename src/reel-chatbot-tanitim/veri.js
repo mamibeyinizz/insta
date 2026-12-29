@@ -1,9 +1,9 @@
 /* Zamanlar: ses.mp3'teki cümle başları + arac/muzik.py'nin cümle aralarına eklediği sessizlik (BOSLUK ile aynı olmalı). */
-const SURE=40.5;
+const SURE=39.5;
 const S=[0,6.13,10.77,13.88,16.67,20.19,22.78,25.46,28.56,32.22,36.05];                       /* cümle başları */
 const M=[5.72,10.32,13.36,16.2,19.62,22.28,24.95,28.02,31.68,35.52];                            /* geçiş başları */
-const ACILIS=[['Bir garson her|masaya yetişemez.',-1,2.18],['AI chatbot her|masayla ilgilenir.',2.18,M[0]]];   /* [metin, giriş, çıkış] */
-const BASLIK=['Her masayla ilgilenir.','Sorulara yanıt.','Kendi dilinde.','Öneri yapar.','Onayla gönderir.','Tükendi.','Çağrı iletir.','Ekip devralır.','Panelinizde.','Size göre.'];
+const ACILIS=[['Bir garson her|masaya yetişemez.',-1,2.18],['AI Menü Asistanı her|masayla ilgilenebilir.',2.18,M[0]]];   /* [metin, giriş, çıkış] */
+const BASLIK=['Alerjeni de saati de|yanıtlar.','Turiste kendi|dilinde.','Yanına içecek|önerir.','Onayla gönderir.','Tükendi.','Çağrı iletir.','Ekip devralır.','Ne sorulduğunu|görün.','Adı ve rengi|sizden.'];
 /* İkonlar modules/qr-chatbot/includes/class-ayarlar.php galerisinden birebir */
 const cz=p=>`<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 const IK={
