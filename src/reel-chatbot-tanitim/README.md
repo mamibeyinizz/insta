@@ -13,5 +13,5 @@
 ```
 node arac/render.mjs ham 0 1184 && python3 arac/birlestir.py ham png
 python3 arac/muzik.py varlik/ses.mp3 miks.wav
-ffmpeg -framerate 30 -i png/%05d.png -i miks.wav -vf "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p" -c:v libx264 -crf 18 -preset slow -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a aac -b:a 256k -t 39.5 -movflags +faststart reel-chatbot-tanitim-motion.mp4
+ffmpeg -framerate 30 -i png/%05d.png -i miks.wav -vf "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p" -c:v libx264 -crf 18 -preset slow -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a aac -b:a 256k -t 39.5 -movflags +faststart reel-chatbot-tanitim-kayma.mp4
 ```
