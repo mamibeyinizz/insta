@@ -7,9 +7,9 @@ Yılbaşı reklamı reel'i (1080×1920, 30 fps, 27 sn). İki sürüm, ses aynı:
 - `arac/denetle.mjs [kalici]`: güvenli alan, ≥40 px, yazı çakışması/örtülmesi (her 0,1 sn). `arac/video-denetim.py <mp4>`: biçim, değişim aralığı, boş kare, ses kayması, yükseklik.
 - Fiyatlar ve arama sayıları örnektir (`veri.js`); QR kodu `https://qrmenuofficial.com` adresine gider.
 
-## Yayından önce doğrulanacaklar
+## Notlar
 
-- Paket etiketleri `qr-menu-suite` deposunda yok. "AI öneri: Plus pakette" brief'ten, "Pro pakette" (masadan sipariş) önceki `reel-masa-qr` metninden alındı; ad `veri.js` içinde `siparisPaketi`.
+- Videoda paket adı yok. Hangi özelliğin hangi pakette olduğu `qr-menu-suite` deposunda yazmıyor; DM yanıtında belirtilmeli.
 - 5. sahne Menü Asistanı'nın çapraz satış önerisini gösterir (`qr-chatbot/includes/ajax-chat.php`). Sepetteki öneri (`ajax-sepet-upsell.php`) kural tabanlıdır, AI değildir.
 - `reel-yilbasi.mp4` 1 Ocak 2027'den sonra eskir; sonrası için `reel-kalici.mp4`.
 - Kalıcı sürümün sesinde havai fişek, 2027 dönüş tıkırtısı ve çıngırak yok (`muzik.py … kalici`); kalan katmanlar yılbaşı sürümüyle aynı seviyede.

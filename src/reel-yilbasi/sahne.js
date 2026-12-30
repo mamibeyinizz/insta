@@ -45,7 +45,6 @@ const BAS = [
   bas(['Yanına <b>önerir.</b>'], S[4], S[5] - .2),
   bas(['Ne aradıklarını', '<b>görün.</b>'], S[5], S[6] - .2),
 ];
-const cipPro = el(YAZI, 'cip', VERI.siparisPaketi + ' pakette', 'top:366px'), cipPlus = el(YAZI, 'cip', 'AI öneri: Plus pakette', 'top:366px');
 
 /* ---------- 1 · uyarı ---------- */
 const dur = el(YAZI, 'dur', 'DUR!'), durAlt = el(YAZI, 'alt', 'Yeni menü bastırmayın', 'top:584px;font-size:66px;line-height:84px;font-weight:800;letter-spacing:-1.5px');
@@ -65,7 +64,8 @@ const telSatir = [['kayseri-mantisi', 'Kayseri Mantısı', 260], ['ev-yapimi-lim
   el(s, '', a, 'position:absolute;left:170px;top:28px;font-size:42px;font-weight:700;letter-spacing:-1px'); el(s, '', tl(y), 'position:absolute;left:170px;top:86px;font-size:44px;font-weight:800'); return s; });
 
 /* ---------- ortak kart: ürün → sipariş → yemek (fotoğraf hiç kaybolmaz) ---------- */
-const ROW = [303, 670, 474, 164], EDIT = [140, 540, 800, 350], ORD = [140, 510, 800, 360], DISH = [330, 488, 420, 346];
+const D4 = -43, D5 = -54;                                                       // 4. ve 5. sahnenin dikey ortalama payı
+const ROW = [303, 670, 474, 164], EDIT = [140, 540, 800, 350], ORD = [140, 510 + D4, 800, 360], DISH = [330, 488 + D5, 420, 346];
 const ana = el(DUNYA, 'k kart');
 const icSatir = el(ana, 'ic', `<div style="left:170px;top:28px;font-size:42px;font-weight:700;letter-spacing:-1px">Adana Kebap</div><div style="left:170px;top:86px;font-size:44px;font-weight:800">₺${VERI.eski}</div>`);
 const icEdit = el(ana, 'ic', `<div style="left:330px;top:30px;font-size:42px;font-weight:700;color:var(--muted)">Ürün düzenle</div><div style="left:330px;top:90px;font-size:60px;font-weight:800;letter-spacing:-1.5px">Adana Kebap</div>`);
@@ -87,7 +87,7 @@ el(qrK, '', 'Masadaki QR', 'position:absolute;left:0;right:0;top:404px;text-alig
 const kilit = el(DUNYA, 'k', IK.kilit(84), 'width:148px;height:148px;border-radius:99px;background:#C9A84C;color:#0D2B22;display:flex;align-items:center;justify-content:center;box-shadow:0 18px 40px #02100b80'); const kilitKol = kilit.querySelector('.kl');
 
 /* ---------- 4 · sipariş ---------- */
-const PT = [230, 920, 620, 500];
+const PT = [230, 920 + D4, 620, 500];
 const ptel = el(DUNYA, 'k tel', '', `width:${PT[2]}px;height:${PT[3]}px`), ptE = el(ptel, 'ekran');
 el(ptE, '', 'Servis Paneli', 'left:40px;top:40px;font-size:48px;font-weight:800;color:#0D2B22');
 const zil = el(ptE, '', IK.zil(72), 'right:34px;top:30px;color:#0D2B22');
@@ -106,7 +106,7 @@ parmak.dataset.ucan = '1';
 const soz = el(DUNYA, 'k kart', `<div class="ic"><div style="left:44px;top:14px;font-size:42px;font-weight:800;color:#84691d">Menü Asistanı</div><div style="left:44px;top:66px;font-size:46px;font-weight:700;letter-spacing:-.8px">Yanında limonata ve</div><div style="left:44px;top:122px;font-size:46px;font-weight:700;letter-spacing:-.8px">künefe ister misiniz?</div></div>`, 'width:640px;height:194px');
 const yanK = [['ev-yapimi-limonata', 'Limonata', VERI.limonata], ['kunefe', 'Künefe', VERI.kunefe]].map(([f, a, y]) => {
   const e = el(DUNYA, 'k kart', `<div class="ic"><div style="left:0;right:0;top:152px;text-align:center;font-size:44px;font-weight:800">${a} · ${tl(y)}</div></div>`, 'width:370px;height:218px'); const im = foto(f, e); im.style.cssText = 'left:12px;top:12px;width:346px;height:134px;border-radius:24px;box-shadow:none'; return e; });
-const SEPET = [140, 1300, 800, 164], ARAMA = [140, 510, 800, 140];
+const SEPET = [140, 1300 + D5, 800, 164], ARAMA = [140, 510, 800, 140];
 const bar = el(DUNYA, 'k kart');
 const icBar = el(bar, 'ic', `<div style="left:40px;top:44px;color:#0D2B22">${IK.sepet(76)}</div>`);
 const barF = ['adana-kebap', 'ev-yapimi-limonata', 'kunefe'].map((f, i) => { const im = foto(f, icBar); im.style.cssText = `position:absolute;left:${150 + i * 112}px;top:32px;width:100px;height:100px;border-radius:22px;box-shadow:none`; return im; });
@@ -214,9 +214,9 @@ window.seek = function (t) {
   const anaO = telA * (1 - p(t, S[5] - .22, .18, yum));
   const egim = g3 < 1 ? mx(-4, 0, g3) : 3.2 * Math.sin(t * .9) * (1 - g6);
   kutu(ana, anaO, anaR); ana.style.transform += ` rotateY(${egim}deg)`;
-  const fr = g6 > 0 ? lerpA([346, 504, 388, 250], [190, 540, 80, 80], g6)
-    : g5 > 0 ? lerpA([180, 550, 210, 210], [346, 504, 388, 250], g5)
-      : g4 > 0 ? lerpA([165, 570, 280, 280], [180, 550, 210, 210], g4)
+  const fr = g6 > 0 ? lerpA([346, 504 + D5, 388, 250], [190, 540, 80, 80], g6)
+    : g5 > 0 ? lerpA([180, 550 + D4, 210, 210], [346, 504 + D5, 388, 250], g5)
+      : g4 > 0 ? lerpA([165, 570, 280, 280], [180, 550 + D4, 210, 210], g4)
         : lerpA([ROW[0] + 14, ROW[1] + 16, 132, 132], [165, 570, 280, 280], g3);
   Object.assign(anaFoto.style, { left: fr[0] + 'px', top: fr[1] + 'px', width: fr[2] + 'px', height: fr[3] + 'px', borderRadius: '28px' });
   gor(anaFoto, telA * (1 - p(t, S[5] - .18, .12)));
@@ -242,11 +242,11 @@ window.seek = function (t) {
   siparisD.innerHTML = t < bas2 + .1 ? 'Sipariş ver' : IK.tik(48) + 'Sipariş gönderildi';
   siparisD.style.transform = `scale(${1 - .07 * (t > bas2 ? Math.exp(-Math.abs(t - bas2 - .06) * 16) : 0)})`;
   const pa = p(t, 11.4, .48, ramp), pc = p(t, 12.12, .3, yum);
-  set(parmak, p(t, 11.4, .12) * (1 - p(t, 12.2, .18)), mx(900, 646, pa) + 90 * pc, mx(1180, 806, pa) + 130 * pc + (t > bas2 ? 14 * Math.exp(-Math.abs(t - bas2) * 14) : 0), 1, -18);
+  set(parmak, p(t, 11.4, .12) * (1 - p(t, 12.2, .18)), mx(900, 646, pa) + 90 * pc, mx(1180, 806, pa) + D4 + 130 * pc + (t > bas2 ? 14 * Math.exp(-Math.abs(t - bas2) * 14) : 0), 1, -18);
   const du = cl((t - bas2) / .45);
-  set(dalga, t > bas2 && du < 1 ? (1 - du) * .7 : 0, 620, 743, .4 + du * 2);
+  set(dalga, t > bas2 && du < 1 ? (1 - du) * .7 : 0, 620, 743 + D4, .4 + du * 2);
   const uk = p(t, 12.22, .52, ramp);
-  set(ucan, t > 12.22 ? 1 - p(t, 12.66, .08) : 0, mx(560, 340, uk) + Math.sin(uk * Math.PI) * 170, mx(740, 1050, uk), mx(.7, 1, Math.sin(uk * Math.PI * .5)), Math.sin(uk * Math.PI) * 12);
+  set(ucan, t > 12.22 ? 1 - p(t, 12.66, .08) : 0, mx(560, 340, uk) + Math.sin(uk * Math.PI) * 170, mx(740, 1050, uk) + D4, mx(.7, 1, Math.sin(uk * Math.PI * .5)), Math.sin(uk * Math.PI) * 12);
   const in_ = p(t, 12.52, .24, ramp);
   eskiS.style.transform = `translateY(${152 * in_}px)`;
   set(yeniS, t > 12.72 ? p(t, 12.72, .08) : 0, 0, 0, mx(1.12, 1, yay((t - 12.74) / .55)));
@@ -258,10 +258,10 @@ window.seek = function (t) {
 
   /* 5 · öneri */
   const so = yay((t - 15.0) / .55);
-  set(soz, p(t, 15.0, .16) * cikan(t, 5), 220, mx(880, 852, so), mx(.85, 1, so));
+  set(soz, p(t, 15.0, .16) * cikan(t, 5), 220, mx(880, 852, so) + D5, mx(.85, 1, so));
   const U = [[S[4] - .02, 16.22, -520, 150], [15.3, 16.72, 1180, 560]];
   yanK.forEach((e, i) => { const [a, ucu, x0, x1] = U[i], gk = p(t, a, .42, ramp), f = p(t, ucu, .4, ramp);
-    set(e, t > a && f < 1 ? 1 - p(t, ucu + .32, .08) : 0, mx(mx(x0, x1, gk), 250 + i * 112 - 135, f), mx(1062, 1272, f) - 70 * Math.sin(f * Math.PI), mx(1, .28, f), mx((i ? 9 : -9) * (1 - gk), 0, f)); gor(e.querySelector('.ic').firstElementChild, p(t, a + .24, .16) * (1 - p(t, ucu, .08)));
+    set(e, t > a && f < 1 ? 1 - p(t, ucu + .32, .08) : 0, mx(mx(x0, x1, gk), 250 + i * 112 - 135, f), mx(1062, 1272, f) + D5 - 70 * Math.sin(f * Math.PI), mx(1, .28, f), mx((i ? 9 : -9) * (1 - gk), 0, f)); gor(e.querySelector('.ic').firstElementChild, p(t, a + .24, .16) * (1 - p(t, ucu, .08)));
     const zem = 1 - p(t, ucu, .1); e.style.background = `rgba(255,255,255,${zem})`; e.style.boxShadow = zem < 1 ? 'none' : ''; });
   const sepA = p(t, S[4] - .09, .34);
   const barR = g6 > 0 ? lerpA(SEPET, ARAMA, g6) : SEPET;
@@ -286,7 +286,6 @@ window.seek = function (t) {
 
   /* başlıklar */
   BAS.forEach(b => { const a = b.anlik ? +(t >= b.a) : p(t, b.a - .08, .2), c = p(t, b.b, .12, yum); set(b.e, a * (1 - c), 0, 46 * (1 - a) - 40 * c, b.anlik ? 1 + .08 * (1 - p(t, b.a, .35)) : 1); });
-  for (const [e, a, i] of [[cipPro, 11.5, 4], [cipPlus, 15.1, 5]]) { const y = yay((t - a) / .5); e.style.opacity = cl(p(t, a, .18) * cikan(t, i)); e.style.visibility = +e.style.opacity > .001 ? '' : 'hidden'; e.style.transform = `translateX(-50%) scale(${mx(.7, 1, y)})`; }
 
   /* 7 */
   const la = p(t, S[6] - .06, .36);
